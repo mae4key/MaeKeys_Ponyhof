@@ -781,6 +781,12 @@
   #rk-periods { scroll-margin-top: 5rem; }
   @media (min-width: 900px) { #rk-periods { scroll-margin-top: 8.5rem; } }
   /* WEBPH32 Ende */
+  /* WEBINTRO34: Einleitungssatz unter dem Kapiteltitel */
+  .sum-sub {
+    display: block; margin-top: 0.15rem; font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.72rem; font-weight: 400; letter-spacing: 0; line-height: 1.4; color: var(--text-dim);
+  }
+  /* WEBINTRO34 Ende */
   /* GUIDE1: Anleitung im Menue */
   .menu-panel details.guide { margin: 0 0 0.4rem; }
   .menu-panel details.guide summary {
@@ -925,18 +931,18 @@
   <section id="view-ponyhof" class="pg-other">
   <div class="ph">
   <details class="guide">
-    <summary>About</summary>
+    <summary>About<span class="sum-sub">What MaeKeys Ponyhof is, which games we host and what is planned next.</span></summary>
   <p>MaeKeys Ponyhof is a small, free, self-hosted community project keeping classic early-2000s multiplayer games like Battlefield alive — because the official matchmaking services for these games have long been shut down. Everything here runs on a home server, queried directly and shown live, with no third-party listing service in between.</p>
   <p>Currently hosting Battlefield 1942, Battlefield Vietnam, Battlefield 2, Battlefield 2142, Medal of Honor: Allied Assault (via the open-source OpenMoHAA project) and Medal of Honor: Pacific Assault, including a couple of classic mods alongside vanilla. On the roadmap, as longer-term, more ambitious goals: Battlefield: Bad Company 2 and Medal of Honor: Airborne.</p>
   <p>Available now: start or configure a server yourself from our Discord &ndash; see &ldquo;Start your own server&rdquo; below. Servers stop automatically when they are empty.</p>
   </details>
   <details class="guide">
-    <summary>Community</summary>
+    <summary>Community<span class="sum-sub">Chat, find players and get help in our Discord.</span></summary>
   <a class="ph-btn" href="https://discord.gg/UuEK6Z568" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.5a18 18 0 0 0-6.4 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9.1-.3 13.6.1 18.1A19.9 19.9 0 0 0 6.1 21l1.3-2.1a13 13 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a13 13 0 0 1-2 1l1.3 2.1a19.8 19.8 0 0 0 6-2.9c.5-5.2-.8-9.7-3.6-13.7ZM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4Zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4Z"/></svg><span>Join our Discord</span></a>
   </details>
   <!-- GUIDE1 / WEBPONY31 -->
   <details class="guide">
-    <summary>Start your own server</summary>
+    <summary>Start your own server<span class="sum-sub">Start or configure a server yourself from Discord, step by step.</span></summary>
     <ol>
       <li>Join our <a href="https://discord.gg/UuEK6Z568" target="_blank" rel="noopener">Discord</a> and get the <b>Member</b> role.</li>
       <li>Open the channel with the pinned message &ldquo;Game servers&rdquo; and press <b>Start server</b> (default settings) or <b>Configure server</b> (your own settings). Typing <code>/start</code> or <code>/config</code> works too.</li>
@@ -953,7 +959,7 @@
     </ul>
   </details>
   <details class="guide">
-    <summary>Server lists</summary>
+    <summary>Server lists<span class="sum-sub">The public master servers that list our servers, so you can find them in each game’s server browser.</span></summary>
   <a href="http://master.bf1942.org/" target="_blank" rel="noopener">master.bf1942.org (BF1942)</a>
   <a href="https://openspy.net/server-list/bfvietnam" target="_blank" rel="noopener">OpenSpy (BF Vietnam)</a>
   <a href="https://www.bf2hub.com/servers/unranked/" target="_blank" rel="noopener">BF2Hub (BF2)</a>
@@ -984,7 +990,7 @@
   <section id="view-ranking" class="pg-other">
     <div class="rk">
       <details class="rk-info">
-        <summary>How the ranking works</summary>
+        <summary>How the ranking works<span class="sum-sub">Which points count, how players are ranked and when the standings update.</span></summary>
         <ul>
           <li>Points are score gains of human players on the internet servers. Bots and LAN games are not counted.</li>
           <li>Players are ranked by their exact nickname. The same nickname is added up across all games in the Overall ranking; a different nickname counts as a separate entry.</li>
@@ -2126,3 +2132,4 @@ initBackgroundFx();
 <!-- WEBPONY31 -->
 <!-- WEBPH32 -->
 <!-- WEBSWIPE33 -->
+<!-- WEBINTRO34 -->
