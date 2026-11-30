@@ -1827,7 +1827,9 @@ function showTab(name) {
   pagerSettle(dir, true, i);
 }
 PAGER.addEventListener("pointerdown", e => {
-  if (e.pointerType === "mouse" || pbusy || e.target.closest("input, select, textarea")) return;
+  if (e.pointerType === "mouse" || pbusy) return;
+  const ft = e.target.closest("input, textarea");   // WEBSWIPE38: nur ein aktives Eingabefeld sperrt das Wischen
+  if (ft && document.activeElement === ft) return;
   pdrag = { id: e.pointerId, x: e.clientX, y: e.clientY, active: false, dx: 0, vx: 0, lx: e.clientX, lt: performance.now() };
 });
 PAGER.addEventListener("pointermove", e => {
@@ -2154,3 +2156,4 @@ initBackgroundFx();
 <!-- WEBINTRO34 -->
 <!-- WEBICON36 -->
 <!-- WEBICON37 -->
+<!-- WEBSWIPE38 -->
