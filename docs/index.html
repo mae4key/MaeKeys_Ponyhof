@@ -817,6 +817,9 @@
   .menu-panel details.guide b { color: var(--text); font-weight: 600; }
   .menu-panel details.guide code { color: var(--brass); }
   /* GUIDE1 Ende */
+  /* WEBFB41-CSS: Knopf in Liste */
+  .ph details.guide li a.ph-btn { display: inline-flex; border-bottom: 1px solid var(--online); padding: 0.55rem 1rem; margin: 0.4rem 0 0.2rem; }
+  .ph details.guide li a.ph-btn:hover { border-color: #a3c673; }
 </style>
 </head>
 <body>
@@ -964,7 +967,7 @@
   <details class="guide">
     <summary>Start your own server<span class="sum-sub">Start or configure a server yourself from Discord, step by step.</span></summary>
     <ol>
-      <li>Join our <a href="https://discord.gg/dGYUxAkrdf" target="_blank" rel="noopener">Discord</a> and get the <b>Member</b> role.</li>
+      <li>Join our Discord and get the <b>Member</b> role.<br><a class="ph-btn" href="https://discord.gg/dGYUxAkrdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19.42 10.37 L21.93 10.82 L21.93 13.18 L19.42 13.63 L18.40 16.10 L19.85 18.19 L18.19 19.85 L16.10 18.40 L13.63 19.42 L13.18 21.93 L10.82 21.93 L10.37 19.42 L7.90 18.40 L5.81 19.85 L4.15 18.19 L5.60 16.10 L4.58 13.63 L2.07 13.18 L2.07 10.82 L4.58 10.37 L5.60 7.90 L4.15 5.81 L5.81 4.15 L7.90 5.60 L10.37 4.58 L10.82 2.07 L13.18 2.07 L13.63 4.58 L16.10 5.60 L18.19 4.15 L19.85 5.81 L18.40 7.90Z M8.80 12.00 a3.20 3.20 0 1 0 6.40 0 a3.20 3.20 0 1 0 -6.40 0Z"/></svg><span>Configure a server</span></a></li>
       <li>Open the channel with the pinned message &ldquo;Game servers&rdquo; and press <b>Start server</b> (default settings) or <b>Configure server</b> (your own settings). Typing <code>/start</code> or <code>/config</code> works too.</li>
       <li>Choose a server from the list. Only servers that are free right now are offered.</li>
       <li>Configure: go through the pages with <b>Back</b> and <b>Next</b> &ndash; game mode, map size, start map, rounds, time limit, players and bots, and more. Everything you leave on &ldquo;Default&rdquo; stays as it is. The map list only shows maps of the chosen size.</li>
@@ -2167,3 +2170,4 @@ initBackgroundFx();
 <!-- WEBICON38 -->
 <!-- WEBMETA39 -->
 <!-- WEBFB40 -->
+<!-- WEBFB41 -->
