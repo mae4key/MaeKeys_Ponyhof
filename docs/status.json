@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T18:11:15+00:00",
+  "generated_at": "2026-12-01T18:13:26+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "910"
+          "score": "898"
         },
         {
           "name": "allied",
-          "score": "976"
+          "score": "968"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-01T18:11:15+00:00"
+      "last_seen": "2026-12-01T18:13:26+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -67,11 +67,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "943"
+          "score": "935"
         },
         {
           "name": "allied",
-          "score": "945"
+          "score": "943"
         }
       ],
       "settings": [
@@ -100,7 +100,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-01T18:11:15+00:00"
+      "last_seen": "2026-12-01T18:13:26+00:00"
     },
     {
       "id": "bfv-ponyhof-1",
@@ -117,11 +117,11 @@
       "tickets": [
         {
           "name": "red",
-          "score": "1709"
+          "score": "1703"
         },
         {
           "name": "blue",
-          "score": "1624"
+          "score": "1621"
         }
       ],
       "settings": [
@@ -150,7 +150,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-01T18:11:15+00:00"
+      "last_seen": "2026-12-01T18:13:26+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
@@ -535,7 +535,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-01T18:11:15+00:00"
+      "last_seen": "2026-12-01T18:13:26+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -954,7 +954,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-01T18:11:15+00:00"
+      "last_seen": "2026-12-01T18:13:26+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -1010,7 +1010,7 @@
       "name": "MaeKeys Ponyhof",
       "server_name": "MaeKeys Ponyhof MOHAA BT",
       "status": "online",
-      "map": "mohdm6",
+      "map": "mohdm7",
       "mode": "Free-For-All",
       "mod": "Breakthrough",
       "players": 0,
@@ -1027,7 +1027,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-01T18:11:15+00:00"
+      "last_seen": "2026-12-01T18:13:26+00:00"
     },
     {
       "id": "mohaa-ponyhof-2",
@@ -1084,7 +1084,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-01T18:11:15+00:00"
+      "last_seen": "2026-12-01T18:13:26+00:00"
     }
   ]
 }
