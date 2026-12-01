@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T18:02:31+00:00",
+  "generated_at": "2026-12-01T18:04:41+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "993"
+          "score": "975"
         },
         {
           "name": "allied",
-          "score": "1000"
+          "score": "992"
         }
       ],
       "settings": [
@@ -50,51 +50,57 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-01T18:02:31+00:00"
+      "last_seen": "2026-12-01T18:04:41+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
       "game": "Battlefield 1942",
       "name": "MaeKeys Ponyhof",
-      "server_name": "MaeKeys Ponyhof",
-      "status": "offline",
-      "map": "",
-      "mode": "",
-      "mod": "",
+      "server_name": "MaeKeys Ponyhof BF1942 (2)",
+      "status": "online",
+      "map": "battleaxe",
+      "mode": "coop",
+      "mod": "Vanilla",
       "players": 0,
-      "max_players": 0,
+      "max_players": 32,
       "scoreboard": [],
-      "tickets": [],
-      "last": {
-        "map": "battleaxe",
-        "mode": "coop",
-        "mod": "Vanilla",
-        "server_name": "MaeKeys Ponyhof BF1942",
-        "max_players": 32,
-        "settings": [
-          [
-            "Ticket ratio",
-            "500"
-          ],
-          [
-            "Rounds per map",
-            "1"
-          ],
-          [
-            "Team ratio",
-            "1 : 1"
-          ],
-          [
-            "Friendly fire",
-            "on"
-          ],
-          [
-            "PunkBuster",
-            "off"
-          ]
+      "tickets": [
+        {
+          "name": "axis",
+          "score": "981"
+        },
+        {
+          "name": "allied",
+          "score": "987"
+        }
+      ],
+      "settings": [
+        [
+          "Time limit",
+          "20 min"
+        ],
+        [
+          "Ticket ratio",
+          "500"
+        ],
+        [
+          "Rounds per map",
+          "1"
+        ],
+        [
+          "Team ratio",
+          "1 : 1"
+        ],
+        [
+          "Friendly fire",
+          "on"
+        ],
+        [
+          "PunkBuster",
+          "off"
         ]
-      },
-      "last_seen": "2026-12-01T18:00:30+00:00"
+      ],
+      "last_seen": "2026-12-01T18:04:41+00:00"
     },
     {
       "id": "bfv-ponyhof-1",
@@ -111,11 +117,11 @@
       "tickets": [
         {
           "name": "red",
-          "score": "1742"
+          "score": "1733"
         },
         {
           "name": "blue",
-          "score": "1665"
+          "score": "1652"
         }
       ],
       "settings": [
@@ -144,7 +150,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-01T18:02:31+00:00"
+      "last_seen": "2026-12-01T18:04:41+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
@@ -529,7 +535,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-01T18:02:31+00:00"
+      "last_seen": "2026-12-01T18:04:41+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -948,7 +954,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-01T18:02:31+00:00"
+      "last_seen": "2026-12-01T18:04:41+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -1021,7 +1027,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-01T18:02:31+00:00"
+      "last_seen": "2026-12-01T18:04:41+00:00"
     },
     {
       "id": "mohaa-ponyhof-2",
@@ -1078,7 +1084,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-01T18:02:31+00:00"
+      "last_seen": "2026-12-01T18:04:41+00:00"
     }
   ]
 }
