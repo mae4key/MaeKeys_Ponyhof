@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T18:18:01+00:00",
+  "generated_at": "2026-12-01T18:20:11+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "876"
+          "score": "858"
         },
         {
           "name": "allied",
-          "score": "961"
+          "score": "952"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-01T18:18:01+00:00"
+      "last_seen": "2026-12-01T18:20:11+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -67,11 +67,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "900"
+          "score": "854"
         },
         {
           "name": "allied",
-          "score": "924"
+          "score": "921"
         }
       ],
       "settings": [
@@ -100,57 +100,20 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-01T18:18:01+00:00"
+      "last_seen": "2026-12-01T18:20:11+00:00"
     },
     {
       "id": "bfv-ponyhof-1",
       "game": "Battlefield Vietnam",
       "name": "MaeKeys Ponyhof",
-      "server_name": "MaeKeys Ponyhof BFVietnam",
-      "status": "online",
-      "map": "HUE 1968",
-      "mode": "coop",
-      "mod": "Vanilla",
+      "status": "not_available",
+      "map": "",
+      "mode": "",
+      "mod": "",
       "players": 0,
-      "max_players": 63,
+      "max_players": 0,
       "scoreboard": [],
-      "tickets": [
-        {
-          "name": "red",
-          "score": "1694"
-        },
-        {
-          "name": "blue",
-          "score": "1603"
-        }
-      ],
-      "settings": [
-        [
-          "Time limit",
-          "45 min"
-        ],
-        [
-          "Ticket ratio",
-          "500"
-        ],
-        [
-          "Rounds per map",
-          "1"
-        ],
-        [
-          "Team ratio",
-          "7 : 10"
-        ],
-        [
-          "Friendly fire",
-          "on"
-        ],
-        [
-          "PunkBuster",
-          "off"
-        ]
-      ],
-      "last_seen": "2026-12-01T18:18:01+00:00"
+      "tickets": []
     },
     {
       "id": "bfv-ponyhof-2",
@@ -535,7 +498,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-01T18:18:01+00:00"
+      "last_seen": "2026-12-01T18:20:11+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -954,7 +917,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-01T18:18:01+00:00"
+      "last_seen": "2026-12-01T18:20:11+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -1027,7 +990,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-01T18:18:01+00:00"
+      "last_seen": "2026-12-01T18:20:11+00:00"
     },
     {
       "id": "mohaa-ponyhof-2",
@@ -1084,7 +1047,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-01T18:18:01+00:00"
+      "last_seen": "2026-12-01T18:20:11+00:00"
     }
   ]
 }
