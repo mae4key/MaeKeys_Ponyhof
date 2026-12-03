@@ -1969,11 +1969,21 @@ async function loadFriends() {
     </div>`;
     }).join("") + (stale ? `<p class="stale-notice" style="grid-column:1/-1">Note: the last update was over 30 minutes ago – data may be outdated.</p>` : "");
   } catch (e) {
-    box.innerHTML = "";
+    /* FRIENDS51: bei Fehler vorhandene Karten behalten; ist noch nichts da, ein paar Mal nachladen */
+    if (!box.innerHTML.trim() && (window._frTry = (window._frTry || 0) + 1) <= 6) setTimeout(loadFriends, 4000);
   }
+}
+let _frLast = 0;
+function loadFriendsSoon() {
+  const n = Date.now();
+  if (n - _frLast < 5000) return;
+  _frLast = n; window._frTry = 0; loadFriends();
 }
 loadFriends();
 setInterval(loadFriends, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) loadFriendsSoon(); });
+window.addEventListener("focus", loadFriendsSoon);
+window.addEventListener("pageshow", loadFriendsSoon);
 
 function closeScoreboard() {
   document.getElementById("modal-backdrop").hidden = true;
@@ -2202,3 +2212,5 @@ initBackgroundFx();
 <!-- WEBFB43 -->
 <!-- WEBSRV44 -->
 <!-- WEBALIGN48 -->
+
+<!-- FRIENDS51 -->
