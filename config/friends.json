@@ -3,9 +3,9 @@
     "id": "mohaa-friend-exceeder-bt",
     "game": "Medal of Honor: Allied Assault Breakthrough",
     "name": "Ponyhof",
-    "protocol": "gamespy1",
+    "protocol": "mohaa-oob",
     "host": "exceeder.internet-box.ch",
-    "port": 12300,
+    "port": 12203,
     "enabled": true
   }
 ]
