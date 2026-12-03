@@ -2231,7 +2231,7 @@ initBackgroundFx();
     return new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = rej; i.src = src; });
   }
   function ensureAssets() {
-    if (!assets) assets = Promise.all([loadImg("assets/bg-ruins.jpg"), loadImg("assets/bg-ruins-mask.png")]);
+    if (!assets) assets = Promise.all([loadImg("assets/bg-ruins.jpg"), loadImg("assets/bg-ruins-mask.png?v=53")]);
     assets.catch(function () { assets = null; });
     return assets;
   }
@@ -2267,8 +2267,12 @@ void main(){
   float sm2 = smoothstep(0.44, 0.48, uv.x) * (1. - smoothstep(0.58, 0.64, uv.x)) * (1. - smoothstep(0.26, 0.34, uv.y));
   o += sk * max(sm1, sm2 * 0.6) * vec2(sin(t * 0.7 + uv.y * 14.) * 0.005, -sin(t * 0.5 + uv.x * 6.) * 0.003);
   float hT = clamp((0.46 - uv.y) / 0.40, 0., 1.);
-  o.x += M.r * (hT * hT * sin(t * 1.6 + uv.x * 6.) * 0.0075 * gust + hT * sin(t * 3.6 + uv.y * 25.) * 0.0016);
-  o += M.b * vec2(sin(t * 6. + uv.x * 80.) * 0.004, sin(t * 4.7 + uv.x * 60.) * 0.0025) * gust;
+  float bend = hT * hT * hT;                                   /* Stamm fest, Krone am staerksten */
+  float swing = 0.6 * sin(t * 0.9 - hT * 0.8) + 0.4 * sin(t * 1.7 + 1.3 - hT * 1.1);
+  float tw = 1.0 - 0.3 * (1.0 - smoothstep(0.17, 0.20, uv.x));  /* linker Baum etwas weniger */
+  o.x += M.r * tw * (bend * swing * 0.0028 * gust + bend * sin(t * 2.3 + uv.y * 9. + uv.x * 7.) * 0.0004);
+  float fl = smoothstep(0.425, 0.405, uv.x);                     /* am Mast fest, Spitze frei */
+  o += M.b * fl * vec2(sin(t * 2.6 + uv.x * 35.) * 0.0011, sin(t * 2.0 + uv.x * 28.) * 0.0007) * gust;
   vec3 c = texture2D(T, uv + o).rgb; float lum = dot(c, vec3(.3, .59, .11));
   vec2 d = vec2((uv.x - G.x) * 1.78, uv.y - G.y); float gl = exp(-dot(d, d) / (gr * gr));
   float cl = sky + 0.35 * (1. - smoothstep(0.1, 0.55, uv.y));
@@ -2423,6 +2427,7 @@ void main(){
 
 </script>
 <!-- WEBSTORM52 -->
+<!-- WEBSTORM53 -->
 </body>
 </html>
 
