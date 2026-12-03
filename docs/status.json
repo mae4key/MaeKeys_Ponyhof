@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T15:36:17+00:00",
+  "generated_at": "2026-12-03T15:38:25+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -425,7 +425,7 @@
       "map": "mp_airfield_inv",
       "mode": "Free-For-All",
       "mod": "",
-      "players": 0,
+      "players": 1,
       "max_players": 10,
       "scoreboard": [
         {
@@ -435,8 +435,8 @@
           "score": "0",
           "kills": "",
           "deaths": "",
-          "ping": "0",
-          "is_bot": true
+          "ping": "6",
+          "is_bot": false
         }
       ],
       "tickets": [],
@@ -450,7 +450,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-03T15:36:17+00:00"
+      "last_seen": "2026-12-03T15:38:25+00:00"
     }
   ]
 }
