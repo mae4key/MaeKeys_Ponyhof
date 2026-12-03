@@ -1950,18 +1950,22 @@ async function loadFriends() {
     const stale = data.generated_at && (Date.now() - new Date(data.generated_at)) / 60000 > 30;
     box.innerHTML = list.map(s => {
       const on = s.status === "online";
+      /* FRIENDS50: Aufbau wie die Serverkacheln */
+      const cls = on ? "online" : "offline";
+      const sn = srvName(s, s);
+      const rows = on
+        ? modRow(s, s) + `<dt>Map</dt><dd>${esc(mapText(s, s.map) || "\u2013")}</dd>`
+          + `<dt>Mode</dt><dd>${esc(s.mode || "\u2013")}</dd>`
+          + `<dt>Players</dt><dd>${esc(s.players + (s.max_players ? " / " + s.max_players : ""))}</dd>`
+        : "";
       return `
-    <div class="card${on ? "" : " offline"}">
+    <div class="card ${cls}">
       <div class="card-top">
-        <span class="fr-game">${esc(s.game)}</span>
-        <span class="tag ${on ? "online" : "offline"}">${on ? "ONLINE" : "OFFLINE"}</span>
+        <span class="game-name plain">${esc(gameLabel(s))}</span>
+        <span class="tag-col"><span class="tag ${cls}">${on ? "ONLINE" : "OFFLINE"}</span>${gameIcon(s)}</span>
       </div>
-      <dl class="meta">
-        <dt>Server</dt><dd>${esc(s.server_name || s.name)}</dd>
-        ${on ? modRow(s, s) + `<dt>Map</dt><dd>${esc(mapText(s, s.map) || "–")}</dd>
-        <dt>Mode</dt><dd>${esc(s.mode || "–")}</dd>
-        <dt>Players</dt><dd>${s.players}${s.max_players ? " / " + s.max_players : ""}</dd>` : ""}
-      </dl>
+      <div class="server-name" title="${esc(sn)}">${esc(sn)}</div>
+      <div class="meta-wrap"><div class="meta-row"><dl class="meta">${rows}</dl></div></div>
     </div>`;
     }).join("") + (stale ? `<p class="stale-notice" style="grid-column:1/-1">Note: the last update was over 30 minutes ago – data may be outdated.</p>` : "");
   } catch (e) {
@@ -2180,6 +2184,7 @@ function initBackgroundFx() {
 initBackgroundFx();
 </script>
 <script>/* WEBSRV44 */try{document.querySelectorAll(".srv-link[data-game]").forEach(function(a){var s=GAME_ICONS[a.dataset.game];if(s){var i=document.createElement("img");i.src=s;i.alt="";a.querySelector(".srv-ico").appendChild(i);}});}catch(e){}</script>
+<!-- FRIENDS50 -->
 </body>
 </html>
 
