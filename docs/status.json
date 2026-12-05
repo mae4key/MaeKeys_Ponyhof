@@ -1,55 +1,53 @@
 {
-  "generated_at": "2026-12-05T21:48:23+00:00",
+  "generated_at": "2026-12-05T21:50:28+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
       "id": "bf1942-ponyhof-1",
       "game": "Battlefield 1942",
       "name": "MaeKeys Ponyhof",
-      "server_name": "MaeKeys Ponyhof BF1942",
-      "status": "online",
-      "map": "omaha beach",
-      "mode": "coop",
-      "mod": "Vanilla",
+      "server_name": "MaeKeys Ponyhof",
+      "status": "offline",
+      "map": "",
+      "mode": "",
+      "mod": "",
       "players": 0,
-      "max_players": 32,
+      "max_players": 0,
       "scoreboard": [],
-      "tickets": [
-        {
-          "name": "axis",
-          "score": "910"
-        },
-        {
-          "name": "allied",
-          "score": "367"
-        }
-      ],
-      "settings": [
-        [
-          "Time limit",
-          "20 min"
-        ],
-        [
-          "Ticket ratio",
-          "500"
-        ],
-        [
-          "Rounds per map",
-          "1"
-        ],
-        [
-          "Team ratio",
-          "3 : 5"
-        ],
-        [
-          "Friendly fire",
-          "on"
-        ],
-        [
-          "PunkBuster",
-          "off"
+      "tickets": [],
+      "last": {
+        "map": "omaha beach",
+        "mode": "coop",
+        "mod": "Vanilla",
+        "server_name": "MaeKeys Ponyhof BF1942",
+        "max_players": 32,
+        "settings": [
+          [
+            "Time limit",
+            "20 min"
+          ],
+          [
+            "Ticket ratio",
+            "500"
+          ],
+          [
+            "Rounds per map",
+            "1"
+          ],
+          [
+            "Team ratio",
+            "3 : 5"
+          ],
+          [
+            "Friendly fire",
+            "on"
+          ],
+          [
+            "PunkBuster",
+            "off"
+          ]
         ]
-      ],
+      },
       "last_seen": "2026-12-05T21:48:23+00:00"
     },
     {
@@ -115,11 +113,11 @@
       "tickets": [
         {
           "name": "red",
-          "score": "958"
+          "score": "957"
         },
         {
           "name": "blue",
-          "score": "899"
+          "score": "887"
         }
       ],
       "settings": [
@@ -148,7 +146,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-05T21:48:23+00:00"
+      "last_seen": "2026-12-05T21:50:28+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
@@ -165,11 +163,11 @@
       "tickets": [
         {
           "name": "red",
-          "score": "584"
+          "score": "567"
         },
         {
           "name": "blue",
-          "score": "579"
+          "score": "571"
         }
       ],
       "settings": [
@@ -198,7 +196,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-05T21:48:23+00:00"
+      "last_seen": "2026-12-05T21:50:28+00:00"
     },
     {
       "id": "bf2-ponyhof-1",
@@ -569,7 +567,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-05T21:48:23+00:00"
+      "last_seen": "2026-12-05T21:50:28+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -988,7 +986,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-05T21:48:23+00:00"
+      "last_seen": "2026-12-05T21:50:28+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -1061,7 +1059,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-05T21:48:23+00:00"
+      "last_seen": "2026-12-05T21:50:28+00:00"
     },
     {
       "id": "mohaa-ponyhof-2",
@@ -1118,7 +1116,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-05T21:48:23+00:00"
+      "last_seen": "2026-12-05T21:50:28+00:00"
     }
   ]
 }
