@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T16:38:43+00:00",
+  "generated_at": "2026-12-05T19:26:11+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -8,7 +8,7 @@
       "name": "MaeKeys Ponyhof",
       "server_name": "MaeKeys Ponyhof BF1942",
       "status": "online",
-      "map": "coral sea",
+      "map": "kharkov",
       "mode": "coop",
       "mod": "Vanilla",
       "players": 0,
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "998"
+          "score": "945"
         },
         {
           "name": "allied",
-          "score": "996"
+          "score": "966"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-05T16:38:43+00:00"
+      "last_seen": "2026-12-05T19:26:11+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -106,7 +106,7 @@
       "name": "MaeKeys Ponyhof",
       "server_name": "MaeKeys Ponyhof BFVietnam",
       "status": "online",
-      "map": "CAMBODIAN INCURSION",
+      "map": "OPERATION FLAMING DART",
       "mode": "coop",
       "mod": "Vanilla",
       "players": 0,
@@ -115,11 +115,11 @@
       "tickets": [
         {
           "name": "red",
-          "score": "860"
+          "score": "994"
         },
         {
           "name": "blue",
-          "score": "860"
+          "score": "959"
         }
       ],
       "settings": [
@@ -148,21 +148,57 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-05T16:38:43+00:00"
+      "last_seen": "2026-12-05T19:26:11+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
       "game": "Battlefield Vietnam",
       "name": "MaeKeys Ponyhof",
-      "server_name": "MaeKeys Ponyhof",
-      "status": "offline",
-      "map": "",
-      "mode": "",
-      "mod": "",
+      "server_name": "MaeKey-PH Discord PonyCheck",
+      "status": "online",
+      "map": "OPERATION FLAMING DART",
+      "mode": "coop",
+      "mod": "Vanilla",
       "players": 0,
-      "max_players": 0,
+      "max_players": 32,
       "scoreboard": [],
-      "tickets": []
+      "tickets": [
+        {
+          "name": "red",
+          "score": "576"
+        },
+        {
+          "name": "blue",
+          "score": "454"
+        }
+      ],
+      "settings": [
+        [
+          "Time limit",
+          "20 min"
+        ],
+        [
+          "Ticket ratio",
+          "300"
+        ],
+        [
+          "Rounds per map",
+          "1"
+        ],
+        [
+          "Team ratio",
+          "5 : 3"
+        ],
+        [
+          "Friendly fire",
+          "on"
+        ],
+        [
+          "PunkBuster",
+          "off"
+        ]
+      ],
+      "last_seen": "2026-12-05T19:26:11+00:00"
     },
     {
       "id": "bf2-ponyhof-1",
@@ -533,7 +569,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-05T16:38:43+00:00"
+      "last_seen": "2026-12-05T19:26:11+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -952,7 +988,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-05T16:38:43+00:00"
+      "last_seen": "2026-12-05T19:26:11+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -1008,7 +1044,7 @@
       "name": "MaeKeys Ponyhof",
       "server_name": "MaeKeys Ponyhof MOHAA BT",
       "status": "online",
-      "map": "mohdm7",
+      "map": "mp_gewitter_dm",
       "mode": "Free-For-All",
       "mod": "Breakthrough",
       "players": 0,
@@ -1025,7 +1061,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-05T16:38:43+00:00"
+      "last_seen": "2026-12-05T19:26:11+00:00"
     },
     {
       "id": "mohaa-ponyhof-2",
@@ -1082,7 +1118,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-05T16:38:43+00:00"
+      "last_seen": "2026-12-05T19:26:11+00:00"
     }
   ]
 }
