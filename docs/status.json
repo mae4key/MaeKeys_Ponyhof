@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T20:41:46+00:00",
+  "generated_at": "2026-12-05T20:43:52+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "771"
+          "score": "762"
         },
         {
           "name": "allied",
-          "score": "998"
+          "score": "989"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-05T20:41:46+00:00"
+      "last_seen": "2026-12-05T20:43:52+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -115,11 +115,11 @@
       "tickets": [
         {
           "name": "red",
-          "score": "686"
+          "score": "661"
         },
         {
           "name": "blue",
-          "score": "789"
+          "score": "768"
         }
       ],
       "settings": [
@@ -148,7 +148,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-05T20:41:46+00:00"
+      "last_seen": "2026-12-05T20:43:52+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
@@ -165,7 +165,7 @@
       "tickets": [
         {
           "name": "red",
-          "score": "448"
+          "score": "421"
         },
         {
           "name": "blue",
@@ -198,7 +198,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-05T20:41:46+00:00"
+      "last_seen": "2026-12-05T20:43:52+00:00"
     },
     {
       "id": "bf2-ponyhof-1",
@@ -569,7 +569,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-05T20:41:46+00:00"
+      "last_seen": "2026-12-05T20:43:52+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -988,7 +988,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-05T20:41:46+00:00"
+      "last_seen": "2026-12-05T20:43:52+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -1044,7 +1044,7 @@
       "name": "MaeKeys Ponyhof",
       "server_name": "MaeKeys Ponyhof MOHAA BT",
       "status": "online",
-      "map": "mp_holland_dm",
+      "map": "mp_malta_dm",
       "mode": "Free-For-All",
       "mod": "Breakthrough",
       "players": 0,
@@ -1061,7 +1061,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-05T20:41:46+00:00"
+      "last_seen": "2026-12-05T20:43:52+00:00"
     },
     {
       "id": "mohaa-ponyhof-2",
@@ -1118,7 +1118,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-05T20:41:46+00:00"
+      "last_seen": "2026-12-05T20:43:52+00:00"
     }
   ]
 }
