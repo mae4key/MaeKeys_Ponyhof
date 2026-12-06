@@ -2246,7 +2246,7 @@ function initBackgroundFx() {
     ["assets/bg-church.jpg"],
     ["assets/bg-ruins.jpg", "assets/bg-ruins-mask.png?v=53"],
     ["assets/bg-jungle.jpg", "assets/bg-jungle-mask.png?v=55"],
-    ["assets/bg-snow.jpg", "assets/bg-snow-mask.png?v=56"]
+    ["assets/bg-snow.jpg", "assets/bg-snow-mask.png?v=57", "assets/bg-snow-clean.jpg?v=57"]
   ];
   var CLS = { 1: "scene-ruins", 2: "scene-jungle", 3: "scene-snow" };
   var bgp = document.getElementById("bg-photo"), cv = document.getElementById("bg-fx");
@@ -2268,7 +2268,7 @@ function initBackgroundFx() {
   function mk(s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
   var VS = "attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }";
-  var UNAMES = ["T", "B", "Mk", "uTex", "uRes", "uImg", "uMap", "G", "t", "uT", "I", "bv", "gr", "gk", "H0", "H1", "uGlow", "uF"];
+  var UNAMES = ["T", "B", "Mk", "uTex", "C", "uRes", "uImg", "uMap", "G", "t", "uT", "I", "bv", "gr", "gk", "H0", "H1", "uGlow", "uF"];
   function getGl() {
     if (gl || glFailed) return gl;
     try {
@@ -2300,10 +2300,10 @@ function initBackgroundFx() {
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, def.fs)); gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error("link");
     var U = {}; UNAMES.forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
-    var sc = { def: def, pr: pr, U: U, img: imgs[0], tx: [mkTex(0, imgs[0]), imgs[1] ? mkTex(1, imgs[1]) : null, null], last: 0 };
-    if (def.extraTex) sc.tx[2] = mkTex(2, null);
+    var sc = { def: def, pr: pr, U: U, img: imgs[0], tx: [mkTex(0, imgs[0]), imgs[1] ? mkTex(1, imgs[1]) : null, imgs[2] ? mkTex(2, imgs[2]) : null], last: 0 };
+    if (def.extraTex && !sc.tx[2]) sc.tx[2] = mkTex(2, null);
     gl.useProgram(pr);
-    gl.uniform1i(U.T, 0); gl.uniform1i(U.uTex, 0); gl.uniform1i(U.Mk, 1); gl.uniform1i(U.B, 2);
+    gl.uniform1i(U.T, 0); gl.uniform1i(U.uTex, 0); gl.uniform1i(U.Mk, 1); gl.uniform1i(U.B, 2); gl.uniform1i(U.C, 2);
     if (def.init) def.init(gl, sc);
     return sc;
   }
@@ -2486,15 +2486,25 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D T, Mk; uniform vec2 uRes, uImg; uniform vec3 uMap; uniform float t; uniform vec4 H0, H1;
+uniform sampler2D T, Mk, C; uniform vec2 uRes, uImg; uniform vec3 uMap; uniform float t; uniform vec4 H0, H1;
+const vec2 CR0 = vec2(0.66, 0.18), CRS = vec2(0.20, 0.40);   // Ausschnitt der Fontaene ohne Stromkabel (Textur C)
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + vec2(1., 1.)), f.x), f.y); }
+float fbm(vec2 p){ return vn(p) * 0.5 + vn(p * 2.03 + 7.1) * 0.3 + vn(p * 4.1 + 3.7) * 0.2; }
+vec3 samp(vec2 q){
+  vec2 tc = (q - CR0) / CRS;
+  if (tc.x < 0.0 || tc.x > 1.0 || tc.y < 0.0 || tc.y > 1.0) return texture2D(T, q).rgb;
+  return texture2D(C, tc).rgb;
+}
+// fallende Flocke: gleichmaessig sichtbar (kein Flackern), loest sich nur am Boden auf
 float flake(vec2 p, float sc, float sp, float wd, float sd, float dens, float sz){
   vec2 q = p * sc; q.y += t * sp; q.x -= t * wd + sin(t * 0.5 + sd) * 0.8;
   vec2 c = floor(q); vec2 f = fract(q); float hh = h(c + sd);
   vec2 ctr = vec2(h(c + sd + 3.1), h(c + sd + 7.7)) * 0.5 + 0.25;
-  ctr += 0.16 * vec2(sin(t * 1.1 + hh * 6.28), cos(t * 0.8 + hh * 5.1));
+  ctr += 0.12 * vec2(sin(t * 1.1 + hh * 6.28), cos(t * 0.8 + hh * 5.1));
   float on = step(1.0 - dens, h(c + sd + 1.3)); float s = sz * (0.7 + 0.6 * hh);
-  return on * smoothstep(s, s * 0.3, length(f - ctr)) * (0.6 + 0.4 * sin(t * 1.5 + hh * 40.));
+  return on * smoothstep(s, s * 0.3, length(f - ctr));
 }
 // Aufleuchten aus dem verborgenen Hintergrund links/rechts: nur weiches Licht am Bildrand, wenig Reichweite
 vec3 hit(vec3 c, vec2 uv, vec4 H, float lum){
@@ -2514,23 +2524,40 @@ void main(){
   vec2 uv = ((p - uMap.yz) / uMap.x) / uImg;
   if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) { gl_FragColor = vec4(0.30, 0.34, 0.40, 1.0); return; }
   vec3 M = texture2D(Mk, uv).rgb;
-  vec2 o = vec2(sin(t * 0.55 + uv.y * 13.) * 0.0007 + sin(t * 0.31 + uv.y * 5.) * 0.0006, sin(t * 0.42 + uv.x * 9.) * 0.0012);   // kaum seitlich, Rauch geht nach oben
-  float p1 = fract(t / 12.0), p2 = fract(t / 12.0 + 0.5); float w1 = 1.0 - abs(2.0 * p1 - 1.0);
-  vec2 up = vec2(-0.0006, 0.034);
-  // Verschiebung nur, wenn auch die Quelle im Rauchbereich liegt (Kabel, Aeste, Fels werden nie hineingezogen)
-  vec2 d1 = (o + up * p1) * M.g, d2 = (o + up * p2) * M.g;
-  d1 *= smoothstep(0.12, 0.45, texture2D(Mk, uv + d1).g); d2 *= smoothstep(0.12, 0.45, texture2D(Mk, uv + d2).g);
-  vec3 c = mix(texture2D(T, uv + d2).rgb, texture2D(T, uv + d1).rgb, w1);
+  // Rauch/Staub steigt: zwei versetzte Phasen, kaum seitlich
+  vec2 o = vec2(sin(t * 0.55 + uv.y * 13.) * 0.0007 + sin(t * 0.31 + uv.y * 5.) * 0.0006, sin(t * 0.42 + uv.x * 9.) * 0.0012);
+  float p1 = fract(t / 14.0), p2 = fract(t / 14.0 + 0.5); float w1 = 1.0 - abs(2.0 * p1 - 1.0);
+  vec2 up = vec2(-0.0006, 0.030);
+  vec3 c = mix(samp(uv + (o + up * p2) * M.g), samp(uv + (o + up * p1) * M.g), w1);
+  // Stromkabel liegt vor der Saeule: aus der Differenz Original/ohne Kabel zurueckholen
+  vec2 tc0 = (uv - CR0) / CRS;
+  if (tc0.x > 0.0 && tc0.x < 1.0 && tc0.y > 0.0 && tc0.y < 1.0) {
+    vec3 wd = max(texture2D(C, tc0).rgb - texture2D(T, uv).rgb, 0.0);
+    c = mix(c, c - wd, 1.0);
+  }
   float lum = dot(c, vec3(.3, .59, .11));
+  // Rauchsaeule ueber der Einschlagstelle: weiche graue Schwaden, steigen langsam auf und verbreitern sich
+  float hgt = clamp((0.53 - uv.y) / 0.33, 0.0, 1.0);
+  float cx = 0.742 - hgt * 0.035 + sin(t * 0.25 + hgt * 4.0) * 0.006 * hgt;
+  float dx = (uv.x - cx) * 1.78, cw = 0.035 + hgt * 0.085;
+  float shape = exp(-dx * dx / (cw * cw)) * smoothstep(0.0, 0.10, hgt) * (1.0 - smoothstep(0.78, 1.0, hgt));
+  if (shape > 0.01) {
+    float n = fbm(vec2(dx * 11. + sin(t * 0.2) * 0.5, uv.y * 7.0 + t * 0.30));
+    float al = shape * smoothstep(0.32, 0.70, n) * 0.50;
+    vec3 sc = mix(vec3(0.27, 0.27, 0.28), vec3(0.66, 0.67, 0.70), smoothstep(0.1, 0.8, hgt));
+    c = mix(c, sc, al);
+    vec3 wd2 = tc0.x > 0.0 && tc0.x < 1.0 && tc0.y > 0.0 && tc0.y < 1.0 ? max(texture2D(C, tc0).rgb - texture2D(T, uv).rgb, 0.0) : vec3(0.0);
+    c -= wd2 * al;   // Kabel bleibt ueber dem Rauch sichtbar
+  }
   c = hit(c, uv, H0, lum); c = hit(c, uv, H1, lum);
-  // Schnee/Asche rechts im Hintergrund (Folge der Einschlaege): nur rechts oben/Mitte, nicht vor Kisten und Vordergrund
-  float rm = smoothstep(0.58, 0.72, uv.x) * (1.0 - smoothstep(0.585, 0.625, uv.y));   // fallen bis zum Boden, erst dort aufloesen
-  rm *= 1.0 - smoothstep(0.43, 0.46, uv.y) * smoothstep(0.82, 0.86, uv.x);   // hinter den Kisten rechts verdeckt
+  // Schnee und Asche rechts im Hintergrund: fallen bis zum Boden, loesen sich erst dort auf, hinter den Kisten verdeckt
+  float rm = smoothstep(0.58, 0.72, uv.x) * (1.0 - smoothstep(0.57, 0.615, uv.y));
+  rm *= 1.0 - smoothstep(0.43, 0.46, uv.y) * smoothstep(0.82, 0.86, uv.x);
   vec2 rp = gl_FragCoord.xy / (uRes.y / 450.);
   float s1 = flake(rp, 0.085, 6.0, 1.6, 3., 0.28, 0.095) * 0.8 + flake(rp, 0.055, 9.0, 2.2, 11., 0.24, 0.10) + flake(rp, 0.036, 13.0, 3.0, 19., 0.20, 0.115);
-  float ash = flake(rp, 0.075, 8.0, 1.9, 29., 0.06, 0.07);
+  float ash = flake(rp, 0.075, 7.5, 1.8, 29., 0.20, 0.065) + flake(rp, 0.052, 10.5, 2.4, 41., 0.16, 0.07) * 0.9;
   c = mix(c, vec3(0.97, 0.98, 1.0), clamp(s1 * 0.85 * rm, 0.0, 0.9));
-  c = mix(c, vec3(0.45, 0.45, 0.47), clamp(ash * 0.5 * rm, 0.0, 0.5));
+  c = mix(c, vec3(0.34, 0.34, 0.36), clamp(ash * 0.55 * rm, 0.0, 0.6));
   gl_FragColor = vec4(c, 1.);
 }
 `;
@@ -2698,6 +2725,7 @@ void main(){
 <!-- WEBJUNGLE54 -->
 <!-- WEBSCENES55 -->
 <!-- WEBSCENES56 -->
+<!-- WEBSCENES57 -->
 </body>
 </html>
 
