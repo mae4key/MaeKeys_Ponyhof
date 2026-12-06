@@ -878,13 +878,16 @@
   #bg-fx3.on { opacity: 1; }
   body.scene-jungle .bg-overlay { opacity: 0.6; }
   /* WEBJUNGLE54 Ende */
+
+  /* WEBSCENES55: Szene Schneeberge */
+  .bg-photo.scene-snow { background-image: url("assets/bg-snow.jpg"); }
+  body.scene-snow .bg-overlay { opacity: 0.72; }
+  /* WEBSCENES55 Ende */
 </style>
 </head>
 <body>
 <div class="bg-photo" id="bg-photo"></div>
 <canvas id="bg-fx" aria-hidden="true"></canvas>
-<canvas id="bg-fx2" aria-hidden="true"></canvas>
-<canvas id="bg-fx3" aria-hidden="true"></canvas>
 <div class="bg-overlay"></div>
 
 <div class="wrap">
@@ -2229,39 +2232,150 @@ function initBackgroundFx() {
     if (!cv.classList.contains("on")) cv.classList.add("on");
   }
 }
-initBackgroundFx();
+/* WEBSCENES55: Kirche laeuft im gemeinsamen Szenen-Geruest */
 </script>
 <script>/* WEBSRV44 */try{document.querySelectorAll(".srv-link[data-game]").forEach(function(a){var s=GAME_ICONS[a.dataset.game];if(s){var i=document.createElement("img");i.src=s;i.alt="";a.querySelector(".srv-ico").appendChild(i);}});}catch(e){}</script>
 <!-- FRIENDS50 -->
 <script>
-/* WEBJUNGLE54: Hintergrundszenen (0 Kirche, 1 Ruinen im Gewitter, 2 Dschungel-Ruinen), Wechsel alle 2,5 Stunden nach Uhrzeit */
+/* WEBSCENES55: gemeinsames Szenen-Geruest. EIN Canvas (#bg-fx), EIN WebGL-Kontext, je Szene ein Shader + Bewegungskarte.
+   Szenen: 0 Kirche, 1 Ruinen im Gewitter, 2 Dschungel-Ruinen, 3 Schneeberge. Wechsel alle 55 Minuten nach Uhrzeit (Ueberblendung ueber Dunkel). */
 (function () {
   "use strict";
-  var SCENE_MS = 2.5 * 3600 * 1000, NSCN = 3;
-  var URLS = { 1: ["assets/bg-ruins.jpg", "assets/bg-ruins-mask.png?v=53"], 2: ["assets/bg-jungle.jpg", "assets/bg-jungle-mask.png?v=54"] };
-  var bgp = document.getElementById("bg-photo"), cv1 = document.getElementById("bg-fx"), cv2 = document.getElementById("bg-fx2"), cv3 = document.getElementById("bg-fx3");
-  if (!bgp || !cv2 || !cv3) return;
+  var SCENE_MS = 55 * 60 * 1000, NSCN = 4;
+  var URLS = [
+    ["assets/bg-church.jpg"],
+    ["assets/bg-ruins.jpg", "assets/bg-ruins-mask.png?v=53"],
+    ["assets/bg-jungle.jpg", "assets/bg-jungle-mask.png?v=55"],
+    ["assets/bg-snow.jpg", "assets/bg-snow-mask.png?v=55"]
+  ];
+  var CLS = { 1: "scene-ruins", 2: "scene-jungle", 3: "scene-snow" };
+  var bgp = document.getElementById("bg-photo"), cv = document.getElementById("bg-fx");
+  if (!bgp || !cv) return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var mobileMq = window.matchMedia("(max-width: 640px)");
-  var cur = 0, switching = false, fxs = {}, failed = {}, assets = {};
+  var cur = -1, switching = false, assets = {}, scn = {}, failed = {}, gl = null, glFailed = false;
+  var R = Math.random;
 
   function idxNow() { return Math.floor(Date.now() / SCENE_MS) % NSCN; }
   function loadImg(src) {
     return new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = rej; i.src = src; });
   }
   function ensureAssets(i) {
-    if (!URLS[i]) return Promise.reject(new Error("keine Dateien"));
     if (!assets[i]) assets[i] = Promise.all(URLS[i].map(loadImg));
     assets[i].catch(function () { assets[i] = null; });
     return assets[i];
   }
   function mk(s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
-  function makeStorm(img, mimg) {
-    var gl = cv2.getContext("webgl", { alpha: false, antialias: false });
-    if (!gl) throw new Error("kein WebGL");
-    var VS = "attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }";
-    var FS = `
+  var VS = "attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }";
+  var UNAMES = ["T", "B", "Mk", "uTex", "uRes", "uImg", "uMap", "G", "t", "uT", "I", "bv", "gr", "gk", "H0", "H1", "uGlow", "uF"];
+  function getGl() {
+    if (gl || glFailed) return gl;
+    try {
+      gl = cv.getContext("webgl", { alpha: false, antialias: false });
+      if (!gl) throw new Error("kein WebGL");
+      var bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); glFailed = true; gl = null; scn = {}; cv.classList.remove("on"); }, false);
+    } catch (e) { glFailed = true; gl = null; }
+    return gl;
+  }
+  function sh(type, src) {
+    var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o);
+    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o));
+    return o;
+  }
+  function mkTex(unit, im) {
+    var x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, x);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (im) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+    return x;
+  }
+  function buildScene(i, imgs) {
+    if (!getGl()) throw new Error("kein WebGL");
+    var def = DEFS[i](), pr = gl.createProgram();
+    gl.bindAttribLocation(pr, 0, "a");
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, def.fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error("link");
+    var U = {}; UNAMES.forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    var sc = { def: def, pr: pr, U: U, img: imgs[0], tx: [mkTex(0, imgs[0]), imgs[1] ? mkTex(1, imgs[1]) : null, null], last: 0 };
+    if (def.extraTex) sc.tx[2] = mkTex(2, null);
+    gl.useProgram(pr);
+    gl.uniform1i(U.T, 0); gl.uniform1i(U.uTex, 0); gl.uniform1i(U.Mk, 1); gl.uniform1i(U.B, 2);
+    if (def.init) def.init(gl, sc);
+    return sc;
+  }
+  function frame(i, ts) {
+    var sc = scn[i]; if (!sc || !gl || document.hidden || ts - sc.last < 33) return;
+    sc.last = ts;
+    var now = ts / 1000, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
+    var bw = Math.round(W * dpr), bh = Math.round(H * dpr);
+    if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; gl.viewport(0, 0, bw, bh); }
+    var IW = sc.img.naturalWidth, IH = sc.img.naturalHeight, scale, offX = 0, offY = 0;
+    if (mobileMq.matches) { scale = H / IH; offX = (W - IW * scale) * (window.__bgProgress || 0); }
+    else { scale = W / IW; offY = (H - IH * scale) / 2; }
+    var U = sc.U;
+    gl.useProgram(sc.pr);
+    for (var k = 0; k < 3; k++) if (sc.tx[k]) { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, sc.tx[k]); }
+    gl.uniform2f(U.uRes, bw, bh); gl.uniform2f(U.uImg, IW, IH); gl.uniform3f(U.uMap, scale * dpr, offX * dpr, offY * dpr);
+    gl.uniform1f(U.t, now); gl.uniform1f(U.uT, now);
+    sc.def.frame(gl, U, now, sc);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (!cv.classList.contains("on")) cv.classList.add("on");
+  }
+
+  var FS_CHURCH = `
+    precision mediump float;
+    uniform sampler2D uTex; uniform vec2 uRes; uniform vec2 uImg; uniform vec3 uMap;
+    uniform float uT; uniform float uGlow; uniform vec4 uF[6];
+    float sm(float a, float b, float x) { return smoothstep(a, b, x); }
+    void main() {
+      vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+      vec2 uv = ((p - uMap.yz) / uMap.x) / uImg;
+      if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+        gl_FragColor = vec4(0.106, 0.114, 0.082, 1.0); return;
+      }
+      vec2 base = uv;
+      float gust = 0.75 + 0.25 * sin(uT * 0.35) + 0.15 * sin(uT * 0.9 + 1.3);
+      float wGrass = sin(uT * 1.1 + uv.x * 5.0 + uv.y * 4.0) * gust;
+      float gR = sm(0.78, 0.86, uv.x) * sm(0.62, 0.76, uv.y) * 0.45;
+      float gM = sm(0.24, 0.30, uv.x) * (1.0 - sm(0.44, 0.50, uv.x)) * sm(0.50, 0.56, uv.y) * (1.0 - sm(0.66, 0.72, uv.y));
+      // Baeume im Wind: Stamm biegt sich als Ganzes, oben staerker (Hebel),
+      // dazu leichtes Laub-Flattern. Toter Baum im Vordergrund nur minimal.
+      float ygate = sm(0.03, 0.08, uv.y) * (1.0 - sm(0.38, 0.48, uv.y));
+      float bgT = sm(0.52, 0.58, uv.x) * (1.0 - sm(0.66, 0.70, uv.x)) + sm(0.93, 0.96, uv.x)
+                + sm(0.25, 0.275, uv.x) * (1.0 - sm(0.295, 0.315, uv.x));
+      float deadT = sm(0.68, 0.72, uv.x) * (1.0 - sm(0.94, 0.97, uv.x));
+      float hT = clamp((0.55 - uv.y) / 0.45, 0.0, 1.0);
+      float bendT = hT * hT;
+      float windT = (0.35 + 0.65 * sin(uT * 0.9 + uv.x * 3.0)) * gust;
+      float trAmp = (bgT * 0.0050 + deadT * 0.0005) * ygate;
+      uv.x += windT * bendT * trAmp;   // Gras bewusst ohne Verschiebung
+      vec3 col = texture2D(uTex, uv).rgb;
+      float asp = uImg.x / uImg.y;
+      float amb = 0.0;
+      vec3 add = vec3(0.0);
+      float lumMask = 0.35 + 0.65 * smoothstep(0.10, 0.5, dot(col, vec3(0.299, 0.587, 0.114)));
+      for (int i = 0; i < 6; i++) {
+        vec4 f = uF[i];
+        if (f.w > 0.002) {
+          vec2 d = (base - f.xy) * vec2(asp, 1.0);
+          d.y *= 1.8;                                  // am Horizont flach/breit
+          float r2 = dot(d, d);
+          float g = exp(-r2 / (f.z * f.z));
+          float c = exp(-r2 / (f.z * f.z * 0.22));      // weicher, groesserer Kern statt Punkt
+          float w = exp(-r2 / (f.z * f.z * 5.0));       // grossflaechiger Schein im Dunst
+          add += f.w * (vec3(1.0, 0.80, 0.55) * g * 0.70 + vec3(1.0, 0.93, 0.80) * c * 1.0 + vec3(1.0, 0.85, 0.65) * w * 0.12);
+          amb += f.w * 0.06;
+        }
+      }
+      col = col * (1.0 + amb + uGlow) + vec3(1.0, 0.78, 0.5) * uGlow * 0.12;
+      gl_FragColor = vec4(col + add * lumMask, 1.0);
+    }`;
+  var FS_STORM = `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
@@ -2304,105 +2418,7 @@ void main(){
   c += vec3(0.66, 0.72, 0.82) * r * (0.12 + 0.40 * lum + 0.35 * I);
   gl_FragColor = vec4(c, 1.);
 }`;
-    function sh(type, src) {
-      var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o);
-      if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o));
-      return o;
-    }
-    var pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error("link");
-    gl.useProgram(pr);
-    var bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    var al = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ["T", "B", "Mk", "uRes", "uImg", "uMap", "G", "t", "I", "bv", "gr", "gk"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
-    function mkTex(unit) {
-      var x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, x);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      return x;
-    }
-    var tT = mkTex(0), tB = mkTex(1), tM = mkTex(2);
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tT); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
-    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tM); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, mimg);
-    gl.uniform1i(U.T, 0); gl.uniform1i(U.B, 1); gl.uniform1i(U.Mk, 2);
-
-    // Blitz-Ebene: gezackter, verzweigter Blitz auf kleiner 2D-Flaeche, bei jedem sichtbaren Blitz neu gezeichnet
-    var oc = document.createElement("canvas"); oc.width = 640; oc.height = 360; var o2 = oc.getContext("2d");
-    function bolt(e) {
-      o2.globalCompositeOperation = "source-over"; o2.fillStyle = "#000"; o2.fillRect(0, 0, 640, 360);
-      var r = mk(e.seed); o2.globalCompositeOperation = "lighter";
-      function path(x, y, ang, len, w, depth) {
-        var pts = [[x, y]], cx = x, cy = y, a = ang, seg = Math.max(5, Math.floor(len / 8));
-        for (var i = 0; i < seg; i++) {
-          a += (r() - 0.5) * 0.8; a = a * 0.55 + ang * 0.45;
-          cx += Math.sin(a) * len / seg * 1.15; cy += Math.cos(a) * len / seg; pts.push([cx, cy]);
-          if (depth < 3 && r() < (depth === 0 ? 0.42 : 0.3) && i > 1) path(cx, cy, a + (r() < 0.5 ? -1 : 1) * (0.6 + r() * 0.6), len * (0.35 + r() * 0.3), w * 0.62, depth + 1);
-        }
-        var L = [[w * 8, "rgba(110,150,255,0.10)"], [w * 3.5, "rgba(150,185,255,0.25)"], [w * 1.4, "rgba(235,242,255,0.9)"], [w * 0.6, "rgba(255,255,255,1)"]];
-        for (var k = 0; k < L.length; k++) {
-          o2.lineWidth = L[k][0]; o2.strokeStyle = L[k][1]; o2.lineCap = "round"; o2.lineJoin = "round";
-          o2.beginPath(); o2.moveTo(pts[0][0], pts[0][1]); for (var j = 0; j < pts.length; j++) o2.lineTo(pts[j][0], pts[j][1]); o2.stroke();
-        }
-      }
-      path(e.x * 640, 0, (r() - 0.5) * 0.3, (0.14 + r() * 0.06) * 360, 2.4, 0);
-      o2.globalCompositeOperation = "source-over";
-    }
-
-    // Gewitter: alle 4-10 s ein Ereignis (sichtbarer Blitz / Aufleuchten hinter Wolken / Licht von der Seite)
-    var ev = [], nextAt = 1.5, lastEv = null, OFFS = [0, 0.11, 0.27, 0.40], AMP = [1, 0.55, 0.8, 0.4], R = Math.random;
-    function addEvent(now) {
-      var r = R();
-      ev.push({ t0: now, type: r < 0.40 ? "bolt" : (r < 0.75 ? "behind" : "side"), x: 0.28 + R() * 0.46, xb: 0.12 + R() * 0.76,
-                y: 0.05 + R() * 0.16, side: R() < 0.5 ? -0.15 : 1.15, seed: Math.floor(R() * 1e6), n: 1 + Math.floor(R() * 3) });
-    }
-    function pulse(d, a) { return d < 0 ? 0 : a * Math.exp(-d * 11) * (d < 0.8 ? 1 : 0); }
-    function state(t) {
-      var I = 0, E = null, vis = 0;
-      for (var i = 0; i < ev.length; i++) {
-        var e = ev[i], d = t - e.t0; if (d < -0.1 || d > 1.2) continue;
-        var s = 0, b = 0;
-        for (var k = 0; k <= e.n; k++) { var p = pulse(d - OFFS[k], AMP[k]); s += p; if (k < 2) b += p; }
-        if (s > I) { I = s; E = e; vis = b; }
-      }
-      return { I: Math.min(I, 1.2), E: E, vis: Math.min(vis, 1.1) };
-    }
-
-    var last = 0;
-    return {
-      frame: function (ts) {
-        if (document.hidden || ts - last < 33) return;
-        last = ts;
-        var now = ts / 1000, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        var W = cv2.clientWidth, H = cv2.clientHeight; if (!W || !H) return;
-        var bw = Math.round(W * dpr), bh = Math.round(H * dpr);
-        if (cv2.width !== bw || cv2.height !== bh) { cv2.width = bw; cv2.height = bh; gl.viewport(0, 0, bw, bh); }
-        var IW = img.naturalWidth, IH = img.naturalHeight, scale, offX = 0, offY = 0;
-        if (mobileMq.matches) { scale = H / IH; offX = (W - IW * scale) * (window.__bgProgress || 0); }
-        else { scale = W / IW; offY = (H - IH * scale) / 2; }
-        if (now >= nextAt) { addEvent(now); nextAt = now + 4 + R() * 6; }
-        while (ev.length && now - ev[0].t0 > 2) ev.shift();
-        var s = state(now), E = s.E, gx = 0.5, gy = 0.1, rad = 0.3, bv = 0, gk = 1;
-        if (E) {
-          if (E.type === "bolt") { gx = E.x; gy = 0.10; rad = 0.26; bv = s.vis; }
-          else if (E.type === "behind") { gx = E.xb; gy = E.y; rad = 0.20; }
-          else { gx = E.side; gy = 0.22; rad = 0.75; gk = 2.4; }
-          if (E.type === "bolt" && E !== lastEv) { bolt(E); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tB); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, oc); lastEv = E; }
-        }
-        gl.uniform2f(U.uRes, bw, bh); gl.uniform2f(U.uImg, IW, IH); gl.uniform3f(U.uMap, scale * dpr, offX * dpr, offY * dpr);
-        gl.uniform1f(U.t, now); gl.uniform1f(U.I, s.I); gl.uniform1f(U.bv, bv * 0.9); gl.uniform3f(U.G, gx, gy, 0); gl.uniform1f(U.gr, rad); gl.uniform1f(U.gk, gk);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        if (!cv2.classList.contains("on")) cv2.classList.add("on");
-      }
-    };
-  }
-
-  function makeJungle(img, mimg) {
-    var gl = cv3.getContext("webgl", { alpha: false, antialias: false });
-    if (!gl) throw new Error("kein WebGL");
-    var VS = "attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }";
-    var FS = `
+  var FS_JUNGLE = `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
@@ -2422,19 +2438,15 @@ float ash(vec2 p, float sc, float sp, float wd, float sd, float dens, float sz){
 vec3 hit(vec3 c, vec2 uv, vec4 H, float lum){
   if (H.z < 0.0) return c;
   float a = H.z;
-  float core = blob(uv, H.xy, 0.013 + a * 0.012) * exp(-a * 5.5);
-  float halo = blob(uv, H.xy, 0.070 + a * 0.05) * exp(-a * 7.0);
-  float fb = blob(uv, H.xy - vec2(0., a * 0.006), 0.018 + a * 0.028) * exp(-a * 2.4) * smoothstep(0.0, 0.07, a);
-  c += vec3(1.0, 0.86, 0.60) * core * 1.1 * (0.5 + 0.5 * lum);
-  c += vec3(1.0, 0.70, 0.38) * halo * 0.55 * (0.35 + 0.65 * lum);
-  c += vec3(1.0, 0.45, 0.14) * fb * 0.55 * (0.35 + 0.65 * lum);
-  vec2 d = vec2((uv.x - H.x) * 1.78, uv.y - H.y);
-  float ring = exp(-pow((length(d) - a * 0.17) / 0.011, 2.0)) * exp(-a * 3.2) * step(0.04, a);
-  c += vec3(1.0, 0.93, 0.82) * ring * 0.10 * (0.3 + lum);
-  vec2 pc = H.xy + vec2(0.0, -a * 0.011); float pr = 0.020 + a * 0.011;
-  float n = 0.72 + 0.28 * sin(uv.x * 62. + H.w + t * 0.4) * sin(uv.y * 48. + H.w * 1.7 - t * 0.3);
-  float pa = blob(uv, pc, pr) * n * smoothstep(0.15, 0.9, a) * exp(-a * 0.26) * 0.62;
-  c = mix(c, vec3(0.33, 0.30, 0.27), clamp(pa, 0.0, 0.8));
+  // einfaches, helles Aufleuchten: kurzer Anstieg, schneller Abfall, ein schwaches Nachflackern
+  float f = smoothstep(0.0, 0.05, a) * exp(-a * 7.0) + 0.45 * smoothstep(0.13, 0.17, a) * exp(-(a - 0.15) * 9.0);
+  f *= step(a, 1.6);
+  vec2 d = vec2((uv.x - H.x) * 1.78, (uv.y - H.y) * 2.3);   // am Horizont flach/breit
+  float core = exp(-dot(d, d) / (0.02 * 0.02 * (0.6 + H.w * 0.01)));
+  float glow = exp(-dot(d, d) / (0.075 * 0.075));
+  float wide = exp(-dot(d, d) / (0.19 * 0.19));
+  vec3 L = vec3(1.0, 0.90, 0.70);
+  c += L * (core * 0.95 + glow * 0.62 + wide * 0.16) * f * (0.45 + 0.55 * lum);
   return c;
 }
 void main(){
@@ -2469,108 +2481,210 @@ void main(){
   c = mix(c, vec3(0.50, 0.48, 0.46), clamp(a1 * 0.62, 0.0, 0.75));
   gl_FragColor = vec4(c, 1.);
 }`;
-    function sh(type, src) {
-      var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o);
-      if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o));
-      return o;
-    }
-    var pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error("link");
-    gl.useProgram(pr);
-    var bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    var al = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ["T", "Mk", "uRes", "uImg", "uMap", "t", "H0", "H1"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
-    function mkTex(unit, im) {
-      var x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, x);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
-      return x;
-    }
-    mkTex(0, img); mkTex(1, mimg);
-    gl.uniform1i(U.T, 0); gl.uniform1i(U.Mk, 1);
+  var FS_SNOW = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform sampler2D T, Mk; uniform vec2 uRes, uImg; uniform vec3 uMap; uniform float t; uniform vec4 H0, H1;
+float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float flake(vec2 p, float sc, float sp, float wd, float sd, float dens, float sz){
+  vec2 q = p * sc; q.y += t * sp; q.x -= t * wd + sin(t * 0.5 + sd) * 0.8;
+  vec2 c = floor(q); vec2 f = fract(q); float hh = h(c + sd);
+  vec2 ctr = vec2(h(c + sd + 3.1), h(c + sd + 7.7)) * 0.5 + 0.25;
+  ctr += 0.16 * vec2(sin(t * 1.1 + hh * 6.28), cos(t * 0.8 + hh * 5.1));
+  float on = step(1.0 - dens, h(c + sd + 1.3)); float s = sz * (0.7 + 0.6 * hh);
+  return on * smoothstep(s, s * 0.3, length(f - ctr)) * (0.6 + 0.4 * sin(t * 1.5 + hh * 40.));
+}
+// Aufleuchten aus dem verborgenen Hintergrund links/rechts: nur weiches Licht am Bildrand, wenig Reichweite
+vec3 hit(vec3 c, vec2 uv, vec4 H, float lum){
+  if (H.z < 0.0) return c;
+  float a = H.z;
+  float f = smoothstep(0.0, 0.06, a) * exp(-a * 6.5) + 0.5 * smoothstep(0.14, 0.19, a) * exp(-(a - 0.16) * 8.0);
+  f *= step(a, 1.6);
+  vec2 d = vec2((uv.x - H.x) * 1.78, (uv.y - H.y) * 1.5);
+  float glow = exp(-dot(d, d) / (0.17 * 0.17));
+  float wide = exp(-dot(d, d) / (0.32 * 0.32));
+  c += vec3(1.0, 0.88, 0.68) * (glow * 1.5 + wide * 0.40) * f * (0.55 + 0.45 * lum);
+  c.b -= glow * f * 0.22; c.g -= glow * f * 0.07;   // weisse Flaechen werden warm statt zu uebersaettigen
+  return c;
+}
+void main(){
+  vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  vec2 uv = ((p - uMap.yz) / uMap.x) / uImg;
+  if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) { gl_FragColor = vec4(0.30, 0.34, 0.40, 1.0); return; }
+  vec3 M = texture2D(Mk, uv).rgb;
+  vec2 o = M.g * vec2(sin(t * 0.55 + uv.y * 13.) * 0.0030 + sin(t * 0.31 + uv.y * 5.) * 0.0026, sin(t * 0.42 + uv.x * 9.) * 0.0016);
+  float p1 = fract(t / 12.0), p2 = fract(t / 12.0 + 0.5); float w1 = 1.0 - abs(2.0 * p1 - 1.0);
+  vec2 up = vec2(-0.003, 0.030) * M.g;
+  vec3 c = mix(texture2D(T, uv + o + up * p2).rgb, texture2D(T, uv + o + up * p1).rgb, w1);
+  float lum = dot(c, vec3(.3, .59, .11));
+  c = hit(c, uv, H0, lum); c = hit(c, uv, H1, lum);
+  // Schnee/Asche rechts im Hintergrund (Folge der Einschlaege): nur rechts oben/Mitte, nicht vor Kisten und Vordergrund
+  float rm = smoothstep(0.58, 0.72, uv.x) * (1.0 - smoothstep(0.38, 0.56, uv.y));
+  rm *= 1.0 - smoothstep(0.40, 0.46, uv.y) * smoothstep(0.80, 0.86, uv.x);
+  vec2 rp = gl_FragCoord.xy / (uRes.y / 450.);
+  float s1 = flake(rp, 0.070, 6.0, 1.6, 3., 0.22, 0.15) * 0.8 + flake(rp, 0.045, 9.0, 2.2, 11., 0.20, 0.16) + flake(rp, 0.030, 13.0, 3.0, 19., 0.16, 0.18);
+  float ash = flake(rp, 0.060, 8.0, 1.9, 29., 0.06, 0.10);
+  c = mix(c, vec3(0.97, 0.98, 1.0), clamp(s1 * 0.85 * rm, 0.0, 0.9));
+  c = mix(c, vec3(0.45, 0.45, 0.47), clamp(ash * 0.5 * rm, 0.0, 0.5));
+  gl_FragColor = vec4(c, 1.);
+}
+`;
 
-    // Einschlaege im Hintergrund: alle 5-12 s einer (bis zu zwei sichtbar), nur an freien Stellen im Dunst
-    var SPOTS = [[0.375, 0.345], [0.455, 0.355], [0.285, 0.410], [0.890, 0.215], [0.985, 0.380]];
-    var hits = [null, null], nextAt = 2.5, lastSpot = -1, R = Math.random;
-    function addHit(now) {
-      var k = Math.floor(R() * SPOTS.length); if (k === lastSpot) k = (k + 1 + Math.floor(R() * (SPOTS.length - 1))) % SPOTS.length;
-      lastSpot = k;
-      var slot = (!hits[0] || now - hits[0].t0 > 13) ? 0 : ((!hits[1] || now - hits[1].t0 > 13) ? 1 : (hits[0].t0 < hits[1].t0 ? 0 : 1));
-      hits[slot] = { t0: now, x: SPOTS[k][0] + (R() - 0.5) * 0.012, y: SPOTS[k][1] + (R() - 0.5) * 0.012, seed: R() * 100 };
-    }
-    function hv(e, now) { return e && now - e.t0 < 14 ? [e.x, e.y, now - e.t0, e.seed] : [0, 0, -1, 0]; }
+  var DEFS = [];
 
-    var last = 0;
+  // ---- 0 Kirche: Wind in Baeumen, weiche Einschlag-Lichtblitze im Dunst am Horizont
+  DEFS[0] = function () {
+    var flashes = [], nextAt = 1.0, arr = new Float32Array(24);
+    function spawn() {
+      var big = R() < 0.4, z = R(), x, y;
+      if (z < 0.20) { x = 0.40 + R() * 0.55; y = 0.04 + R() * 0.18; } else { x = 0.45 + R() * 0.55; y = 0.20 + R() * 0.20; }
+      var f = { x: x, y: y, r: big ? 0.08 + R() * 0.08 : 0.03 + R() * 0.045, a: big ? 0.8 + R() * 0.7 : 0.25 + R() * 0.4,
+                decay: big ? 0.35 + R() * 0.25 : 0.15 + R() * 0.15, pulses: [0], glob: big && R() < 0.5 };
+      var m = R();
+      if (m >= 0.35) f.pulses.push(0.09 + R() * 0.09);
+      if (m >= 0.70) f.pulses.push(0.24 + R() * 0.18);
+      return f;
+    }
+    function envelope(f, dt) {
+      var e = 0;
+      for (var i = 0; i < f.pulses.length; i++) { var k = dt - f.pulses[i]; if (k < 0) continue; e += (i ? 0.75 : 1) * (k < 0.03 ? k / 0.03 : Math.exp(-(k - 0.03) / f.decay)); }
+      return e * f.a;
+    }
     return {
-      frame: function (ts) {
-        if (document.hidden || ts - last < 33) return;
-        last = ts;
-        var now = ts / 1000, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        var W = cv3.clientWidth, H = cv3.clientHeight; if (!W || !H) return;
-        var bw = Math.round(W * dpr), bh = Math.round(H * dpr);
-        if (cv3.width !== bw || cv3.height !== bh) { cv3.width = bw; cv3.height = bh; gl.viewport(0, 0, bw, bh); }
-        var IW = img.naturalWidth, IH = img.naturalHeight, scale, offX = 0, offY = 0;
-        if (mobileMq.matches) { scale = H / IH; offX = (W - IW * scale) * (window.__bgProgress || 0); }
-        else { scale = W / IW; offY = (H - IH * scale) / 2; }
-        if (now >= nextAt) { addHit(now); nextAt = now + 5 + R() * 7; }
+      fs: FS_CHURCH,
+      frame: function (gl, U, now) {
+        if (now >= nextAt) { if (flashes.length < 6) { var f = spawn(); f.t0 = now; flashes.push(f); } nextAt = now + 0.8 + R() * 3.4; }
+        arr.fill(0);
+        for (var i = flashes.length - 1; i >= 0; i--) if (now - flashes[i].t0 > 3) flashes.splice(i, 1);
+        var glow = 0;
+        flashes.forEach(function (f, i) { var e = envelope(f, now - f.t0); arr[i * 4] = f.x; arr[i * 4 + 1] = f.y; arr[i * 4 + 2] = f.r; arr[i * 4 + 3] = e; if (f.glob) glow += e * 0.55; });
+        gl.uniform1f(U.uGlow, Math.min(glow, 0.9));
+        gl.uniform4fv(U.uF, arr);
+      }
+    };
+  };
+
+  // ---- 1 Ruinen im Gewitter (unveraendert aus WEBSTORM52/53)
+  DEFS[1] = function () {
+    var oc = document.createElement("canvas"); oc.width = 640; oc.height = 360; var o2 = oc.getContext("2d");
+    function bolt(e) {
+      o2.globalCompositeOperation = "source-over"; o2.fillStyle = "#000"; o2.fillRect(0, 0, 640, 360);
+      var r = mk(e.seed); o2.globalCompositeOperation = "lighter";
+      function path(x, y, ang, len, w, depth) {
+        var pts = [[x, y]], cx = x, cy = y, a = ang, seg = Math.max(5, Math.floor(len / 8));
+        for (var i = 0; i < seg; i++) {
+          a += (r() - 0.5) * 0.8; a = a * 0.55 + ang * 0.45;
+          cx += Math.sin(a) * len / seg * 1.15; cy += Math.cos(a) * len / seg; pts.push([cx, cy]);
+          if (depth < 3 && r() < (depth === 0 ? 0.42 : 0.3) && i > 1) path(cx, cy, a + (r() < 0.5 ? -1 : 1) * (0.6 + r() * 0.6), len * (0.35 + r() * 0.3), w * 0.62, depth + 1);
+        }
+        var L = [[w * 8, "rgba(110,150,255,0.10)"], [w * 3.5, "rgba(150,185,255,0.25)"], [w * 1.4, "rgba(235,242,255,0.9)"], [w * 0.6, "rgba(255,255,255,1)"]];
+        for (var k = 0; k < L.length; k++) {
+          o2.lineWidth = L[k][0]; o2.strokeStyle = L[k][1]; o2.lineCap = "round"; o2.lineJoin = "round";
+          o2.beginPath(); o2.moveTo(pts[0][0], pts[0][1]); for (var j = 0; j < pts.length; j++) o2.lineTo(pts[j][0], pts[j][1]); o2.stroke();
+        }
+      }
+      path(e.x * 640, 0, (r() - 0.5) * 0.3, (0.14 + r() * 0.06) * 360, 2.4, 0);
+      o2.globalCompositeOperation = "source-over";
+    }
+    var ev = [], nextAt = 1.5, lastEv = null, OFFS = [0, 0.11, 0.27, 0.40], AMP = [1, 0.55, 0.8, 0.4];
+    function addEvent(now) {
+      var r = R();
+      ev.push({ t0: now, type: r < 0.40 ? "bolt" : (r < 0.75 ? "behind" : "side"), x: 0.28 + R() * 0.46, xb: 0.12 + R() * 0.76,
+                y: 0.05 + R() * 0.16, side: R() < 0.5 ? -0.15 : 1.15, seed: Math.floor(R() * 1e6), n: 1 + Math.floor(R() * 3) });
+    }
+    function pulse(d, a) { return d < 0 ? 0 : a * Math.exp(-d * 11) * (d < 0.8 ? 1 : 0); }
+    function state(t) {
+      var I = 0, E = null, vis = 0;
+      for (var i = 0; i < ev.length; i++) {
+        var e = ev[i], d = t - e.t0; if (d < -0.1 || d > 1.2) continue;
+        var s = 0, b = 0;
+        for (var k = 0; k <= e.n; k++) { var p = pulse(d - OFFS[k], AMP[k]); s += p; if (k < 2) b += p; }
+        if (s > I) { I = s; E = e; vis = b; }
+      }
+      return { I: Math.min(I, 1.2), E: E, vis: Math.min(vis, 1.1) };
+    }
+    return {
+      fs: FS_STORM, extraTex: true,
+      frame: function (gl, U, now, sc) {
+        if (now >= nextAt) { addEvent(now); nextAt = now + 4 + R() * 6; }
+        while (ev.length && now - ev[0].t0 > 2) ev.shift();
+        var s = state(now), E = s.E, gx = 0.5, gy = 0.1, rad = 0.3, bv = 0, gk = 1;
+        if (E) {
+          if (E.type === "bolt") { gx = E.x; gy = 0.10; rad = 0.26; bv = s.vis; }
+          else if (E.type === "behind") { gx = E.xb; gy = E.y; rad = 0.20; }
+          else { gx = E.side; gy = 0.22; rad = 0.75; gk = 2.4; }
+          if (E.type === "bolt" && E !== lastEv) { bolt(E); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, sc.tx[2]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, oc); lastEv = E; }
+        }
+        gl.uniform1f(U.I, s.I); gl.uniform1f(U.bv, bv * 0.9); gl.uniform3f(U.G, gx, gy, 0); gl.uniform1f(U.gr, rad); gl.uniform1f(U.gk, gk);
+      },
+      init: function (gl, sc) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, sc.tx[2]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, oc); o2.fillStyle = "#000"; o2.fillRect(0, 0, 640, 360); }
+    };
+  };
+
+  // ---- 2 Dschungel-Ruinen / 3 Schneeberge: gemeinsame Einschlag-Verwaltung
+  function hitsDef(fs, spots, gapA, gapB, life, edge) {
+    var hits = [null, null], nextAt = 2.5, lastSpot = -1;
+    function add(now) {
+      var k = Math.floor(R() * spots.length); if (k === lastSpot) k = (k + 1 + Math.floor(R() * (spots.length - 1))) % spots.length;
+      lastSpot = k;
+      var slot = (!hits[0] || now - hits[0].t0 > life) ? 0 : ((!hits[1] || now - hits[1].t0 > life) ? 1 : (hits[0].t0 < hits[1].t0 ? 0 : 1));
+      var j = edge ? 0.05 : 0.012;
+      hits[slot] = { t0: now, x: spots[k][0] + (R() - 0.5) * j, y: spots[k][1] + (R() - 0.5) * j, seed: R() * 100 };
+    }
+    function hv(e, now) { return e && now - e.t0 < life ? [e.x, e.y, now - e.t0, e.seed] : [0, 0, -1, 0]; }
+    return {
+      fs: fs,
+      frame: function (gl, U, now) {
+        if (now >= nextAt) { add(now); nextAt = now + gapA + R() * gapB; }
         var a = hv(hits[0], now), b = hv(hits[1], now);
-        gl.uniform2f(U.uRes, bw, bh); gl.uniform2f(U.uImg, IW, IH); gl.uniform3f(U.uMap, scale * dpr, offX * dpr, offY * dpr);
-        gl.uniform1f(U.t, now); gl.uniform4f(U.H0, a[0], a[1], a[2], a[3]); gl.uniform4f(U.H1, b[0], b[1], b[2], b[3]);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-        if (!cv3.classList.contains("on")) cv3.classList.add("on");
+        gl.uniform4f(U.H0, a[0], a[1], a[2], a[3]); gl.uniform4f(U.H1, b[0], b[1], b[2], b[3]);
       }
     };
   }
+  DEFS[2] = function () { return hitsDef(FS_JUNGLE, [[0.375, 0.345], [0.455, 0.355], [0.285, 0.410], [0.360, 0.385], [0.300, 0.375], [0.500, 0.405], [0.890, 0.215], [0.985, 0.380]], 3.5, 6.5, 2, false); };
+  DEFS[3] = function () { return hitsDef(FS_SNOW, [[-0.04, 0.30], [-0.04, 0.18], [-0.03, 0.40], [1.04, 0.26], [1.04, 0.14], [1.03, 0.38]], 4.0, 5.0, 2, true); };
 
-  function initFx(i, imgs) {
-    if (fxs[i] || failed[i] || reduce || !imgs) return;
-    try { fxs[i] = i === 1 ? makeStorm(imgs[0], imgs[1]) : makeJungle(imgs[0], imgs[1]); } catch (e) { failed[i] = true; fxs[i] = null; }
+  function applyClasses(i) {
+    for (var k in CLS) { document.body.classList.toggle(CLS[k], +k === i); bgp.classList.toggle(CLS[k], +k === i); }
+  }
+  function startFx(i, imgs) {
+    if (scn[i] || failed[i] || reduce || !imgs) return;
+    try { scn[i] = buildScene(i, imgs); } catch (e) { failed[i] = true; scn[i] = null; }
   }
   function loop(ts) {
     requestAnimationFrame(loop);
     var s = window.__scene;
-    if (s > 0 && fxs[s]) fxs[s].frame(ts);
+    if (s >= 0 && scn[s]) frame(s, ts);
   }
   requestAnimationFrame(loop);
 
-  function applyClasses(i) {
-    document.body.classList.toggle("scene-ruins", i === 1);
-    bgp.classList.toggle("scene-ruins", i === 1);
-    document.body.classList.toggle("scene-jungle", i === 2);
-    bgp.classList.toggle("scene-jungle", i === 2);
-  }
   function setScene(i) {
     if (i === cur || switching) return;
     switching = true;
-    var go = function (imgs) {
-      window.__scene = -1;                         // alle Zeichenschleifen pausieren, Bild blendet aus
-      cv1.classList.remove("on"); cv2.classList.remove("on"); cv3.classList.remove("on"); bgp.style.opacity = "0";
+    ensureAssets(i).then(function (imgs) {
+      window.__scene = -1;                         // Zeichnen pausiert, Bild blendet ueber Dunkel aus
+      cv.classList.remove("on"); bgp.style.opacity = "0";
       setTimeout(function () {
-        cur = i; applyClasses(i);
-        if (i > 0 && imgs) initFx(i, imgs);
-        window.__scene = i;                         // 0: Kirche laeuft wieder, 1: Ruinen, 2: Dschungel
+        cur = i; applyClasses(i); startFx(i, imgs);
+        window.__scene = i;
         bgp.style.opacity = "1"; switching = false;
       }, 950);
-    };
-    if (i > 0) ensureAssets(i).then(go, function () { switching = false; }); else go(null);
+    }, function () { switching = false; });
   }
   function check() {
     var i = idxNow();
     if (i !== cur && !switching) setScene(i);
     var msToNext = SCENE_MS - (Date.now() % SCENE_MS), nx = (idxNow() + 1) % NSCN;
-    if (nx > 0 && nx !== cur && msToNext < 180000) ensureAssets(nx).catch(function () {});
+    if (nx !== cur && msToNext < 180000) ensureAssets(nx).catch(function () {});
   }
   window.__sceneCheck = check;
 
   // Start: richtige Szene sofort ohne Ueberblendung
   var first = idxNow();
-  if (first > 0) {
-    cur = first; window.__scene = first; applyClasses(first);
-    ensureAssets(first).then(function (imgs) { initFx(first, imgs); }, function () {});
-  } else { check(); }
+  cur = first; window.__scene = first; applyClasses(first);
+  ensureAssets(first).then(function (imgs) { startFx(first, imgs); }, function () {});
   setInterval(check, 20000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
 })();
@@ -2579,6 +2693,7 @@ void main(){
 <!-- WEBSTORM52 -->
 <!-- WEBSTORM53 -->
 <!-- WEBJUNGLE54 -->
+<!-- WEBSCENES55 -->
 </body>
 </html>
 
