@@ -1886,9 +1886,12 @@ function pagerSettle(dir, commit, next) {
   if (!oth) commit = false;
   if (commit && oth) {   /* WEBPAGER65: sanft nach oben scrollen, die neue Seite gleitet im Gleichschritt an ihren Platz */
     const off = PAGER._off || 0, S = window.scrollY, tb = document.querySelector(".tabs");
-    const ty = tb ? Math.max(0, Math.round(tb.getBoundingClientRect().top + S - 10)) : 0;
+    const ty = 0;   /* WEBPAGER66: ganz nach oben */
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (off > 0 || S > ty + 2) {
+    /* WEBPAGER67: hart nach ganz oben + Position kurz festhalten */
+    oth.style.top = "0px"; window.scrollTo(0, 0);
+    { let n67 = 0; (function k67() { if (window.scrollY > 0) window.scrollTo(0, 0); if (++n67 < 45) requestAnimationFrame(k67); })(); }
+    if (false) {
       const t0 = performance.now();
       const stepAnim = (now) => {
         const x = still ? 1 : Math.min(1, (now - t0) / PAGER_MS), p = 1 - Math.pow(1 - x, 3);
@@ -2835,7 +2838,7 @@ void main(){
 <!-- WEBSCENES59 -->
 <!-- WEBSCENES61 -->
 <!-- WEBSCENES62 -->
-<!-- WEBPAGER65 -->
+<!-- WEBPAGER65 --><!-- WEBPAGER66 --><!-- WEBPAGER67 -->
 </body>
 </html>
 
