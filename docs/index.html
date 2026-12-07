@@ -2313,7 +2313,7 @@ function initBackgroundFx() {
     ["assets/bg-church.jpg"],
     ["assets/bg-ruins.jpg?v=62", "assets/bg-ruins-mask.png?v=53"],
     ["assets/bg-jungle.jpg", "assets/bg-jungle-mask.png?v=55"],
-    ["assets/bg-snow.jpg?v=58", "assets/bg-snow-mask.png?v=59", "assets/bg-snow-clean.jpg?v=58"]
+    ["assets/bg-snow.jpg?v=58", "assets/bg-snow-mask.png?v=69", "assets/bg-snow-clean.jpg?v=58"]
   ];
   var CLS = { 1: "scene-ruins", 2: "scene-jungle", 3: "scene-snow" };
   var bgp = document.getElementById("bg-photo"), cv = document.getElementById("bg-fx");
@@ -2596,7 +2596,17 @@ void main(){
   vec2 o = vec2(sin(t * 0.55 + uv.y * 13.) * 0.0007 + sin(t * 0.31 + uv.y * 5.) * 0.0006, sin(t * 0.42 + uv.x * 9.) * 0.0012);
   float sk = uv.x < 0.625 ? 1.45 : 1.0; /* WEBSNOW68 */ float p1 = fract(t * sk / 10.0), p2 = fract(t * sk / 10.0 + 0.5); float w1 = 1.0 - abs(2.0 * p1 - 1.0);
   vec2 up = vec2(-0.0010, 0.044);
-  vec3 c = mix(samp(uv + (o + up * p2) * M.g), samp(uv + (o + up * p1) * M.g), w1);
+  float mgL = M.g;
+  if (uv.x < 0.64) {   // WEBSNOW70: helle Pixel (Wolken, heller Rand) bewegen sich nicht mit
+    float l0 = dot(samp(uv), vec3(.3, .59, .11));
+    mgL *= mix(1.0, smoothstep(0.64, 0.54, l0), smoothstep(0.17, 0.21, uv.y));
+  }
+  vec3 c = mix(samp(uv + (o + up * p2) * mgL), samp(uv + (o + up * p1) * mgL), w1);
+  if (uv.x < 0.64) {   // und es wird kein hellerer Hintergrund hereingezogen
+    vec3 c0 = samp(uv);
+    float dl = dot(c - c0, vec3(.3, .59, .11));
+    c = mix(c, c0, clamp((dl - 0.03) / 0.07, 0.0, 1.0));
+  }
   // Stromkabel liegt vor der Saeule: aus der Differenz Original/ohne Kabel zurueckholen
   vec2 tc0 = (uv - CR0) / CRS;
   if (tc0.x > 0.0 && tc0.x < 1.0 && tc0.y > 0.0 && tc0.y < 1.0) {
@@ -2840,6 +2850,8 @@ void main(){
 <!-- WEBSCENES62 -->
 <!-- WEBPAGER65 --><!-- WEBPAGER66 --><!-- WEBPAGER67 -->
 <!-- WEBSNOW68 -->
+<!-- WEBSNOW69 -->
+<!-- WEBSNOW70 -->
 </body>
 </html>
 
