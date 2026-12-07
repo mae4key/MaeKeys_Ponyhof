@@ -2312,7 +2312,7 @@ function initBackgroundFx() {
   var URLS = [
     ["assets/bg-church.jpg"],
     ["assets/bg-ruins.jpg?v=62", "assets/bg-ruins-mask.png?v=53"],
-    ["assets/bg-jungle.jpg", "assets/bg-jungle-mask.png?v=76"],
+    ["assets/bg-jungle.jpg", "assets/bg-jungle-mask.png?v=79"],
     ["assets/bg-snow.jpg?v=58", "assets/bg-snow-mask.png?v=75", "assets/bg-snow-clean.jpg?v=58"]
   ];
   var CLS = { 1: "scene-ruins", 2: "scene-jungle", 3: "scene-snow" };
@@ -2550,9 +2550,17 @@ void main(){
   float lum = dot(c, vec3(.3, .59, .11));
   // WEBJUNGLE77: dichter Rauch ueber der Steinsaeule - aufsteigende Rauch-Textur deckt Palmen im Rauch ab
   {
-    float core = smoothstep(0.45, 0.90, M.g);
-    float reg = smoothstep(0.350, 0.375, uv.x) * (1.0 - smoothstep(0.452, 0.472, uv.x)) * smoothstep(0.165, 0.190, uv.y) * (1.0 - smoothstep(0.388, 0.402, uv.y));
-    if (core * reg > 0.01) {
+    // WEBJUNGLE79: feste Saeulenform des dichten Rauchs (Ellipsenkette), reicht hoeher als die bewegte Maske
+    float dz = 0.0;
+    dz = max(dz, 1.0 - smoothstep(0.70, 1.0, length(vec2((uv.x - 0.405) / 0.020, (uv.y - 0.150) / 0.035))));
+    dz = max(dz, 1.0 - smoothstep(0.70, 1.0, length(vec2((uv.x - 0.405) / 0.026, (uv.y - 0.190) / 0.040))));
+    dz = max(dz, 1.0 - smoothstep(0.70, 1.0, length(vec2((uv.x - 0.405) / 0.030, (uv.y - 0.230) / 0.040))));
+    dz = max(dz, 1.0 - smoothstep(0.70, 1.0, length(vec2((uv.x - 0.400) / 0.035, (uv.y - 0.270) / 0.040))));
+    dz = max(dz, 1.0 - smoothstep(0.70, 1.0, length(vec2((uv.x - 0.407) / 0.037, (uv.y - 0.310) / 0.040))));
+    dz = max(dz, 1.0 - smoothstep(0.70, 1.0, length(vec2((uv.x - 0.414) / 0.043, (uv.y - 0.350) / 0.045))));
+    dz = max(dz, 1.0 - smoothstep(0.70, 1.0, length(vec2((uv.x - 0.415) / 0.044, (uv.y - 0.385) / 0.040))));
+    dz *= 1.0 - smoothstep(0.388, 0.402, uv.y);
+    if (dz > 0.01) {
       vec3 bl = vec3(0.0); float rr = 0.016;
       for (int i = 0; i < 9; i++) {
         vec2 d = vec2(mod(float(i), 3.0) - 1.0, floor(float(i) / 3.0) - 1.0) * rr;
@@ -2562,7 +2570,7 @@ void main(){
       vec2 sq = vec2(uv.x * 28.0, uv.y * 16.0 + t * 0.55);
       float sn = vn(sq) * 0.5 + vn(sq * 2.1 + vec2(3.0, 1.0)) * 0.3 + vn(sq * 4.3 + vec2(7.0, 5.0)) * 0.2;
       float g = clamp(bq, 0.42, 0.66) + (sn - 0.5) * 0.16;
-      float al = 0.85 * core * reg * smoothstep(0.68, 0.52, lum);
+      float al = 0.88 * dz * (0.55 + 0.45 * smoothstep(0.30, 0.60, sn));
       c = mix(c, vec3(g, g * 0.985, g * 0.965), al);
       lum = dot(c, vec3(.3, .59, .11));
     }
@@ -2917,6 +2925,7 @@ void main(){
 <!-- WEBJUNGLE76 -->
 <!-- WEBJUNGLE77 -->
 <!-- WEBJUNGLE78 -->
+<!-- WEBJUNGLE79 -->
 </body>
 </html>
 
