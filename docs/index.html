@@ -850,7 +850,7 @@
 
   /* WEBSTORM52: Szene Ruinen im Gewitter */
   .bg-photo { transition: opacity 0.9s ease; }
-  .bg-photo.scene-ruins { background-image: url("assets/bg-ruins.jpg"); }
+  .bg-photo.scene-ruins { background-image: url("assets/bg-ruins.jpg?v=62"); }
   #bg-fx2 {
     position: fixed;
     top: 0; right: 0; left: 0;
@@ -2249,7 +2249,7 @@ function initBackgroundFx() {
   var SCENE_MS = 55 * 60 * 1000, NSCN = 4;
   var URLS = [
     ["assets/bg-church.jpg"],
-    ["assets/bg-ruins.jpg", "assets/bg-ruins-mask.png?v=53"],
+    ["assets/bg-ruins.jpg?v=62", "assets/bg-ruins-mask.png?v=53"],
     ["assets/bg-jungle.jpg", "assets/bg-jungle-mask.png?v=55"],
     ["assets/bg-snow.jpg?v=58", "assets/bg-snow-mask.png?v=59", "assets/bg-snow-clean.jpg?v=58"]
   ];
@@ -2417,6 +2417,7 @@ void main(){
   float cl = sky + 0.35 * (1. - smoothstep(0.1, 0.55, uv.y));
   c += vec3(0.42, 0.52, 0.85) * gl * I * cl * (0.08 + 0.85 * lum) * 0.85 * gk;
   c *= 1. + I * 0.06 * (0.4 + gl);
+  { vec2 d2 = vec2((uv.x - G.x) * 1.78, uv.y - 0.27); c += vec3(0.50, 0.60, 0.92) * exp(-dot(d2, d2) / (0.075 * 0.075)) * G.z * (0.10 + 0.75 * lum); }   /* Umgebung der Einschlagstelle leuchtet auf */
   c += texture2D(B, uv).rgb * bv;
   vec2 rp = gl_FragCoord.xy / (uRes.y / 450.);
   float r = rain(rp, 0.50, 1.9, 1., 0.24) * 0.9 + rain(rp, 0.85, 2.5, 7., 0.2) * 0.8 + rain(rp, 1.4, 3.1, 13., 0.17) * 0.6;
@@ -2621,31 +2622,53 @@ void main(){
 
   // ---- 1 Ruinen im Gewitter (unveraendert aus WEBSTORM52/53)
   DEFS[1] = function () {
-    var oc = document.createElement("canvas"); oc.width = 640; oc.height = 360; var o2 = oc.getContext("2d");
+    var BW = 960, BH = 540, SC = 960 / 1672;
+    var oc = document.createElement("canvas"); oc.width = BW; oc.height = BH; var o2 = oc.getContext("2d");
+    // Blitz nach dem Original: zwei Einschlagstellen (Bildkoordinaten 1672x941): Turmdach bei x 725 / Dach rechts bei x 1160.
+    // Jede Linie: [Staerke, Deckkraft, Punkte]; Hauptstrang zuerst, danach Seitenaeste.
+    var BOLTS = [
+      [[1.00, 1.00, [[754,0],[752,7],[750,17],[742,25],[740,37],[735,50],[730,62],[730,75],[725,87],[719,97],[716,105],[705,112],[702,125],[701,140],[700,155],[706,165],[710,175],[711,187],[714,200],[719,212],[722,225],[725,237],[722,248]]],
+       [0.55, 0.85, [[701,114],[690,122],[680,127],[670,129],[660,136],[647,140],[640,147],[630,155],[625,162],[621,172],[610,179],[603,182]]],
+       [0.30, 0.45, [[700,155],[690,160],[680,167],[672,172],[665,177],[658,188],[652,196]]],
+       [0.32, 0.50, [[712,202],[702,212],[697,225],[692,240],[690,247]]],
+       [0.28, 0.45, [[720,191],[732,200],[742,210],[750,220],[760,225],[765,232]]]],
+      [[1.00, 1.00, [[1232,6],[1215,25],[1195,42],[1182,60],[1175,80],[1177,100],[1180,120],[1170,135],[1160,150],[1152,165],[1142,177],[1132,187],[1128,195]]],
+       [0.62, 0.90, [[1232,6],[1250,7],[1270,10],[1300,17],[1330,27],[1350,35],[1375,50],[1390,65],[1425,75],[1445,90],[1465,97],[1480,102],[1500,92],[1530,77],[1545,70]]],
+       [0.35, 0.60, [[1375,50],[1395,45],[1420,45],[1445,52]]],
+       [0.45, 0.70, [[1177,100],[1137,97],[1117,117],[1097,132],[1080,150],[1060,165]]],
+       [0.30, 0.50, [[1180,120],[1190,117],[1207,132],[1220,145],[1226,170],[1230,195]]],
+       [0.32, 0.55, [[1160,150],[1165,165],[1162,185]]]]
+    ];
+    var STRIKE = [0.434, 0.694];
     function bolt(e) {
-      o2.globalCompositeOperation = "source-over"; o2.fillStyle = "#000"; o2.fillRect(0, 0, 640, 360);
-      var r = mk(e.seed); o2.globalCompositeOperation = "lighter";
-      function path(x, y, ang, len, w, depth) {
-        var pts = [[x, y]], cx = x, cy = y, a = ang, seg = Math.max(5, Math.floor(len / 8));
-        for (var i = 0; i < seg; i++) {
-          a += (r() - 0.5) * 0.8; a = a * 0.55 + ang * 0.45;
-          cx += Math.sin(a) * len / seg * 1.15; cy += Math.cos(a) * len / seg; pts.push([cx, cy]);
-          if (depth < 3 && r() < (depth === 0 ? 0.42 : 0.3) && i > 1) path(cx, cy, a + (r() < 0.5 ? -1 : 1) * (0.6 + r() * 0.6), len * (0.35 + r() * 0.3), w * 0.62, depth + 1);
-        }
-        var L = [[w * 8, "rgba(110,150,255,0.10)"], [w * 3.5, "rgba(150,185,255,0.25)"], [w * 1.4, "rgba(235,242,255,0.9)"], [w * 0.6, "rgba(255,255,255,1)"]];
+      o2.globalCompositeOperation = "source-over"; o2.fillStyle = "#000"; o2.fillRect(0, 0, BW, BH);
+      var r = mk(e.seed), yk = e.which ? 1.24 : 1; o2.globalCompositeOperation = "lighter";
+      function stroke(pts, w, al) {
+        var L = [[w * 7, "rgba(110,150,255," + (0.08 * al) + ")"], [w * 3, "rgba(150,185,255," + (0.22 * al) + ")"], [w * 1.25, "rgba(235,242,255," + (0.85 * al) + ")"], [w * 0.55, "rgba(255,255,255," + al + ")"]];
         for (var k = 0; k < L.length; k++) {
           o2.lineWidth = L[k][0]; o2.strokeStyle = L[k][1]; o2.lineCap = "round"; o2.lineJoin = "round";
-          o2.beginPath(); o2.moveTo(pts[0][0], pts[0][1]); for (var j = 0; j < pts.length; j++) o2.lineTo(pts[j][0], pts[j][1]); o2.stroke();
+          o2.beginPath(); o2.moveTo(pts[0][0], pts[0][1]); for (var j = 1; j < pts.length; j++) o2.lineTo(pts[j][0], pts[j][1]); o2.stroke();
         }
       }
-      path(e.x * 640, 0, (r() - 0.5) * 0.3, (0.14 + r() * 0.06) * 360, 2.4, 0);
+      var T = BOLTS[e.which];
+      for (var q = 0; q < T.length; q++) {
+        var src = T[q][2], pts = [];
+        for (var i = 0; i < src.length; i++) {
+          var jx = (r() - 0.5) * 2.2, jy = (r() - 0.5) * 1.5;
+          pts.push([(src[i][0] + jx) * SC, (src[i][1] * yk + jy) * SC]);
+          if (i < src.length - 1) { var mx = (src[i][0] + src[i + 1][0]) / 2 + (r() - 0.5) * 3.0, my = (src[i][1] + src[i + 1][1]) / 2 * yk + (r() - 0.5) * 2.0; pts.push([mx * SC, my * SC]); }
+        }
+        if (q === 0 && e.which === 1) { /* oberes Ende des Hauptstrangs zum Bildrand verlaengern */ pts.unshift([(src[0][0] + 14) * SC, 0]); }
+        stroke(pts, 1.5 * T[q][0], T[q][1] * (q ? (0.8 + 0.2 * r()) : 1));
+      }
       o2.globalCompositeOperation = "source-over";
     }
     var ev = [], nextAt = 1.5, lastEv = null, OFFS = [0, 0.11, 0.27, 0.40], AMP = [1, 0.55, 0.8, 0.4];
     function addEvent(now) {
       var r = R();
-      ev.push({ t0: now, type: r < 0.40 ? "bolt" : (r < 0.75 ? "behind" : "side"), x: 0.28 + R() * 0.46, xb: 0.12 + R() * 0.76,
+      ev.push({ t0: now, type: r < 0.40 ? "bolt" : (r < 0.75 ? "behind" : "side"), x: 0.28 + R() * 0.46, which: R() < 0.6 ? 0 : 1, tx: 0, sx: 0, xb: 0.12 + R() * 0.76,
                 y: 0.05 + R() * 0.16, side: R() < 0.5 ? -0.15 : 1.15, seed: Math.floor(R() * 1e6), n: 1 + Math.floor(R() * 3) });
+      var q = ev[ev.length - 1]; q.tx = STRIKE[q.which];
     }
     function pulse(d, a) { return d < 0 ? 0 : a * Math.exp(-d * 11) * (d < 0.8 ? 1 : 0); }
     function state(t) {
@@ -2663,16 +2686,16 @@ void main(){
       frame: function (gl, U, now, sc) {
         if (now >= nextAt) { addEvent(now); nextAt = now + 4 + R() * 6; }
         while (ev.length && now - ev[0].t0 > 2) ev.shift();
-        var s = state(now), E = s.E, gx = 0.5, gy = 0.1, rad = 0.3, bv = 0, gk = 1;
+        var s = state(now), E = s.E, gx = 0.5, gy = 0.1, rad = 0.3, bv = 0, gk = 1, lk = 0;
         if (E) {
-          if (E.type === "bolt") { gx = E.x; gy = 0.10; rad = 0.26; bv = s.vis; }
+          if (E.type === "bolt") { gx = E.tx; gy = 0.17; rad = 0.20; bv = s.vis; gk = 0.30; lk = s.vis * 0.22; }
           else if (E.type === "behind") { gx = E.xb; gy = E.y; rad = 0.20; }
           else { gx = E.side; gy = 0.22; rad = 0.75; gk = 2.4; }
           if (E.type === "bolt" && E !== lastEv) { bolt(E); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, sc.tx[2]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, oc); lastEv = E; }
         }
-        gl.uniform1f(U.I, s.I); gl.uniform1f(U.bv, bv * 0.9); gl.uniform3f(U.G, gx, gy, 0); gl.uniform1f(U.gr, rad); gl.uniform1f(U.gk, gk);
+        gl.uniform1f(U.I, s.I); gl.uniform1f(U.bv, bv * 0.8); gl.uniform3f(U.G, gx, gy, lk * 0.9); gl.uniform1f(U.gr, rad); gl.uniform1f(U.gk, gk);
       },
-      init: function (gl, sc) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, sc.tx[2]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, oc); o2.fillStyle = "#000"; o2.fillRect(0, 0, 640, 360); }
+      init: function (gl, sc) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, sc.tx[2]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, oc); o2.fillStyle = "#000"; o2.fillRect(0, 0, BW, BH); }
     };
   };
 
@@ -2752,6 +2775,7 @@ void main(){
 <!-- WEBSCENES58 -->
 <!-- WEBSCENES59 -->
 <!-- WEBSCENES61 -->
+<!-- WEBSCENES62 -->
 </body>
 </html>
 
