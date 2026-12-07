@@ -2312,7 +2312,7 @@ function initBackgroundFx() {
   var URLS = [
     ["assets/bg-church.jpg"],
     ["assets/bg-ruins.jpg?v=62", "assets/bg-ruins-mask.png?v=53"],
-    ["assets/bg-jungle.jpg", "assets/bg-jungle-mask.png?v=79"],
+    ["assets/bg-jungle.jpg", "assets/bg-jungle-mask.png?v=80"],
     ["assets/bg-snow.jpg?v=58", "assets/bg-snow-mask.png?v=75", "assets/bg-snow-clean.jpg?v=58"]
   ];
   var CLS = { 1: "scene-ruins", 2: "scene-jungle", 3: "scene-snow" };
@@ -2555,8 +2555,8 @@ void main(){
     dz = max(dz, 1.0 - smoothstep(0.70, 1.0, length(vec2((uv.x - 0.405) / 0.020, (uv.y - 0.150) / 0.035))));
     dz = max(dz, 1.0 - smoothstep(0.70, 1.0, length(vec2((uv.x - 0.405) / 0.026, (uv.y - 0.190) / 0.040))));
     dz = max(dz, 1.0 - smoothstep(0.70, 1.0, length(vec2((uv.x - 0.405) / 0.030, (uv.y - 0.230) / 0.040))));
-    dz = max(dz, 1.0 - smoothstep(0.70, 1.0, length(vec2((uv.x - 0.400) / 0.035, (uv.y - 0.270) / 0.040))));
-    dz = max(dz, 1.0 - smoothstep(0.70, 1.0, length(vec2((uv.x - 0.407) / 0.037, (uv.y - 0.310) / 0.040))));
+    dz = max(dz, 1.0 - smoothstep(0.78, 1.0, length(vec2((uv.x - 0.407) / 0.040, (uv.y - 0.262) / 0.046))));   // WEBJUNGLE80
+    dz = max(dz, 1.0 - smoothstep(0.78, 1.0, length(vec2((uv.x - 0.412) / 0.041, (uv.y - 0.305) / 0.046))));
     dz = max(dz, 1.0 - smoothstep(0.70, 1.0, length(vec2((uv.x - 0.414) / 0.043, (uv.y - 0.350) / 0.045))));
     dz = max(dz, 1.0 - smoothstep(0.70, 1.0, length(vec2((uv.x - 0.415) / 0.044, (uv.y - 0.385) / 0.040))));
     dz *= 1.0 - smoothstep(0.388, 0.402, uv.y);
@@ -2567,10 +2567,10 @@ void main(){
         bl += texture2D(T, uv + o + up * 0.5 + vec2(d.x / 1.78, d.y)).rgb;
       }
       float bq = dot(bl / 9.0, vec3(.3, .59, .11));
-      vec2 sq = vec2(uv.x * 28.0, uv.y * 16.0 + t * 0.55);
+      vec2 sq = vec2(uv.x * 28.0 + sin(t * 0.3 + uv.y * 9.0) * 0.25, uv.y * 16.0 + t * 0.85);
       float sn = vn(sq) * 0.5 + vn(sq * 2.1 + vec2(3.0, 1.0)) * 0.3 + vn(sq * 4.3 + vec2(7.0, 5.0)) * 0.2;
-      float g = clamp(bq, 0.42, 0.66) + (sn - 0.5) * 0.16;
-      float al = 0.88 * dz * (0.55 + 0.45 * smoothstep(0.30, 0.60, sn));
+      float g = clamp(bq, 0.42, 0.66) + (sn - 0.5) * 0.30;
+      float al = min(1.0, 0.97 * dz * (0.62 + 0.45 * smoothstep(0.30, 0.60, sn)) * mix(0.45, 1.0, smoothstep(0.17, 0.25, uv.y)));
       c = mix(c, vec3(g, g * 0.985, g * 0.965), al);
       lum = dot(c, vec3(.3, .59, .11));
     }
@@ -2926,6 +2926,7 @@ void main(){
 <!-- WEBJUNGLE77 -->
 <!-- WEBJUNGLE78 -->
 <!-- WEBJUNGLE79 -->
+<!-- WEBJUNGLE80 -->
 </body>
 </html>
 
