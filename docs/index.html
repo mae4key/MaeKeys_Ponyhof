@@ -2351,29 +2351,29 @@ function initBackgroundFx() {
       // Baeume im Wind: Stamm biegt sich als Ganzes, oben staerker (Hebel),
       // dazu leichtes Laub-Flattern. Toter Baum im Vordergrund nur minimal.
       float ygate = sm(0.03, 0.08, uv.y) * (1.0 - sm(0.38, 0.48, uv.y));
-      float bgT = sm(0.52, 0.58, uv.x) * (1.0 - sm(0.66, 0.70, uv.x)) + sm(0.93, 0.96, uv.x)
+      float bgT = sm(0.52, 0.58, uv.x) * (1.0 - sm(0.635, 0.665, uv.x)) + sm(0.93, 0.96, uv.x)
                 + sm(0.25, 0.275, uv.x) * (1.0 - sm(0.295, 0.315, uv.x));
       float deadT = sm(0.68, 0.72, uv.x) * (1.0 - sm(0.94, 0.97, uv.x));
       float hT = clamp((0.55 - uv.y) / 0.45, 0.0, 1.0);
       float bendT = hT * hT;
       float windT = (0.35 + 0.65 * sin(uT * 0.9 + uv.x * 3.0)) * gust;
-      float trAmp = (bgT * 0.0050 + deadT * 0.0005) * ygate;
+      float trAmp = bgT * 0.0050 * ygate;   // toter Baum im Vordergrund: keine Bewegung
       uv.x += windT * bendT * trAmp;   // Gras bewusst ohne Verschiebung
       vec3 col = texture2D(uTex, uv).rgb;
       float asp = uImg.x / uImg.y;
       float amb = 0.0;
       vec3 add = vec3(0.0);
-      float lumMask = 0.35 + 0.65 * smoothstep(0.10, 0.5, dot(col, vec3(0.299, 0.587, 0.114)));
+      float lumMask = 0.08 + 0.92 * smoothstep(0.16, 0.55, dot(col, vec3(0.299, 0.587, 0.114)));   // nur Dunst wird beleuchtet, dunkle Staemme/Steine bleiben Silhouette
       for (int i = 0; i < 6; i++) {
         vec4 f = uF[i];
         if (f.w > 0.002) {
           vec2 d = (base - f.xy) * vec2(asp, 1.0);
-          d.y *= 1.8;                                  // am Horizont flach/breit
+          d.y *= 2.6;                                  // am Horizont flach/breit
           float r2 = dot(d, d);
           float g = exp(-r2 / (f.z * f.z));
-          float c = exp(-r2 / (f.z * f.z * 0.22));      // weicher, groesserer Kern statt Punkt
+          float c = exp(-r2 / (f.z * f.z * 0.40));      // weicher Kern, kein Punkt
           float w = exp(-r2 / (f.z * f.z * 5.0));       // grossflaechiger Schein im Dunst
-          add += f.w * (vec3(1.0, 0.80, 0.55) * g * 0.70 + vec3(1.0, 0.93, 0.80) * c * 1.0 + vec3(1.0, 0.85, 0.65) * w * 0.12);
+          add += f.w * (vec3(1.0, 0.80, 0.55) * g * 0.62 + vec3(1.0, 0.93, 0.80) * c * 0.62 + vec3(1.0, 0.85, 0.65) * w * 0.20);
           amb += f.w * 0.06;
         }
       }
@@ -2586,14 +2586,18 @@ void main(){
   // ---- 0 Kirche: Wind in Baeumen, weiche Einschlag-Lichtblitze im Dunst am Horizont
   DEFS[0] = function () {
     var flashes = [], nextAt = 1.0, arr = new Float32Array(24);
+    // Einschlaege hinter dem Wald: feste Stellen entlang der fernen Baumlinie (Dunst), mit kleiner Streuung, selten in den Wolken
+    var SP = [[0.58, 0.37], [0.63, 0.35], [0.68, 0.36], [0.73, 0.34], [0.78, 0.36], [0.83, 0.34], [0.88, 0.35], [0.93, 0.33], [0.97, 0.37], [0.61, 0.39], [0.90, 0.40]];
+    var lastSp = -1;
     function spawn() {
-      var big = R() < 0.4, z = R(), x, y;
-      if (z < 0.20) { x = 0.40 + R() * 0.55; y = 0.04 + R() * 0.18; } else { x = 0.45 + R() * 0.55; y = 0.20 + R() * 0.20; }
-      var f = { x: x, y: y, r: big ? 0.08 + R() * 0.08 : 0.03 + R() * 0.045, a: big ? 0.8 + R() * 0.7 : 0.25 + R() * 0.4,
-                decay: big ? 0.35 + R() * 0.25 : 0.15 + R() * 0.15, pulses: [0], glob: big && R() < 0.5 };
+      var big = R() < 0.30, x, y, k;
+      if (R() < 0.12) { x = 0.55 + R() * 0.40; y = 0.12 + R() * 0.12; }          // seltener: Aufleuchten in den Wolken
+      else { do { k = Math.floor(R() * SP.length); } while (k === lastSp); lastSp = k; x = SP[k][0] + (R() - 0.5) * 0.03; y = SP[k][1] + (R() - 0.5) * 0.025; }
+      var f = { x: x, y: y, r: big ? 0.07 + R() * 0.05 : 0.035 + R() * 0.035, a: big ? 0.55 + R() * 0.40 : 0.22 + R() * 0.30,
+                decay: big ? 0.28 + R() * 0.20 : 0.12 + R() * 0.12, pulses: [0], glob: big && R() < 0.35 };
       var m = R();
-      if (m >= 0.35) f.pulses.push(0.09 + R() * 0.09);
-      if (m >= 0.70) f.pulses.push(0.24 + R() * 0.18);
+      if (m >= 0.45) f.pulses.push(0.07 + R() * 0.08);
+      if (m >= 0.80) f.pulses.push(0.20 + R() * 0.16);
       return f;
     }
     function envelope(f, dt) {
@@ -2604,11 +2608,11 @@ void main(){
     return {
       fs: FS_CHURCH,
       frame: function (gl, U, now) {
-        if (now >= nextAt) { if (flashes.length < 6) { var f = spawn(); f.t0 = now; flashes.push(f); } nextAt = now + 0.8 + R() * 3.4; }
+        if (now >= nextAt) { if (flashes.length < 6) { var f = spawn(); f.t0 = now; flashes.push(f); } nextAt = now + (R() < 0.3 ? 0.4 + R() * 0.8 : 1.6 + R() * 4.2); }
         arr.fill(0);
         for (var i = flashes.length - 1; i >= 0; i--) if (now - flashes[i].t0 > 3) flashes.splice(i, 1);
         var glow = 0;
-        flashes.forEach(function (f, i) { var e = envelope(f, now - f.t0); arr[i * 4] = f.x; arr[i * 4 + 1] = f.y; arr[i * 4 + 2] = f.r; arr[i * 4 + 3] = e; if (f.glob) glow += e * 0.55; });
+        flashes.forEach(function (f, i) { var e = envelope(f, now - f.t0); arr[i * 4] = f.x; arr[i * 4 + 1] = f.y; arr[i * 4 + 2] = f.r; arr[i * 4 + 3] = e; if (f.glob) glow += e * 0.35; });
         gl.uniform1f(U.uGlow, Math.min(glow, 0.9));
         gl.uniform4fv(U.uF, arr);
       }
@@ -2747,6 +2751,7 @@ void main(){
 <!-- WEBSCENES57 -->
 <!-- WEBSCENES58 -->
 <!-- WEBSCENES59 -->
+<!-- WEBSCENES61 -->
 </body>
 </html>
 
