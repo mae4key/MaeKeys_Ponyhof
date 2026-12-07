@@ -2650,6 +2650,7 @@ void main(){
   float an = fbm(vec2(uv.x * 4.2 - t * 0.030, uv.y * 3.0 - t * 0.022) * 1.0 + vec2(5.3, 1.7));
   float ac = smoothstep(0.50, 0.74, an) * cm;
   c = mix(c, vec3(0.34, 0.33, 0.35), ac * 0.34);
+  c *= 0.87 - 0.12 * smoothstep(0.35, 0.85, dot(c, vec3(.3, .59, .11)));   // WEBSNOW71: abdunkeln
   gl_FragColor = vec4(c, 1.);
 }
 `;
@@ -2852,6 +2853,7 @@ void main(){
 <!-- WEBSNOW68 -->
 <!-- WEBSNOW69 -->
 <!-- WEBSNOW70 -->
+<!-- WEBSNOW71 -->
 </body>
 </html>
 
