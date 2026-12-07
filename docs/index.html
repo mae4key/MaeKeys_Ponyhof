@@ -2067,38 +2067,44 @@ function initBackgroundPan() {
 
 initBackgroundPan();
 
-/* WEBSCROLL63: Scrollbereich kurzer Seiten (mobil): genug fuer den Hintergrund-Schwenk, am Ende noch >= 30 % Seiteninhalt */
+/* WEBSCROLL64: Scrollbereich kurzer Seiten (mobil): genug fuer den Hintergrund-Schwenk, am Ende >= 30 % Seiteninhalt.
+   Fester Abstandhalter im Wisch-Bereich; Hoehe wird nur bei echter Aenderung gesetzt (kein Zuruecksetzen -> kein Springen). */
 (function () {
   var mq = window.matchMedia("(max-width: 640px)");
   var P = document.getElementById("pager"), bg = document.getElementById("bg-photo");
   if (!P || !bg) return;
-  var busy = false;
+  var sp = document.createElement("div");
+  sp.setAttribute("aria-hidden", "true"); sp.style.cssText = "height:0;pointer-events:none;";
+  P.appendChild(sp);
+  var cur = 0, busy = false;
   function fit() {
     busy = false;
-    P.style.minHeight = "";
-    if (!mq.matches) return;
-    var vh = bg.offsetHeight || window.innerHeight;
-    var sec = P.querySelector("section.pg-active") || P;
-    var secBottom = sec.getBoundingClientRect().bottom + window.scrollY;
-    var S0 = document.documentElement.scrollHeight - vh;          /* vorhandener Scrollweg */
-    var S = Math.max(S0, Math.min(0.6 * vh, secBottom - 0.3 * vh)); /* gewuenscht: 60 % der Hoehe, aber am Ende >= 30 % Inhalt */
-    if (S > S0 + 1) {
-      P.style.minHeight = Math.ceil(P.offsetHeight + (S - S0)) + "px";
+    var want = 0;
+    if (mq.matches) {
+      var vh = bg.offsetHeight || window.innerHeight;
+      var sec = P.querySelector("section.pg-active") || P;
+      var secBottom = sec.getBoundingClientRect().bottom + window.scrollY;
+      var S0 = document.documentElement.scrollHeight - cur - vh;      /* Scrollweg ohne Abstandhalter */
+      var S = Math.max(S0, Math.min(0.6 * vh, secBottom - 0.3 * vh));
+      want = Math.max(0, Math.round(S - S0));
+    }
+    if (Math.abs(want - cur) > 2) {
+      cur = want; sp.style.height = want + "px";
       window.dispatchEvent(new Event("scroll"));
     }
   }
   function sched() { if (!busy) { busy = true; requestAnimationFrame(fit); } }
   if (window.ResizeObserver) {
     var ro = new ResizeObserver(sched);
-    Array.prototype.forEach.call(P.children, function (c) { ro.observe(c); });
+    Array.prototype.forEach.call(P.children, function (c) { if (c !== sp) ro.observe(c); });
   }
   window.addEventListener("resize", sched);
   window.addEventListener("load", sched);
   document.addEventListener("toggle", sched, true);
-  setInterval(sched, 1500);
+  setInterval(sched, 2000);
   sched();
 })();
-/* WEBSCROLL63 Ende */
+/* WEBSCROLL64 Ende */
 
 // Lebendiger Hintergrund (WebGL): Wind in Baeumen und Gras, dazu unregelmaessige
 // Explosions-Lichtblitze. Ohne WebGL oder bei "Bewegung reduzieren" bleibt das
