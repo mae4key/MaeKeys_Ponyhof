@@ -760,11 +760,7 @@
   /* WEBSWIPE33: Wischen auch im leeren Bereich unter kurzen Seiten */
   .pager { min-height: calc(100vh - 11rem); min-height: calc(100svh - 11rem); }
   /* WEBSWIPE33 Ende */
-  /* WEBSCROLL60: mobil immer genug Scrollbereich fuer den Hintergrund-Schwenk */
-  @media (max-width: 640px) {
-    .pager { min-height: calc(100vh - 11rem + 70vh); min-height: calc(100svh - 11rem + 70svh); }
-  }
-  /* WEBSCROLL60 Ende */
+  /* WEBSCROLL60 durch WEBSCROLL63 (JS) ersetzt */
   /* WEBPH32: goldene Pfeile, Ponyhof-Ueberschriften als Aufklapper, Discord-Knopf, Ranking-Seiten */
   details > summary::marker { color: var(--brass); }
   details > summary::-webkit-details-marker { color: var(--brass); }
@@ -2070,6 +2066,39 @@ function initBackgroundPan() {
 }
 
 initBackgroundPan();
+
+/* WEBSCROLL63: Scrollbereich kurzer Seiten (mobil): genug fuer den Hintergrund-Schwenk, am Ende noch >= 30 % Seiteninhalt */
+(function () {
+  var mq = window.matchMedia("(max-width: 640px)");
+  var P = document.getElementById("pager"), bg = document.getElementById("bg-photo");
+  if (!P || !bg) return;
+  var busy = false;
+  function fit() {
+    busy = false;
+    P.style.minHeight = "";
+    if (!mq.matches) return;
+    var vh = bg.offsetHeight || window.innerHeight;
+    var sec = P.querySelector("section.pg-active") || P;
+    var secBottom = sec.getBoundingClientRect().bottom + window.scrollY;
+    var S0 = document.documentElement.scrollHeight - vh;          /* vorhandener Scrollweg */
+    var S = Math.max(S0, Math.min(0.6 * vh, secBottom - 0.3 * vh)); /* gewuenscht: 60 % der Hoehe, aber am Ende >= 30 % Inhalt */
+    if (S > S0 + 1) {
+      P.style.minHeight = Math.ceil(P.offsetHeight + (S - S0)) + "px";
+      window.dispatchEvent(new Event("scroll"));
+    }
+  }
+  function sched() { if (!busy) { busy = true; requestAnimationFrame(fit); } }
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(sched);
+    Array.prototype.forEach.call(P.children, function (c) { ro.observe(c); });
+  }
+  window.addEventListener("resize", sched);
+  window.addEventListener("load", sched);
+  document.addEventListener("toggle", sched, true);
+  setInterval(sched, 1500);
+  sched();
+})();
+/* WEBSCROLL63 Ende */
 
 // Lebendiger Hintergrund (WebGL): Wind in Baeumen und Gras, dazu unregelmaessige
 // Explosions-Lichtblitze. Ohne WebGL oder bei "Bewegung reduzieren" bleibt das
