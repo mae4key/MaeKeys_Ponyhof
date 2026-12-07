@@ -760,6 +760,11 @@
   /* WEBSWIPE33: Wischen auch im leeren Bereich unter kurzen Seiten */
   .pager { min-height: calc(100vh - 11rem); min-height: calc(100svh - 11rem); }
   /* WEBSWIPE33 Ende */
+  /* WEBSCROLL60: mobil immer genug Scrollbereich fuer den Hintergrund-Schwenk */
+  @media (max-width: 640px) {
+    .pager { min-height: calc(100vh - 11rem + 70vh); min-height: calc(100svh - 11rem + 70svh); }
+  }
+  /* WEBSCROLL60 Ende */
   /* WEBPH32: goldene Pfeile, Ponyhof-Ueberschriften als Aufklapper, Discord-Knopf, Ranking-Seiten */
   details > summary::marker { color: var(--brass); }
   details > summary::-webkit-details-marker { color: var(--brass); }
