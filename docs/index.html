@@ -2323,7 +2323,16 @@ function initBackgroundFx() {
   var cur = -1, switching = false, assets = {}, scn = {}, failed = {}, gl = null, glFailed = false;
   var R = Math.random;
 
-  function idxNow() { return Math.floor(Date.now() / SCENE_MS) % NSCN; }
+  /* WEBPONY74: manueller Wechsel per Pony-Klick; ab Klick laeuft die volle Szenendauer */
+  var MAN = null;
+  try { MAN = JSON.parse(localStorage.getItem("mp-scene") || "null"); } catch (e) { MAN = null; }
+  if (MAN && !(typeof MAN.t === "number" && typeof MAN.i === "number" && MAN.t <= Date.now())) MAN = null;
+  function manPhase() { return MAN ? Math.floor((Date.now() - MAN.t) / SCENE_MS) : 0; }
+  function idxNow() {
+    if (MAN) return (((MAN.i + manPhase()) % NSCN) + NSCN) % NSCN;
+    return Math.floor(Date.now() / SCENE_MS) % NSCN;
+  }
+  function msUntilNext() { return MAN ? SCENE_MS - ((Date.now() - MAN.t) % SCENE_MS) : SCENE_MS - (Date.now() % SCENE_MS); }
   function loadImg(src) {
     return new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = rej; i.src = src; });
   }
@@ -2826,7 +2835,7 @@ void main(){
   function check() {
     var i = idxNow();
     if (i !== cur && !switching) setScene(i);
-    var msToNext = SCENE_MS - (Date.now() % SCENE_MS), nx = (idxNow() + 1) % NSCN;
+    var msToNext = msUntilNext(), nx = (idxNow() + 1) % NSCN;
     if (nx !== cur && msToNext < 180000) ensureAssets(nx).catch(function () {});
   }
   window.__sceneCheck = check;
@@ -2836,6 +2845,21 @@ void main(){
   cur = first; window.__scene = first; applyClasses(first);
   ensureAssets(first).then(function (imgs) { startFx(first, imgs); }, function () {});
   setInterval(check, 20000);
+  (function () {   /* WEBPONY74 */
+    var pony = document.querySelector(".site-header .mascot");
+    if (!pony) return;
+    pony.style.cursor = "pointer"; pony.style.pointerEvents = "auto";
+    pony.setAttribute("tabindex", "0"); pony.setAttribute("role", "button");
+    pony.setAttribute("aria-label", "Hintergrund wechseln (Pony)");
+    function go() {
+      if (switching) return;
+      MAN = { t: Date.now(), i: (cur + 1) % NSCN };
+      try { localStorage.setItem("mp-scene", JSON.stringify(MAN)); } catch (e) {}
+      check();
+    }
+    pony.addEventListener("click", go);
+    pony.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  })();
   document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
 })();
 
@@ -2857,6 +2881,7 @@ void main(){
 <!-- WEBSNOW71 -->
 <!-- WEBSNOW72 -->
 <!-- WEBSNOW73 -->
+<!-- WEBPONY74 -->
 </body>
 </html>
 
