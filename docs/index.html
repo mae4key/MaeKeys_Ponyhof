@@ -2570,9 +2570,17 @@ void main(){
   // Feuer links: leichtes Flackern
   float fire = blob(uv, vec2(0.255, 0.516), 0.022);
   float fn77 = vn(vec2(t * 3.1, 1.7)) * 0.5 + vn(vec2(t * 7.3, 9.3)) * 0.3 + vn(vec2(t * 15.0, 4.4)) * 0.2;   // WEBJUNGLE77: lebendiges, unregelmaessiges Flackern
-  float fl = 0.12 + 1.0 * smoothstep(0.22, 0.78, fn77);
-  c *= 1.0 + 0.40 * fire * fl;
-  c += vec3(1.0, 0.45, 0.12) * fire * 0.05 * fl;
+  // WEBJUNGLE78: Feuer wie beim Schneebild - Schein wandert, Flammenhoehe wechselt, Helligkeit unregelmaessig
+  float fn = vn(vec2(t * 2.3, 1.7)) * 0.6 + vn(vec2(t * 5.1, 9.3)) * 0.4;
+  float fl = 0.50 + 0.75 * clamp((fn - 0.28) / 0.44, 0.0, 1.0);
+  float fh = 0.70 + 0.80 * vn(vec2(t * 3.7, 6.2));
+  vec2 fq = vec2((uv.x - 0.257) * 1.78, uv.y - 0.514);
+  fq += vec2(vn(vec2(t * 1.7, 4.1)) - 0.5, vn(vec2(t * 2.1, 8.8)) - 0.5) * vec2(0.014, 0.010);
+  vec2 fd = vec2(fq.x / 0.017, fq.y < 0.0 ? fq.y / (0.022 * fh) : fq.y / 0.010);
+  float flame = exp(-dot(fd, fd));
+  float fglow = exp(-dot(fq, fq) / (0.034 * 0.034));
+  c *= 1.0 + 0.22 * fire * fl;
+  c += vec3(1.0, 0.56, 0.18) * (flame * 0.50 + fglow * 0.09) * fl;
   c = hit(c, uv, H0, lum); c = hit(c, uv, H1, lum);
   // Aschenregen: feine graue Flocken, drei Tiefen
   vec2 rp = gl_FragCoord.xy / (uRes.y / 450.);
@@ -2908,6 +2916,7 @@ void main(){
 <!-- WEBSNOW75 -->
 <!-- WEBJUNGLE76 -->
 <!-- WEBJUNGLE77 -->
+<!-- WEBJUNGLE78 -->
 </body>
 </html>
 
