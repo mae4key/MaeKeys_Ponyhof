@@ -2313,7 +2313,7 @@ function initBackgroundFx() {
     ["assets/bg-church.jpg"],
     ["assets/bg-ruins.jpg?v=62", "assets/bg-ruins-mask.png?v=53"],
     ["assets/bg-jungle.jpg", "assets/bg-jungle-mask.png?v=55"],
-    ["assets/bg-snow.jpg?v=58", "assets/bg-snow-mask.png?v=69", "assets/bg-snow-clean.jpg?v=58"]
+    ["assets/bg-snow.jpg?v=58", "assets/bg-snow-mask.png?v=73", "assets/bg-snow-clean.jpg?v=58"]
   ];
   var CLS = { 1: "scene-ruins", 2: "scene-jungle", 3: "scene-snow" };
   var bgp = document.getElementById("bg-photo"), cv = document.getElementById("bg-fx");
@@ -2600,7 +2600,7 @@ void main(){
   if (uv.x < 0.64) {   // WEBSNOW70: helle Pixel (Wolken, heller Rand) bewegen sich nicht mit
     float l0 = dot(samp(uv), vec3(.3, .59, .11));
     mgL *= mix(1.0, smoothstep(0.64, 0.54, l0), smoothstep(0.17, 0.21, uv.y));
-    mgL *= 1.0 + 0.6 * smoothstep(0.52, 0.42, l0) * smoothstep(0.33, 0.27, uv.y) * smoothstep(0.455, 0.49, uv.x) * smoothstep(0.62, 0.58, uv.x);   // WEBSNOW72
+    mgL *= 1.0 + 0.6 * smoothstep(0.52, 0.42, l0) * smoothstep(0.46, 0.38, uv.y) * smoothstep(0.455, 0.49, uv.x) * smoothstep(0.64, 0.60, uv.x);   // WEBSNOW72
   }
   vec3 c = mix(samp(uv + (o + up * p2) * mgL), samp(uv + (o + up * p1) * mgL), w1);
   if (uv.x < 0.64) {   // und es wird kein hellerer Hintergrund hereingezogen
@@ -2856,6 +2856,7 @@ void main(){
 <!-- WEBSNOW70 -->
 <!-- WEBSNOW71 -->
 <!-- WEBSNOW72 -->
+<!-- WEBSNOW73 -->
 </body>
 </html>
 
