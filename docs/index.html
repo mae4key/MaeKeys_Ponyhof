@@ -2246,7 +2246,7 @@ function initBackgroundFx() {
     ["assets/bg-church.jpg"],
     ["assets/bg-ruins.jpg", "assets/bg-ruins-mask.png?v=53"],
     ["assets/bg-jungle.jpg", "assets/bg-jungle-mask.png?v=55"],
-    ["assets/bg-snow.jpg", "assets/bg-snow-mask.png?v=57", "assets/bg-snow-clean.jpg?v=57"]
+    ["assets/bg-snow.jpg?v=58", "assets/bg-snow-mask.png?v=58", "assets/bg-snow-clean.jpg?v=58"]
   ];
   var CLS = { 1: "scene-ruins", 2: "scene-jungle", 3: "scene-snow" };
   var bgp = document.getElementById("bg-photo"), cv = document.getElementById("bg-fx");
@@ -2487,7 +2487,7 @@ precision highp float;
 precision mediump float;
 #endif
 uniform sampler2D T, Mk, C; uniform vec2 uRes, uImg; uniform vec3 uMap; uniform float t; uniform vec4 H0, H1;
-const vec2 CR0 = vec2(0.66, 0.18), CRS = vec2(0.20, 0.40);   // Ausschnitt der Fontaene ohne Stromkabel (Textur C)
+const vec2 CR0 = vec2(0.62, 0.28), CRS = vec2(0.14, 0.28);   // Ausschnitt der Fontaene ohne Stromkabel (Textur C)
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + vec2(1., 1.)), f.x), f.y); }
@@ -2536,28 +2536,32 @@ void main(){
     c = mix(c, c - wd, 1.0);
   }
   float lum = dot(c, vec3(.3, .59, .11));
-  // Rauchsaeule ueber der Einschlagstelle: weiche graue Schwaden, steigen langsam auf und verbreitern sich
-  float hgt = clamp((0.53 - uv.y) / 0.33, 0.0, 1.0);
-  float cx = 0.742 - hgt * 0.035 + sin(t * 0.25 + hgt * 4.0) * 0.006 * hgt;
-  float dx = (uv.x - cx) * 1.78, cw = 0.035 + hgt * 0.085;
-  float shape = exp(-dx * dx / (cw * cw)) * smoothstep(0.0, 0.10, hgt) * (1.0 - smoothstep(0.78, 1.0, hgt));
+  // zweite Rauchsaeule (Feuer): weiche graue Schwaden steigen langsam auf, ziehen leicht nach rechts
+  float hgt = clamp((0.535 - uv.y) / 0.30, 0.0, 1.0);
+  float cx = 0.672 + hgt * 0.030 + sin(t * 0.25 + hgt * 4.0) * 0.005 * hgt;
+  float dx = (uv.x - cx) * 1.78, cw = 0.030 + hgt * 0.060;
+  float shape = exp(-dx * dx / (cw * cw)) * smoothstep(0.0, 0.12, hgt) * (1.0 - smoothstep(0.70, 1.0, hgt));
+  vec3 wdR = tc0.x > 0.0 && tc0.x < 1.0 && tc0.y > 0.0 && tc0.y < 1.0 ? max(texture2D(C, tc0).rgb - texture2D(T, uv).rgb, 0.0) : vec3(0.0);
   if (shape > 0.01) {
     float n = fbm(vec2(dx * 11. + sin(t * 0.2) * 0.5, uv.y * 7.0 + t * 0.30));
-    float al = shape * smoothstep(0.32, 0.70, n) * 0.50;
-    vec3 sc = mix(vec3(0.27, 0.27, 0.28), vec3(0.66, 0.67, 0.70), smoothstep(0.1, 0.8, hgt));
+    float al = shape * smoothstep(0.34, 0.72, n) * 0.38;
+    vec3 sc = mix(vec3(0.25, 0.25, 0.26), vec3(0.66, 0.67, 0.70), smoothstep(0.1, 0.8, hgt));
     c = mix(c, sc, al);
-    vec3 wd2 = tc0.x > 0.0 && tc0.x < 1.0 && tc0.y > 0.0 && tc0.y < 1.0 ? max(texture2D(C, tc0).rgb - texture2D(T, uv).rgb, 0.0) : vec3(0.0);
-    c -= wd2 * al;   // Kabel bleibt ueber dem Rauch sichtbar
+    c -= wdR * al;   // Kabel bleibt ueber dem Rauch sichtbar
   }
+  // Feuerschein am Fuss der Saeule: weiches, unruhiges Flackern
+  vec2 fd = vec2((uv.x - 0.670) * 1.78, (uv.y - 0.540) * 1.2);
+  float fl = 0.55 + 0.30 * sin(t * 7.3) * sin(t * 3.1 + 1.0) + 0.15 * sin(t * 13.0 + 2.0);
+  c += vec3(1.0, 0.55, 0.20) * exp(-dot(fd, fd) / (0.022 * 0.022)) * fl * 0.30;
   c = hit(c, uv, H0, lum); c = hit(c, uv, H1, lum);
   // Schnee und Asche rechts im Hintergrund: fallen bis zum Boden, loesen sich erst dort auf, hinter den Kisten verdeckt
-  float rm = smoothstep(0.58, 0.72, uv.x) * (1.0 - smoothstep(0.57, 0.615, uv.y));
+  float rm = smoothstep(0.52, 0.70, uv.x) * (1.0 - smoothstep(0.57, 0.615, uv.y)) * smoothstep(0.03, 0.14, uv.y);
   rm *= 1.0 - smoothstep(0.43, 0.46, uv.y) * smoothstep(0.82, 0.86, uv.x);
   vec2 rp = gl_FragCoord.xy / (uRes.y / 450.);
-  float s1 = flake(rp, 0.085, 6.0, 1.6, 3., 0.28, 0.095) * 0.8 + flake(rp, 0.055, 9.0, 2.2, 11., 0.24, 0.10) + flake(rp, 0.036, 13.0, 3.0, 19., 0.20, 0.115);
-  float ash = flake(rp, 0.075, 7.5, 1.8, 29., 0.20, 0.065) + flake(rp, 0.052, 10.5, 2.4, 41., 0.16, 0.07) * 0.9;
-  c = mix(c, vec3(0.97, 0.98, 1.0), clamp(s1 * 0.85 * rm, 0.0, 0.9));
-  c = mix(c, vec3(0.34, 0.34, 0.36), clamp(ash * 0.55 * rm, 0.0, 0.6));
+  float s1 = flake(rp, 0.10, 5.0, 1.4, 3., 0.28, 0.080) * 0.8 + flake(rp, 0.068, 8.0, 2.0, 11., 0.24, 0.085) + flake(rp, 0.046, 11.0, 2.6, 19., 0.20, 0.095);
+  float ash = flake(rp, 0.095, 6.0, 1.6, 29., 0.26, 0.060) + flake(rp, 0.066, 9.0, 2.2, 41., 0.22, 0.065) * 0.9 + flake(rp, 0.045, 12.0, 2.8, 53., 0.18, 0.070) * 0.8;
+  c = mix(c, vec3(0.97, 0.98, 1.0), clamp(s1 * 0.70 * rm, 0.0, 0.8));
+  c = mix(c, vec3(0.30, 0.30, 0.32), clamp(ash * 0.62 * rm, 0.0, 0.65));
   gl_FragColor = vec4(c, 1.);
 }
 `;
@@ -2726,6 +2730,7 @@ void main(){
 <!-- WEBSCENES55 -->
 <!-- WEBSCENES56 -->
 <!-- WEBSCENES57 -->
+<!-- WEBSCENES58 -->
 </body>
 </html>
 
