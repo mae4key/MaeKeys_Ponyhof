@@ -1844,9 +1844,13 @@ function pagerLayout() {
     pg.style.transform = "";
     pg.style.transition = "";
     pg.style.display = "";
+    pg.style.top = "";   /* WEBPAGER65 */
   });
   PAGER.classList.remove("moving");
+  const y65 = window.scrollY;   /* WEBPAGER65: Scrollstand halten, Abstandhalter sofort nachfuehren */
   PAGER.style.minHeight = "";
+  if (window.__pagerFit) { window.__pagerFit(); window.__pagerFit(); }
+  if (Math.abs(window.scrollY - y65) > 1) window.scrollTo(0, y65);
   pbusy = false;
 }
 function pagerActivate(i) {
@@ -1858,7 +1862,9 @@ function pagerActivate(i) {
 }
 function pagerStartMove() {
   PAGER.classList.add("moving");
-  PAGER.style.minHeight = Math.max.apply(null, PAGES.map(p => p.offsetHeight)) + "px";
+  /* WEBPAGER65: Versatz = wie weit man unter dem Wisch-Bereich-Anfang steht; die neue Seite wird dort eingeblendet */
+  PAGER._off = Math.max(0, Math.round(window.scrollY - (PAGER.getBoundingClientRect().top + window.scrollY)));
+  PAGER.style.minHeight = (Math.max.apply(null, PAGES.map(p => p.offsetHeight)) + PAGER._off) + "px";
 }
 function pagerShow(oth) {
   PAGES.forEach((pg, k) => { if (k !== pagerIdx) pg.style.display = (k === oth) ? "block" : "none"; });
@@ -1870,6 +1876,7 @@ function pagerPlace(dx) {
   pagerShow(oth);
   PAGES[pagerIdx].style.transform = "translate3d(" + dx + "px,0,0)";
   PAGES[oth].style.transform = "translate3d(" + (dx + (dx < 0 ? step : -step)) + "px,0,0)";
+  PAGES[oth].style.top = (PAGER._off || 0) + "px";   /* WEBPAGER65 */
 }
 function pagerSettle(dir, commit, next) {
   // dir: -1 = Inhalt nach links geschoben (naechste Seite von rechts), +1 = nach rechts
@@ -1877,6 +1884,21 @@ function pagerSettle(dir, commit, next) {
   const step = PAGER.clientWidth + PAGER_GAP;
   const cur = PAGES[pagerIdx], oth = PAGES[next];
   if (!oth) commit = false;
+  if (commit && oth) {   /* WEBPAGER65: sanft nach oben scrollen, die neue Seite gleitet im Gleichschritt an ihren Platz */
+    const off = PAGER._off || 0, S = window.scrollY, tb = document.querySelector(".tabs");
+    const ty = tb ? Math.max(0, Math.round(tb.getBoundingClientRect().top + S - 10)) : 0;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (off > 0 || S > ty + 2) {
+      const t0 = performance.now();
+      const stepAnim = (now) => {
+        const x = still ? 1 : Math.min(1, (now - t0) / PAGER_MS), p = 1 - Math.pow(1 - x, 3);
+        oth.style.top = (off * (1 - p)) + "px";
+        if (S > ty + 2) window.scrollTo(0, Math.round(S + (ty - S) * p));
+        if (x < 1) requestAnimationFrame(stepAnim);
+      };
+      requestAnimationFrame(stepAnim);
+    }
+  }
   const tr = "transform " + PAGER_MS + "ms " + PAGER_EASE;
   cur.style.transition = tr;
   if (oth) oth.style.transition = tr;
@@ -1897,6 +1919,7 @@ function showTab(name) {
   pagerShow(i);
   PAGES[pagerIdx].style.transform = "translate3d(0,0,0)";
   PAGES[i].style.transform = "translate3d(" + (-dir) * (PAGER.clientWidth + PAGER_GAP) + "px,0,0)";
+  PAGES[i].style.top = (PAGER._off || 0) + "px";   /* WEBPAGER65 */
   void PAGER.offsetWidth;
   pagerSettle(dir, true, i);
 }
@@ -2093,6 +2116,7 @@ initBackgroundPan();
       window.dispatchEvent(new Event("scroll"));
     }
   }
+  window.__pagerFit = fit;   /* WEBPAGER65 */
   function sched() { if (!busy) { busy = true; requestAnimationFrame(fit); } }
   if (window.ResizeObserver) {
     var ro = new ResizeObserver(sched);
@@ -2811,6 +2835,7 @@ void main(){
 <!-- WEBSCENES59 -->
 <!-- WEBSCENES61 -->
 <!-- WEBSCENES62 -->
+<!-- WEBPAGER65 -->
 </body>
 </html>
 
