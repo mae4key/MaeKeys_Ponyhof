@@ -2994,7 +2994,7 @@ void main(){
   var hand = document.createElement("span");
   hand.className = "pony-hand";
   hand.setAttribute("aria-hidden", "true");
-  hand.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 11V5a1.6 1.6 0 013.2 0v5.2l5 1.2c1.2.3 1.9 1.3 1.8 2.5l-.6 5.3c-.1 1.2-1.1 2.1-2.3 2.1H11c-.8 0-1.5-.4-1.9-1L5 15.5c-.5-.8-.3-1.7.5-2.1.7-.4 1.5-.2 2 .4L9 15z" fill="#c8a048" stroke="#1b1d15" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+  hand.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 11V5a1.6 1.6 0 013.2 0v5.2l5 1.2c1.2.3 1.9 1.3 1.8 2.5l-.6 5.3c-.1 1.2-1.1 2.1-2.3 2.1H11c-.8 0-1.5-.4-1.9-1L5 15.5c-.5-.8-.3-1.7.5-2.1.7-.4 1.5-.2 2 .4L9 15z" fill="#e2b22f" stroke="#1b1d15" stroke-width="1.7" stroke-linejoin="round"/></svg>';
   hdr.appendChild(hand);
   pony.setAttribute("title", "Change background");
   pony.setAttribute("aria-label", "Change background (pony)");
@@ -3003,9 +3003,9 @@ void main(){
     hand.style.display = "";
     var h = hdr.getBoundingClientRect(), r = pony.getBoundingClientRect();
     if (!r.width) return;
-    var s = Math.max(16, Math.round(r.width * 0.30));
+    var s = Math.max(16, Math.round(r.width * 0.32));
     hand.style.width = hand.style.height = s + "px";
-    hand.style.left = (r.left - h.left + r.width * 0.74 - s * 0.44) + "px";
+    hand.style.left = (r.left - h.left + r.width * 0.68 - s * 0.44) + "px";
     hand.style.top = (r.top - h.top + r.height * 0.58 - s * 0.14) + "px";
   }
   place();
@@ -3030,6 +3030,7 @@ void main(){
   };
 })();
 </script>
+<!-- WEBHAND84 -->
 </body>
 </html>
 
