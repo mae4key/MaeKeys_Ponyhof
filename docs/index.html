@@ -884,6 +884,25 @@
   .bg-photo.scene-snow { background-image: url("assets/bg-snow.jpg"); }
   body.scene-snow .bg-overlay { opacity: 0.72; }
   /* WEBSCENES55 Ende */
+  /* WEBHEAD81: Logo und Pony in der Kopfzeile groesser */
+  header.site-header .logo { width: 60px; height: 60px; left: 0.6rem; }
+  header.site-header .mascot { width: 46px; right: 0.6rem; }
+  @media (max-width: 430px) {
+    header.site-header .logo { width: 58px; height: 58px; }
+    header.site-header .mascot { width: 44px; }
+  }
+  @media (max-width: 400px) {
+    header.site-header .logo { width: 56px; height: 56px; }
+    header.site-header .mascot { width: 40px; }
+  }
+  @media (max-width: 359px) {
+    header.site-header .logo { width: 48px; height: 48px; left: 0.75rem; }
+  }
+  @media (min-width: 900px) {
+    header.site-header .logo { width: 116px; height: 116px; left: 1.25rem; }
+    header.site-header .mascot { width: 124px; right: 1.25rem; }
+  }
+  /* WEBHEAD81 Ende */
 </style>
 </head>
 <body>
@@ -2927,6 +2946,7 @@ void main(){
 <!-- WEBJUNGLE78 -->
 <!-- WEBJUNGLE79 -->
 <!-- WEBJUNGLE80 -->
+<!-- WEBHEAD81 -->
 </body>
 </html>
 
