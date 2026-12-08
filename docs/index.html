@@ -920,6 +920,25 @@
     header.site-header .mascot { display: none; }
   }
   /* WEBHEAD82 Ende */
+  /* WEBHAND83: Pony-Klick sichtbar machen */
+  .site-header .pony-hand { position: absolute; z-index: 3; display: block; cursor: pointer; pointer-events: auto;
+    filter: drop-shadow(0 0 1px #1b1d15) drop-shadow(0 1px 2px rgba(0,0,0,0.7)); transition: transform 0.15s ease; transform-origin: 44% 14%; }
+  .site-header .pony-hand svg { display: block; width: 100%; height: 100%; }
+  .site-header .pony-hand.on { transform: scale(1.18); }
+  .site-header .mascot { cursor: pointer; }
+  @keyframes ponyhop83 { 0% { transform: translateY(-50%); } 35% { transform: translateY(calc(-50% - 7px)); } 70% { transform: translateY(calc(-50% + 1px)); } 100% { transform: translateY(-50%); } }
+  @keyframes handhop83 { 0% { transform: translateY(0); } 35% { transform: translateY(-7px); } 70% { transform: translateY(1px); } 100% { transform: translateY(0); } }
+  .site-header .mascot.hop83 { animation: ponyhop83 0.45s ease; }
+  .site-header .pony-hand.hop83 { animation: handhop83 0.45s ease; }
+  .pony-toast83 { position: fixed; left: 50%; bottom: 1.4rem; transform: translate(-50%, 12px); z-index: 6; opacity: 0; pointer-events: none;
+    background: rgba(27, 29, 21, 0.94); border: 1px solid var(--brass); color: var(--text); padding: 0.45rem 0.9rem;
+    font-size: 0.85rem; letter-spacing: 0.03em; transition: opacity 0.2s ease, transform 0.2s ease; }
+  .pony-toast83.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header .mascot.hop83, .site-header .pony-hand.hop83 { animation: none; }
+    .pony-toast83, .site-header .pony-hand { transition: none; }
+  }
+  /* WEBHAND83 Ende */
 </style>
 </head>
 <body>
@@ -2931,6 +2950,7 @@ void main(){
       MAN = { t: Date.now(), i: (cur + 1) % NSCN };
       try { localStorage.setItem("mp-scene", JSON.stringify(MAN)); } catch (e) {}
       check();
+      if (window.ponyFx83) window.ponyFx83();   // WEBHAND83
     }
     pony.addEventListener("click", go);
     pony.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
@@ -2965,6 +2985,51 @@ void main(){
 <!-- WEBJUNGLE80 -->
 <!-- WEBHEAD81 -->
 <!-- WEBHEAD82 -->
+<script>
+/* WEBHAND83 */
+(function () {
+  var hdr = document.querySelector(".site-header");
+  var pony = hdr && hdr.querySelector(".mascot");
+  if (!pony) return;
+  var hand = document.createElement("span");
+  hand.className = "pony-hand";
+  hand.setAttribute("aria-hidden", "true");
+  hand.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 11V5a1.6 1.6 0 013.2 0v5.2l5 1.2c1.2.3 1.9 1.3 1.8 2.5l-.6 5.3c-.1 1.2-1.1 2.1-2.3 2.1H11c-.8 0-1.5-.4-1.9-1L5 15.5c-.5-.8-.3-1.7.5-2.1.7-.4 1.5-.2 2 .4L9 15z" fill="#c8a048" stroke="#1b1d15" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+  hdr.appendChild(hand);
+  pony.setAttribute("title", "Change background");
+  pony.setAttribute("aria-label", "Change background (pony)");
+  function place() {
+    if (getComputedStyle(pony).display === "none") { hand.style.display = "none"; return; }
+    hand.style.display = "";
+    var h = hdr.getBoundingClientRect(), r = pony.getBoundingClientRect();
+    if (!r.width) return;
+    var s = Math.max(16, Math.round(r.width * 0.30));
+    hand.style.width = hand.style.height = s + "px";
+    hand.style.left = (r.left - h.left + r.width * 0.74 - s * 0.44) + "px";
+    hand.style.top = (r.top - h.top + r.height * 0.58 - s * 0.14) + "px";
+  }
+  place();
+  window.addEventListener("resize", place);
+  window.addEventListener("load", place);
+  setTimeout(place, 400);
+  function on() { hand.classList.add("on"); }
+  function off() { hand.classList.remove("on"); }
+  pony.addEventListener("mouseenter", on); pony.addEventListener("mouseleave", off);
+  hand.addEventListener("mouseenter", on); hand.addEventListener("mouseleave", off);
+  hand.addEventListener("click", function () { pony.dispatchEvent(new MouseEvent("click", { bubbles: true })); });
+  var toast = document.createElement("div");
+  toast.className = "pony-toast83"; toast.setAttribute("role", "status"); toast.setAttribute("aria-live", "polite");
+  document.body.appendChild(toast);
+  var tt = 0;
+  window.ponyFx83 = function () {
+    [pony, hand].forEach(function (e) { e.classList.remove("hop83"); void e.getBoundingClientRect(); e.classList.add("hop83"); });
+    toast.textContent = "Background changed";
+    toast.classList.add("show");
+    clearTimeout(tt);
+    tt = setTimeout(function () { toast.classList.remove("show"); }, 2000);
+  };
+})();
+</script>
 </body>
 </html>
 
