@@ -930,13 +930,9 @@
   @keyframes handhop83 { 0% { transform: translateY(0); } 35% { transform: translateY(-7px); } 70% { transform: translateY(1px); } 100% { transform: translateY(0); } }
   .site-header .mascot.hop83 { animation: ponyhop83 0.45s ease; }
   .site-header .pony-hand.hop83 { animation: handhop83 0.45s ease; }
-  .pony-toast83 { position: fixed; left: 50%; bottom: 1.4rem; transform: translate(-50%, 12px); z-index: 6; opacity: 0; pointer-events: none;
-    background: rgba(27, 29, 21, 0.94); border: 1px solid var(--brass); color: var(--text); padding: 0.45rem 0.9rem;
-    font-size: 0.85rem; letter-spacing: 0.03em; transition: opacity 0.2s ease, transform 0.2s ease; }
-  .pony-toast83.show { opacity: 1; transform: translate(-50%, 0); }
   @media (prefers-reduced-motion: reduce) {
     .site-header .mascot.hop83, .site-header .pony-hand.hop83 { animation: none; }
-    .pony-toast83, .site-header .pony-hand { transition: none; }
+    .site-header .pony-hand { transition: none; }
   }
   /* WEBHAND83 Ende */
 </style>
@@ -3017,21 +3013,14 @@ void main(){
   pony.addEventListener("mouseenter", on); pony.addEventListener("mouseleave", off);
   hand.addEventListener("mouseenter", on); hand.addEventListener("mouseleave", off);
   hand.addEventListener("click", function () { pony.dispatchEvent(new MouseEvent("click", { bubbles: true })); });
-  var toast = document.createElement("div");
-  toast.className = "pony-toast83"; toast.setAttribute("role", "status"); toast.setAttribute("aria-live", "polite");
-  document.body.appendChild(toast);
-  var tt = 0;
   window.ponyFx83 = function () {
     [pony, hand].forEach(function (e) { e.classList.remove("hop83"); void e.getBoundingClientRect(); e.classList.add("hop83"); });
-    toast.textContent = "Background changed";
-    toast.classList.add("show");
-    clearTimeout(tt);
-    tt = setTimeout(function () { toast.classList.remove("show"); }, 2000);
   };
 })();
 </script>
 <!-- WEBHAND84 -->
 <!-- WEBHAND85 -->
+<!-- WEBHAND86 -->
 </body>
 </html>
 
