@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-10T22:48:42+00:00",
+  "generated_at": "2026-12-10T22:59:31+00:00",
   "servers": [
     {
       "id": "mohaa-friend-exceeder-bt",
       "game": "Medal of Honor: Allied Assault",
       "name": "Ponyhof",
-      "status": "online",
-      "server_name": "*PONYHOF reloaded*",
-      "map": "DM/LBC_3",
-      "mode": "Free-For-All",
-      "mod": "Breakthrough",
+      "status": "offline",
+      "server_name": "Ponyhof",
+      "map": "",
+      "mode": "",
+      "mod": "",
       "players": 0,
-      "max_players": 16
+      "max_players": 0
     }
   ]
 }
