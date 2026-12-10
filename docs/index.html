@@ -940,6 +940,8 @@
   .card.offline { background: rgba(46, 35, 26, 0.63); }
   .card.notavail { background: rgba(46, 35, 26, 0.63); }
   .card.lan     { background: rgba(47, 44, 22, 0.63); } /* WEBTINT88 */
+  /* WEBPC89: Maus-Ziehen */
+  .pager.mdrag, .pager.mdrag * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
 </style>
 </head>
 <body>
@@ -1983,7 +1985,7 @@ function showTab(name) {
   pagerSettle(dir, true, i);
 }
 PAGER.addEventListener("pointerdown", e => {
-  if (e.pointerType === "mouse" || pbusy) return;
+  if ((e.pointerType === "mouse" && (e.button !== 0 || e.target.closest("select, input[type=range]"))) || pbusy) return;   /* WEBPC89: Maus darf ziehen */
   const ft = e.target.closest("input, textarea");   // WEBSWIPE38: nur ein aktives Eingabefeld sperrt das Wischen
   if (ft && document.activeElement === ft) return;
   pdrag = { id: e.pointerId, x: e.clientX, y: e.clientY, active: false, dx: 0, vx: 0, lx: e.clientX, lt: performance.now() };
@@ -3026,6 +3028,42 @@ void main(){
 <!-- WEBHAND84 -->
 <!-- WEBHAND85 -->
 <!-- WEBHAND86 -->
+<script>/* WEBPC89 */
+(function () {
+  var sup = false;
+  PAGER.addEventListener("pointermove", function (e) {
+    if (e.pointerType !== "mouse" || !pdrag || !pdrag.active) return;
+    if (!PAGER.classList.contains("mdrag")) { PAGER.classList.add("mdrag"); sup = true; }
+    var sel = window.getSelection && window.getSelection(); if (sel && sel.rangeCount) sel.removeAllRanges();
+  });
+  function endDrag() { PAGER.classList.remove("mdrag"); if (sup) setTimeout(function () { sup = false; }, 0); }
+  PAGER.addEventListener("pointerup", endDrag);
+  PAGER.addEventListener("pointercancel", endDrag);
+  PAGER.addEventListener("click", function (e) { if (sup) { e.preventDefault(); e.stopPropagation(); } }, true);
+  PAGER.addEventListener("dragstart", function (e) { if (pdrag) e.preventDefault(); });
+  function goRel(d) {
+    if (pbusy) return;
+    var n = PAGES.length, i = (pagerIdx + d + n) % n, dir = -d;
+    pagerStartMove();
+    pagerShow(i);
+    PAGES[pagerIdx].style.transform = "translate3d(0,0,0)";
+    PAGES[i].style.transform = "translate3d(" + (-dir) * (PAGER.clientWidth + PAGER_GAP) + "px,0,0)";
+    PAGES[i].style.top = (PAGER._off || 0) + "px";
+    void PAGER.offsetWidth;
+    pagerSettle(dir, true, i);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    var m = document.getElementById("modal-backdrop"); if (m && !m.hidden) return;
+    e.preventDefault();
+    goRel(e.key === "ArrowRight" ? 1 : -1);
+  });
+})();
+</script>
+<!-- WEBPC89 -->
 </body>
 </html>
 
