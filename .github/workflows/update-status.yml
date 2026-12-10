@@ -1,4 +1,5 @@
 name: Status aktualisieren
+# WFSTAB90
 
 on:
   schedule:
@@ -27,7 +28,7 @@ permissions:
 jobs:
   update-status:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8   # WFSTAB90
     steps:
       - name: Code auschecken
         uses: actions/checkout@v4
@@ -41,6 +42,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Server abfragen
+        timeout-minutes: 3   # WFSTAB90
         run: python scripts/query_servers.py
 
       - name: status.json committen, falls geaendert
@@ -68,61 +70,28 @@ jobs:
           if [ "$CHANGED" = "yes" ]; then
             git add docs/status.json
             git commit -m "Status aktualisiert: $(date -u +'%Y-%m-%d %H:%M UTC')"
-            git push
+            ok=0
+            for i in 1 2 3; do
+              if git pull --rebase --autostash origin main && git push; then ok=1; break; fi
+              sleep 5
+            done
+            [ "$ok" = 1 ]
           else
             echo "Keine Aenderung am Status."
           fi
 
-      - name: Friends-Server abfragen (FRIENDS2)
-        continue-on-error: true
-        run: python scripts/query_friends.py
-
-      - name: friends.json committen, falls geaendert (FRIENDS2)
-        continue-on-error: true
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ -f docs/friends.json ]; then
-            CHANGED=$(python3 - <<'PY'
-          import json, subprocess
-          from datetime import datetime
-          new = json.load(open("docs/friends.json"))
-          try:
-              old = json.loads(subprocess.check_output(["git", "show", "HEAD:docs/friends.json"], stderr=subprocess.DEVNULL))
-          except Exception:
-              print("yes")
-              raise SystemExit
-          ng = new.pop("generated_at", None)
-          og = old.pop("generated_at", None)
-          if new != old:
-              print("yes")
-              raise SystemExit
-          age = (datetime.fromisoformat(ng) - datetime.fromisoformat(og)).total_seconds() / 60
-          print("yes" if age >= 20 else "no")
-          PY
-            )
-            if [ "$CHANGED" = "yes" ]; then
-              git add docs/friends.json
-              git commit -m "Friends-Status aktualisiert: $(date -u +'%Y-%m-%d %H:%M UTC')"
-              git pull --rebase origin main && git push
-            else
-              echo "Keine Aenderung an friends.json."
-            fi
-          fi
-
+  # WFSTAB90: Selbst-Anstoss als eigener Auftrag. 'if: always()' = laeuft auch, wenn update-status
+  # fehlschlaegt, in ein Zeitlimit laeuft oder abgebrochen wird; die Kette reisst so nicht mehr ab.
+  chain:
+    needs: update-status
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
       - name: Naechsten Lauf in 90 Sekunden selbst anstossen
-        # Umgeht GitHubs eigenen (bei neuen Repos teils unzuverlaessigen)
-        # "schedule"-Mechanismus komplett: dieser Lauf wartet 90 Sekunden und
-        # loest sich danach per API selbst erneut aus. Laeuft so lange
-        # weiter, wie jeder Lauf erfolgreich den naechsten anstoesst - "if:
-        # always()" sorgt dafuer, dass das auch nach einem Fehler in einem
-        # vorherigen Schritt noch passiert, damit die Kette nicht abreisst.
-        # Bei einem oeffentlichen Repo sind GitHub-Actions-Minuten
-        # unbegrenzt kostenlos, daher spricht nichts gegen diesen engen Takt.
-        if: always()
         run: |
           sleep 90
-          curl -s -X POST \
+          curl -sS --fail --retry 3 --retry-delay 5 --retry-all-errors -X POST \
             -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/update-status.yml/dispatches" \
