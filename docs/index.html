@@ -1540,6 +1540,21 @@ async function prefetchFrozen() {       // WEB31: Daten in der Pause still vorla
   frozenAt = Date.now();
   try { const d = await fetchStatus(); if (freezeActive() && d) frozenData = d; } catch (e) { /* naechster Versuch */ }
 }
+/* WEBHB94: Herzschlag des Rechners (eigene Branch, nur raw; nie ein Fehler fuer die Seite) */
+const HB_URL = "https://raw.githubusercontent.com/mae4key/MaeKeys_Ponyhof_Status/heartbeat/heartbeat.json";
+let hbCache = { t: null, at: 0 };
+async function hbGet() {
+  if (Date.now() - hbCache.at < 60000) return hbCache.t;
+  let t = null;
+  try {
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 5000);
+    const r = await fetch(HB_URL + "?t=" + Math.floor(Date.now() / 60000), { cache: "no-store", signal: ctl.signal });
+    clearTimeout(to);
+    if (r.ok) { const j = await r.json(); const v = Date.parse(j && j.generated_at); t = isNaN(v) ? null : v; }
+  } catch (e) { t = null; }
+  hbCache = { t: t, at: Date.now() };
+  return t;
+}
 async function load(force) {
   if (force !== true && loadedOnce && freezeActive()) { prefetchFrozen(); return; }
   try {
@@ -1563,8 +1578,13 @@ async function load(force) {
     document.getElementById("online-count").classList.toggle("zero", !!data.unknown || totalOnline === 0);
     // WEB29: ausserhalb der Betriebszeiten und ohne online-Server: letzter bekannter Online-Zeitpunkt
     let tsIso = data.generated_at, tsLabel = "Last updated";
-    if (!zhState(zhNowSec()).open && !anyOnline) {
-      const seen = (data.servers || []).map(sv => Date.parse(sv.last_seen || "")).filter(t => !isNaN(t));
+    const hbT = await hbGet(), hbAge = hbT === null ? null : (Date.now() - hbT) / 60000;   /* WEBHB94 */
+    const seen = (data.servers || []).map(sv => Date.parse(sv.last_seen || "")).filter(t => !isNaN(t));
+    if (hbAge !== null && hbAge <= 12) {
+      /* Rechner an: immer Last updated */
+    } else if (hbAge !== null && !anyOnline) {
+      tsIso = new Date(Math.ceil(Math.max.apply(null, [hbT].concat(seen)) / 60000) * 60000).toISOString(); tsLabel = "Last online";
+    } else if (!zhState(zhNowSec()).open && !anyOnline) {
       if (seen.length) { tsIso = new Date(Math.ceil(Math.max.apply(null, seen) / 60000) * 60000).toISOString(); tsLabel = "Last online"; } // WEB30
     }
     document.getElementById("timestamp").textContent = fmtTimestamp(tsIso, tsLabel);
