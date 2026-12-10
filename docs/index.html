@@ -2093,7 +2093,8 @@ async function loadFriends() {
       <div class="server-name" title="${esc(sn)}">${esc(sn)}</div>
       <div class="meta-wrap"><div class="meta-row"><dl class="meta">${rows}</dl></div></div>
     </div>`;
-    }).join("") + (stale ? `<p class="stale-notice" style="grid-column:1/-1">Note: the last update was over 30 minutes ago – data may be outdated.</p>` : "");
+    }).join("") + (data.generated_at ? `<p class="timestamp" style="grid-column:1/-1;margin:0.8rem 0 0;max-width:none;text-align:center">${esc(fmtTimestamp(data.generated_at, "Last updated"))}</p>` : "") /* WEBFRTS91 */
+      + (stale ? `<p class="stale-notice" style="grid-column:1/-1;margin-top:0.3rem">Note: the last update was over 30 minutes ago – data may be outdated.</p>` : "");
   } catch (e) {
     /* FRIENDS51: bei Fehler vorhandene Karten behalten; ist noch nichts da, ein paar Mal nachladen */
     if (!box.innerHTML.trim() && (window._frTry = (window._frTry || 0) + 1) <= 6) setTimeout(loadFriends, 4000);
