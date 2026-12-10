@@ -942,6 +942,12 @@
   .card.lan     { background: rgba(47, 44, 22, 0.63); } /* WEBTINT88 */
   /* WEBPC89: Maus-Ziehen */
   .pager.mdrag, .pager.mdrag * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+  /* WEBCENTER96: PC: Kacheln reihenweise zentriert (Flex statt Raster), Breite 360 px wie zuvor */
+  @media (min-width: 900px) {
+    .servers { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 1.1rem; }
+    .servers > .card { flex: 0 0 360px; max-width: 100%; height: auto; }
+    .servers > .empty, .servers > p { flex: 0 0 100%; }
+  }
 </style>
 </head>
 <body>
