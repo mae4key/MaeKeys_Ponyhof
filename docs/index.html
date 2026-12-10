@@ -2539,7 +2539,7 @@ precision mediump float;
 uniform sampler2D T, B, Mk; uniform vec2 uRes, uImg; uniform vec3 uMap, G; uniform float t, I, bv, gr, gk;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float rain(vec2 p, float sc, float sp, float s, float sl){
-  vec2 q = vec2(p.x * sc + p.y * sc * sl, p.y * sc * 0.03); float c = floor(q.x); float fx = fract(q.x); float hh = h(vec2(c, s));
+  vec2 q = vec2(p.x * sc - p.y * sc * sl, p.y * sc * 0.03); /* WEBWIND95: Regen nach links, wie die Fahne */ float c = floor(q.x); float fx = fract(q.x); float hh = h(vec2(c, s));
   float y = fract(q.y + t * sp * (0.75 + 0.5 * hh) + hh * 17.);
   float line = smoothstep(0.13, 0.0, abs(fx - 0.5)); float on = step(0.35, h(vec2(c, s + 3.)));
   return line * on * pow(y, 4.) * smoothstep(1.0, 0.92, y);
