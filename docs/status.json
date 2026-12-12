@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T16:54:26+00:00",
+  "generated_at": "2026-12-12T16:56:37+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "424"
+          "score": "417"
         },
         {
           "name": "allied",
-          "score": "181"
+          "score": "110"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-12T16:54:26+00:00"
+      "last_seen": "2026-12-12T16:56:37+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -106,7 +106,7 @@
       "name": "MaeKeys Ponyhof",
       "server_name": "MaeKeys Ponyhof BFVietnam",
       "status": "online",
-      "map": "CAMBODIAN INCURSION",
+      "map": "FALL OF LANG VEI",
       "mode": "coop",
       "mod": "Vanilla",
       "players": 0,
@@ -119,7 +119,7 @@
         },
         {
           "name": "blue",
-          "score": "996"
+          "score": "995"
         }
       ],
       "settings": [
@@ -148,7 +148,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-12T16:54:26+00:00"
+      "last_seen": "2026-12-12T16:56:37+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
@@ -571,7 +571,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-12T16:54:26+00:00"
+      "last_seen": "2026-12-12T16:56:37+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -990,7 +990,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-12T16:54:26+00:00"
+      "last_seen": "2026-12-12T16:56:37+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -1063,7 +1063,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-12T16:54:26+00:00"
+      "last_seen": "2026-12-12T16:56:37+00:00"
     },
     {
       "id": "mohaa-ponyhof-2",
@@ -1120,7 +1120,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-12T16:54:26+00:00"
+      "last_seen": "2026-12-12T16:56:37+00:00"
     }
   ]
 }
