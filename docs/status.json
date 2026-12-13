@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T19:19:09+00:00",
+  "generated_at": "2026-12-13T19:21:24+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "297"
+          "score": "283"
         },
         {
           "name": "allied",
-          "score": "583"
+          "score": "553"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-13T19:19:09+00:00"
+      "last_seen": "2026-12-13T19:21:24+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -115,11 +115,11 @@
       "tickets": [
         {
           "name": "red",
-          "score": "895"
+          "score": "884"
         },
         {
           "name": "blue",
-          "score": "659"
+          "score": "612"
         }
       ],
       "settings": [
@@ -148,7 +148,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-13T19:19:09+00:00"
+      "last_seen": "2026-12-13T19:21:24+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
@@ -571,7 +571,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-13T19:19:09+00:00"
+      "last_seen": "2026-12-13T19:21:24+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -990,7 +990,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-13T19:19:09+00:00"
+      "last_seen": "2026-12-13T19:21:24+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -1063,7 +1063,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-13T19:19:09+00:00"
+      "last_seen": "2026-12-13T19:21:24+00:00"
     },
     {
       "id": "mohaa-ponyhof-2",
@@ -1106,9 +1106,20 @@
       "map": "mp_airfield_inv",
       "mode": "Free-For-All",
       "mod": "",
-      "players": 0,
+      "players": 1,
       "max_players": 10,
-      "scoreboard": [],
+      "scoreboard": [
+        {
+          "name": "CASSANDRO",
+          "team": "",
+          "rank": "",
+          "score": "0",
+          "kills": "",
+          "deaths": "",
+          "ping": "999",
+          "is_bot": false
+        }
+      ],
       "tickets": [],
       "settings": [
         [
@@ -1120,7 +1131,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-13T19:19:09+00:00"
+      "last_seen": "2026-12-13T19:21:24+00:00"
     }
   ]
 }
