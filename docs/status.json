@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:25:45+00:00",
+  "generated_at": "2026-12-15T17:27:58+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "599"
+          "score": "581"
         },
         {
           "name": "allied",
-          "score": "600"
+          "score": "595"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-15T17:25:45+00:00"
+      "last_seen": "2026-12-15T17:27:58+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -115,11 +115,11 @@
       "tickets": [
         {
           "name": "red",
-          "score": "1000"
+          "score": "995"
         },
         {
           "name": "blue",
-          "score": "1000"
+          "score": "996"
         }
       ],
       "settings": [
@@ -148,7 +148,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-15T17:25:45+00:00"
+      "last_seen": "2026-12-15T17:27:58+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
@@ -571,7 +571,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-15T17:25:45+00:00"
+      "last_seen": "2026-12-15T17:27:58+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -990,7 +990,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-15T17:25:45+00:00"
+      "last_seen": "2026-12-15T17:27:58+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -1044,33 +1044,26 @@
       "id": "mohaa-ponyhof-1",
       "game": "Medal of Honor: Allied Assault",
       "name": "MaeKeys Ponyhof",
-      "server_name": "MaeKeys Ponyhof",
-      "status": "offline",
-      "map": "",
-      "mode": "",
-      "mod": "",
+      "server_name": "MaeKeys Ponyhof MOHAA BT",
+      "status": "online",
+      "map": "mohdm6",
+      "mode": "Free-For-All",
+      "mod": "Breakthrough",
       "players": 0,
-      "max_players": 0,
+      "max_players": 10,
       "scoreboard": [],
       "tickets": [],
-      "last": {
-        "map": "mp_gewitter_dm",
-        "mode": "Free-For-All",
-        "mod": "Breakthrough",
-        "server_name": "MaeKeys Ponyhof MOHAA BT",
-        "max_players": 10,
-        "settings": [
-          [
-            "Time limit",
-            "45 min"
-          ],
-          [
-            "Frag limit",
-            "no limit"
-          ]
+      "settings": [
+        [
+          "Time limit",
+          "45 min"
+        ],
+        [
+          "Frag limit",
+          "no limit"
         ]
-      },
-      "last_seen": "2026-12-14T21:29:25+00:00"
+      ],
+      "last_seen": "2026-12-15T17:27:58+00:00"
     },
     {
       "id": "mohaa-ponyhof-2",
@@ -1108,33 +1101,26 @@
       "id": "mohpa-ponyhof-1",
       "game": "Medal of Honor: Pacific Assault",
       "name": "MaeKeys Ponyhof",
-      "server_name": "MaeKeys Ponyhof",
-      "status": "offline",
-      "map": "",
-      "mode": "",
+      "server_name": "MaeKeys Ponyhof MOHPA",
+      "status": "online",
+      "map": "mp_airfield_inv",
+      "mode": "Free-For-All",
       "mod": "",
       "players": 0,
-      "max_players": 0,
+      "max_players": 10,
       "scoreboard": [],
       "tickets": [],
-      "last": {
-        "map": "mp_airfield_inv",
-        "mode": "Free-For-All",
-        "mod": "",
-        "server_name": "MaeKeys Ponyhof MOHPA",
-        "max_players": 10,
-        "settings": [
-          [
-            "Time limit",
-            "45 min"
-          ],
-          [
-            "Frag limit",
-            "no limit"
-          ]
+      "settings": [
+        [
+          "Time limit",
+          "45 min"
+        ],
+        [
+          "Frag limit",
+          "no limit"
         ]
-      },
-      "last_seen": "2026-12-14T21:29:25+00:00"
+      ],
+      "last_seen": "2026-12-15T17:27:58+00:00"
     }
   ]
 }
