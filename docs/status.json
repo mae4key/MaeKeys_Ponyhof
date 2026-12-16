@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T19:11:39+00:00",
+  "generated_at": "2026-12-16T19:13:55+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "448"
+          "score": "440"
         },
         {
           "name": "allied",
-          "score": "432"
+          "score": "423"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-16T19:11:39+00:00"
+      "last_seen": "2026-12-16T19:13:55+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -119,7 +119,7 @@
         },
         {
           "name": "blue",
-          "score": "584"
+          "score": "529"
         }
       ],
       "settings": [
@@ -148,55 +148,53 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-16T19:11:39+00:00"
+      "last_seen": "2026-12-16T19:13:55+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
       "game": "Battlefield Vietnam",
       "name": "MaeKeys Ponyhof",
-      "server_name": "MaeKeys Ponyhof",
-      "status": "offline",
-      "map": "",
-      "mode": "",
-      "mod": "",
+      "server_name": "MaeKeys Ponyhof BFV",
+      "status": "online",
+      "map": "HUE 1968",
+      "mode": "coop",
+      "mod": "Vanilla",
       "players": 0,
-      "max_players": 0,
+      "max_players": 32,
       "scoreboard": [],
-      "tickets": [],
-      "last": {
-        "map": "OPERATION IRVING",
-        "mode": "coop",
-        "mod": "Vanilla",
-        "server_name": "MaeKey-PH Discord PonyCheck",
-        "max_players": 32,
-        "settings": [
-          [
-            "Time limit",
-            "20 min"
-          ],
-          [
-            "Ticket ratio",
-            "300"
-          ],
-          [
-            "Rounds per map",
-            "1"
-          ],
-          [
-            "Team ratio",
-            "5 : 3"
-          ],
-          [
-            "Friendly fire",
-            "on"
-          ],
-          [
-            "PunkBuster",
-            "off"
-          ]
+      "tickets": [
+        {
+          "name": "red",
+          "score": "999"
+        },
+        {
+          "name": "blue",
+          "score": "1000"
+        }
+      ],
+      "settings": [
+        [
+          "Ticket ratio",
+          "500"
+        ],
+        [
+          "Rounds per map",
+          "1"
+        ],
+        [
+          "Team ratio",
+          "1 : 1"
+        ],
+        [
+          "Friendly fire",
+          "on"
+        ],
+        [
+          "PunkBuster",
+          "off"
         ]
-      },
-      "last_seen": "2026-12-05T22:58:40+00:00"
+      ],
+      "last_seen": "2026-12-16T19:13:55+00:00"
     },
     {
       "id": "bf2-ponyhof-1",
@@ -226,7 +224,7 @@
           "~2 : 3"
         ]
       ],
-      "last_seen": "2026-12-16T19:11:39+00:00"
+      "last_seen": "2026-12-16T19:13:55+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -645,7 +643,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-16T19:11:39+00:00"
+      "last_seen": "2026-12-16T19:13:55+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -718,7 +716,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-16T19:11:39+00:00"
+      "last_seen": "2026-12-16T19:13:55+00:00"
     },
     {
       "id": "mohaa-ponyhof-2",
@@ -775,7 +773,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-16T19:11:39+00:00"
+      "last_seen": "2026-12-16T19:13:55+00:00"
     }
   ]
 }
