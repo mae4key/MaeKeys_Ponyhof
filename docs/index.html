@@ -1318,14 +1318,16 @@ const CFG_LOCKS = { // WEBLOCK22: Sperrfenster der Konfiguration (nicht des Serv
 };
 let GS_OFF = false; // WEBOFF30: Gameserver-Rechner aus (final oder veraltete Daten)
 function cfgLabel(s) {
-  if (s.status === "unknown" || GS_OFF) return "";
+  // CFGLINK1: Link immer zeigen, auch wenn der Gameserver aus/veraltet ist (der Discord-Bot kann ihn wecken)
+  const link = `<div class="cfg-row"><a class="cfg-tag" href="${CFG_LINK}" target="_blank" rel="noopener" title="Configure this server in Discord">Configurable via Discord \u203a</a></div>`;
+  if (s.status === "unknown" || GS_OFF) return link;
   let lock = s.config_lock;
   if (!CFG_LOCKS[lock] && s.status === "online" && Number(s.players) > 0) lock = "in_use";
   const L = CFG_LOCKS[lock];
   if (L) {
     return `<div class="cfg-row"><span class="cfg-tag cfg-lock" title="Configuring this server via Discord is temporarily locked (${L[1]}). This does not affect joining the server.">Config locked \u00b7 ${L[0]}</span></div>`;
   }
-  return `<div class="cfg-row"><a class="cfg-tag" href="${CFG_LINK}" target="_blank" rel="noopener" title="Configure this server in Discord">Configurable via Discord \u203a</a></div>`;
+  return link;
 }
 
 function renderServers(servers) {
