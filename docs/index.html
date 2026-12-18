@@ -1232,6 +1232,7 @@ const JOIN_PORTS = {
   "bf2142-ponyhof-1": 17567, "bf2142-ponyhof-2": 17568,
   "mohaa-ponyhof-1": 12203, "mohaa-ponyhof-2": 12204,
   "mohpa-ponyhof-1": 13200,  // MOHPA1
+  "bfbc2-ponyhof-1": 19567,  // BFBC2
 };
 
 // WEBICON36
@@ -2408,7 +2409,7 @@ function initBackgroundFx() {
 }
 /* WEBSCENES55: Kirche laeuft im gemeinsamen Szenen-Geruest */
 </script>
-<script>/* WEBSRV44 */try{document.querySelectorAll(".srv-link[data-game]").forEach(function(a){var s=GAME_ICONS[a.dataset.game];if(s){var i=document.createElement("img");i.src=s;i.alt="";a.querySelector(".srv-ico").appendChild(i);}});}catch(e){}</script>
+<script>/* WEBSRV44 */try{document.querySelectorAll(".srv-link[data-game]").forEach(function(a){var s=GAME_ICONS[a.dataset.game];if(s){var i=document.createElement("img");i.src=s;i.alt="";var h=a.querySelector(".srv-ico");if(!h){h=document.createElement("span");h.className="srv-ico";h.setAttribute("aria-hidden","true");a.insertBefore(h,a.querySelector(".srv-go"));}h.appendChild(i);}});}catch(e){}</script>
 <!-- FRIENDS50 -->
 <script>
 /* WEBSCENES55: gemeinsames Szenen-Geruest. EIN Canvas (#bg-fx), EIN WebGL-Kontext, je Szene ein Shader + Bewegungskarte.
