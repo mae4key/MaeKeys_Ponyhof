@@ -1885,9 +1885,9 @@ function rkRender() {
   document.getElementById("rk-prev").disabled = RK.page === 0;
   document.getElementById("rk-next").disabled = RK.page >= pages - 1;
   document.getElementById("rk-page").textContent = "Page " + (RK.page + 1) + " / " + pages;
-  const ul = document.getElementById("rk-list");
+  const ul = document.getElementById("rk-list"); /* RKTIE1 */ const rkRk = []; RK.rows.forEach((r, i) => { rkRk.push(i > 0 && r.p === RK.rows[i - 1].p ? rkRk[i - 1] : i + 1); });
   ul.innerHTML = RK.rows.length
-    ? RK.rows.map((r, i) => (i < RK.off || i >= RK.off + RK_PAGE) ? "" : `<li class="rk-row${i < 3 ? " rk-r" + (i + 1) : ""}" data-i="${i}"><span class="rk-rank">${i + 1}</span><span class="rk-name">${esc(r.n)}</span><span class="rk-pts">${esc(r.p)}</span></li>`).join("")
+    ? RK.rows.map((r, i) => (i < RK.off || i >= RK.off + RK_PAGE) ? "" : `<li class="rk-row${rkRk[i] <= 3 ? " rk-r" + rkRk[i] : ""}" data-i="${i}"><span class="rk-rank">${rkRk[i]}</span><span class="rk-name">${esc(r.n)}</span><span class="rk-pts">${esc(r.p)}</span></li>`).join("")
     : `<li class="rk-empty">No points recorded in this period yet.</li>`;
   const last = RK.data.last_points_ts ? new Date(RK.data.last_points_ts * 1000).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "\u2013";
   document.getElementById("rk-meta").textContent = "Last points recorded: " + last + " \u00b7 gaming day ends 04:00 (CET/CEST)";
