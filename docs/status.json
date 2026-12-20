@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T18:38:53+00:00",
+  "generated_at": "2026-12-20T18:41:14+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "582"
+          "score": "578"
         },
         {
           "name": "allied",
-          "score": "416"
+          "score": "355"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-20T18:38:53+00:00"
+      "last_seen": "2026-12-20T18:41:14+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -109,17 +109,28 @@
       "map": "HUE 1968",
       "mode": "coop",
       "mod": "Vanilla",
-      "players": 0,
+      "players": 1,
       "max_players": 32,
-      "scoreboard": [],
+      "scoreboard": [
+        {
+          "name": "Player",
+          "team": "1",
+          "rank": "",
+          "score": "1",
+          "kills": "1",
+          "deaths": "0",
+          "ping": "60",
+          "is_bot": false
+        }
+      ],
       "tickets": [
         {
           "name": "red",
-          "score": "925"
+          "score": "921"
         },
         {
           "name": "blue",
-          "score": "888"
+          "score": "882"
         }
       ],
       "settings": [
@@ -148,7 +159,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-20T18:38:53+00:00"
+      "last_seen": "2026-12-20T18:41:14+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
@@ -567,7 +578,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-20T18:38:53+00:00"
+      "last_seen": "2026-12-20T18:41:14+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -990,7 +1001,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-20T18:38:53+00:00"
+      "last_seen": "2026-12-20T18:41:14+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -1067,7 +1078,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-20T18:38:53+00:00"
+      "last_seen": "2026-12-20T18:41:14+00:00"
     },
     {
       "id": "mohaa-ponyhof-2",
@@ -1124,7 +1135,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-20T18:38:53+00:00"
+      "last_seen": "2026-12-20T18:41:14+00:00"
     }
   ]
 }
