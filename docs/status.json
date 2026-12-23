@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T19:43:57+00:00",
+  "generated_at": "2026-12-23T19:46:15+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -21,7 +21,7 @@
         },
         {
           "name": "allied",
-          "score": "598"
+          "score": "569"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-23T19:43:57+00:00"
+      "last_seen": "2026-12-23T19:46:15+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -106,31 +106,20 @@
       "name": "MaeKeys Ponyhof",
       "server_name": "MaeKeys Ponyhof BFVietnam",
       "status": "online",
-      "map": "ECHOES",
+      "map": "OBLIVION",
       "mode": "coop",
       "mod": "Vanilla",
-      "players": 1,
+      "players": 0,
       "max_players": 32,
-      "scoreboard": [
-        {
-          "name": "kos Csaba",
-          "team": "2",
-          "rank": "",
-          "score": "31",
-          "kills": "30",
-          "deaths": "17",
-          "ping": "58",
-          "is_bot": false
-        }
-      ],
+      "scoreboard": [],
       "tickets": [
         {
           "name": "red",
-          "score": "853"
+          "score": "997"
         },
         {
           "name": "blue",
-          "score": "329"
+          "score": "998"
         }
       ],
       "settings": [
@@ -159,7 +148,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-23T19:43:57+00:00"
+      "last_seen": "2026-12-23T19:46:15+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
@@ -578,7 +567,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-23T19:43:57+00:00"
+      "last_seen": "2026-12-23T19:46:15+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -1001,7 +990,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-23T19:43:57+00:00"
+      "last_seen": "2026-12-23T19:46:15+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -1078,7 +1067,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-23T19:43:57+00:00"
+      "last_seen": "2026-12-23T19:46:15+00:00"
     },
     {
       "id": "mohaa-ponyhof-2",
@@ -1135,7 +1124,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-23T19:43:57+00:00"
+      "last_seen": "2026-12-23T19:46:15+00:00"
     }
   ]
 }
