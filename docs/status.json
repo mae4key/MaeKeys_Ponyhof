@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T19:41:37+00:00",
+  "generated_at": "2026-12-23T19:43:57+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -8,7 +8,7 @@
       "name": "MaeKeys Ponyhof",
       "server_name": "MaeKeys Ponyhof BF1942",
       "status": "online",
-      "map": "coral sea",
+      "map": "el alamein",
       "mode": "coop",
       "mod": "Vanilla",
       "players": 0,
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "466"
+          "score": "600"
         },
         {
           "name": "allied",
-          "score": "451"
+          "score": "598"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-23T19:41:37+00:00"
+      "last_seen": "2026-12-23T19:43:57+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -116,21 +116,21 @@
           "name": "kos Csaba",
           "team": "2",
           "rank": "",
-          "score": "25",
-          "kills": "24",
-          "deaths": "15",
-          "ping": "55",
+          "score": "31",
+          "kills": "30",
+          "deaths": "17",
+          "ping": "58",
           "is_bot": false
         }
       ],
       "tickets": [
         {
           "name": "red",
-          "score": "874"
+          "score": "853"
         },
         {
           "name": "blue",
-          "score": "390"
+          "score": "329"
         }
       ],
       "settings": [
@@ -159,7 +159,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-23T19:41:37+00:00"
+      "last_seen": "2026-12-23T19:43:57+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
@@ -578,7 +578,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-23T19:41:37+00:00"
+      "last_seen": "2026-12-23T19:43:57+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -1001,7 +1001,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-23T19:41:37+00:00"
+      "last_seen": "2026-12-23T19:43:57+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -1061,7 +1061,7 @@
       "name": "MaeKeys Ponyhof",
       "server_name": "MaeKeys Ponyhof MOHAA BT",
       "status": "online",
-      "map": "mp_bahnhof_dm",
+      "map": "mp_bazaar_dm",
       "mode": "Free-For-All",
       "mod": "Breakthrough",
       "players": 0,
@@ -1078,7 +1078,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-23T19:41:37+00:00"
+      "last_seen": "2026-12-23T19:43:57+00:00"
     },
     {
       "id": "mohaa-ponyhof-2",
@@ -1135,7 +1135,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-23T19:41:37+00:00"
+      "last_seen": "2026-12-23T19:43:57+00:00"
     }
   ]
 }
