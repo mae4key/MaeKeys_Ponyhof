@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T10:16:01+00:00",
+  "generated_at": "2026-12-28T10:18:14+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -8,7 +8,7 @@
       "name": "MaeKeys Ponyhof",
       "server_name": "MaeKeys Ponyhof BF1942",
       "status": "online",
-      "map": "midway",
+      "map": "battle of britain",
       "mode": "coop",
       "mod": "Vanilla",
       "players": 0,
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "548"
+          "score": "597"
         },
         {
           "name": "allied",
-          "score": "41"
+          "score": "600"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-28T10:16:01+00:00"
+      "last_seen": "2026-12-28T10:18:14+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -109,28 +109,17 @@
       "map": "CAMBODIAN INCURSION",
       "mode": "coop",
       "mod": "Vanilla",
-      "players": 1,
+      "players": 0,
       "max_players": 32,
-      "scoreboard": [
-        {
-          "name": "MaeKey",
-          "team": "2",
-          "rank": "",
-          "score": "0",
-          "kills": "0",
-          "deaths": "0",
-          "ping": "3",
-          "is_bot": false
-        }
-      ],
+      "scoreboard": [],
       "tickets": [
         {
           "name": "red",
-          "score": "985"
+          "score": "967"
         },
         {
           "name": "blue",
-          "score": "980"
+          "score": "966"
         }
       ],
       "settings": [
@@ -159,7 +148,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-28T10:16:01+00:00"
+      "last_seen": "2026-12-28T10:18:14+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
