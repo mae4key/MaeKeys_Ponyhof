@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T10:13:37+00:00",
+  "generated_at": "2026-12-28T10:16:01+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "550"
+          "score": "548"
         },
         {
           "name": "allied",
-          "score": "94"
+          "score": "41"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-28T10:13:37+00:00"
+      "last_seen": "2026-12-28T10:16:01+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -109,28 +109,28 @@
       "map": "CAMBODIAN INCURSION",
       "mode": "coop",
       "mod": "Vanilla",
-      "players": 0,
+      "players": 1,
       "max_players": 32,
       "scoreboard": [
         {
           "name": "MaeKey",
-          "team": "1",
+          "team": "2",
           "rank": "",
           "score": "0",
           "kills": "0",
           "deaths": "0",
-          "ping": "0",
-          "is_bot": true
+          "ping": "3",
+          "is_bot": false
         }
       ],
       "tickets": [
         {
           "name": "red",
-          "score": "997"
+          "score": "985"
         },
         {
           "name": "blue",
-          "score": "1000"
+          "score": "980"
         }
       ],
       "settings": [
@@ -159,7 +159,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-28T10:13:37+00:00"
+      "last_seen": "2026-12-28T10:16:01+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
