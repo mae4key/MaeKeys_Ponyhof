@@ -1364,7 +1364,7 @@ function renderServers(servers) {
     if (s.status === "online") {
       rows += `<dt>Map</dt><dd>${esc(mapText(s, s.map) || "\u2013")}</dd>`;
       rows += `<dt>Mode</dt><dd>${esc(s.mode || "\u2013")}</dd>`;
-      rows += `<dt>Players</dt><dd>${s.map ? esc(s.players + (s.max_players ? " / " + s.max_players : "")) : "\u2013"}</dd>`;
+      rows += `<dt>Players</dt><dd${(Number(s.players) || 0) > 0 ? ' style="color: var(--online)"' : ''}>${s.map ? esc(s.players + (s.max_players ? " / " + s.max_players : "")) : "\u2013"}</dd>`;
     } else if (s.status === "lan") {
       rows += `<dt>Info</dt><dd style="white-space: normal">Set up as a local network game</dd>`;
     } else if (s.status === "not_available") {
