@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T10:04:00+00:00",
+  "generated_at": "2026-12-28T10:06:41+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "567"
+          "score": "564"
         },
         {
           "name": "allied",
-          "score": "192"
+          "score": "168"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-28T10:04:00+00:00"
+      "last_seen": "2026-12-28T10:06:41+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -109,17 +109,28 @@
       "map": "HO CHI MINH TRAIL",
       "mode": "coop",
       "mod": "Vanilla",
-      "players": 0,
+      "players": 1,
       "max_players": 32,
-      "scoreboard": [],
+      "scoreboard": [
+        {
+          "name": "MaeKey",
+          "team": "2",
+          "rank": "",
+          "score": "0",
+          "kills": "0",
+          "deaths": "0",
+          "ping": "6",
+          "is_bot": false
+        }
+      ],
       "tickets": [
         {
           "name": "red",
-          "score": "888"
+          "score": "880"
         },
         {
           "name": "blue",
-          "score": "891"
+          "score": "885"
         }
       ],
       "settings": [
@@ -148,7 +159,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-28T10:04:00+00:00"
+      "last_seen": "2026-12-28T10:06:41+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
