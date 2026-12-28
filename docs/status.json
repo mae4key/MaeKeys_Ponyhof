@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T09:49:47+00:00",
+  "generated_at": "2026-12-28T09:52:10+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "587"
+          "score": "585"
         },
         {
           "name": "allied",
-          "score": "518"
+          "score": "458"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-28T09:49:47+00:00"
+      "last_seen": "2026-12-28T09:52:10+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -116,21 +116,21 @@
           "name": "MaeKey",
           "team": "2",
           "rank": "",
-          "score": "0",
-          "kills": "0",
+          "score": "1",
+          "kills": "1",
           "deaths": "0",
-          "ping": "2",
+          "ping": "4",
           "is_bot": false
         }
       ],
       "tickets": [
         {
           "name": "red",
-          "score": "959"
+          "score": "932"
         },
         {
           "name": "blue",
-          "score": "961"
+          "score": "948"
         }
       ],
       "settings": [
@@ -159,7 +159,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-28T09:49:47+00:00"
+      "last_seen": "2026-12-28T09:52:10+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
