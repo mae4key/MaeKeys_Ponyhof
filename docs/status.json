@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T09:47:26+00:00",
+  "generated_at": "2026-12-28T09:49:47+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "595"
+          "score": "587"
         },
         {
           "name": "allied",
-          "score": "590"
+          "score": "518"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-28T09:47:26+00:00"
+      "last_seen": "2026-12-28T09:49:47+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -119,18 +119,18 @@
           "score": "0",
           "kills": "0",
           "deaths": "0",
-          "ping": "5",
+          "ping": "2",
           "is_bot": false
         }
       ],
       "tickets": [
         {
           "name": "red",
-          "score": "976"
+          "score": "959"
         },
         {
           "name": "blue",
-          "score": "977"
+          "score": "961"
         }
       ],
       "settings": [
@@ -159,7 +159,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-28T09:47:26+00:00"
+      "last_seen": "2026-12-28T09:49:47+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
