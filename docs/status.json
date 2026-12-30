@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:54:35+00:00",
+  "generated_at": "2026-12-30T14:56:52+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -8,7 +8,7 @@
       "name": "MaeKeys Ponyhof",
       "server_name": "MaeKeys Ponyhof BF1942 Coop",
       "status": "online",
-      "map": "battleaxe",
+      "map": "coral sea",
       "mode": "coop",
       "mod": "Vanilla",
       "players": 0,
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "541"
+          "score": "600"
         },
         {
           "name": "allied",
-          "score": "33"
+          "score": "600"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-30T14:54:35+00:00"
+      "last_seen": "2026-12-30T14:56:52+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -67,11 +67,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "491"
+          "score": "487"
         },
         {
           "name": "allied",
-          "score": "177"
+          "score": "151"
         }
       ],
       "settings": [
@@ -100,7 +100,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-30T14:54:35+00:00"
+      "last_seen": "2026-12-30T14:56:52+00:00"
     },
     {
       "id": "bfv-ponyhof-1",
