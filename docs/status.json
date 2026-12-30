@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:25:48+00:00",
+  "generated_at": "2026-12-30T14:28:01+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -8,7 +8,7 @@
       "name": "MaeKeys Ponyhof",
       "server_name": "MaeKeys Ponyhof BF1942 Coop",
       "status": "online",
-      "map": "battle of britain",
+      "map": "battle of the bulge",
       "mode": "coop",
       "mod": "Vanilla",
       "players": 0,
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "370"
+          "score": "577"
         },
         {
           "name": "allied",
-          "score": "560"
+          "score": "1200"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-30T14:25:48+00:00"
+      "last_seen": "2026-12-30T14:28:01+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -67,11 +67,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "564"
+          "score": "560"
         },
         {
           "name": "allied",
-          "score": "507"
+          "score": "484"
         }
       ],
       "settings": [
@@ -100,7 +100,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-30T14:25:48+00:00"
+      "last_seen": "2026-12-30T14:28:01+00:00"
     },
     {
       "id": "bfv-ponyhof-1",
