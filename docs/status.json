@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T16:14:47+00:00",
+  "generated_at": "2026-12-30T16:17:06+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "451"
+          "score": "447"
         },
         {
           "name": "allied",
-          "score": "389"
+          "score": "320"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-30T16:14:47+00:00"
+      "last_seen": "2026-12-30T16:17:06+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -58,7 +58,7 @@
       "name": "MaeKeys Ponyhof",
       "server_name": "MaeKeys Ponyhof BfHeroes Coop",
       "status": "online",
-      "map": "victory village winter",
+      "map": "alpine assault",
       "mode": "coop",
       "mod": "BfHeroes",
       "players": 0,
@@ -67,11 +67,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "520"
+          "score": "595"
         },
         {
           "name": "allied",
-          "score": "0"
+          "score": "591"
         }
       ],
       "settings": [
@@ -100,7 +100,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-30T16:14:47+00:00"
+      "last_seen": "2026-12-30T16:17:06+00:00"
     },
     {
       "id": "bfv-ponyhof-1",
