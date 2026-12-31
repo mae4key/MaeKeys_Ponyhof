@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T23:01:35+00:00",
+  "generated_at": "2026-12-31T23:03:40+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -301,12 +301,72 @@
         {
           "name": "oscar",
           "team": "",
-          "rank": "1",
-          "score": "3",
-          "kills": "1",
-          "deaths": "0",
+          "rank": "5",
+          "score": "7",
+          "kills": "5",
+          "deaths": "1",
           "ping": "1",
           "is_bot": false
+        },
+        {
+          "name": "J. Dawsari",
+          "team": "",
+          "rank": "5",
+          "score": "7",
+          "kills": "5",
+          "deaths": "1",
+          "ping": "1",
+          "is_bot": true
+        },
+        {
+          "name": "A. Wiegert",
+          "team": "",
+          "rank": "5",
+          "score": "6",
+          "kills": "5",
+          "deaths": "2",
+          "ping": "1",
+          "is_bot": true
+        },
+        {
+          "name": "J. Lutze",
+          "team": "",
+          "rank": "3",
+          "score": "5",
+          "kills": "3",
+          "deaths": "2",
+          "ping": "1",
+          "is_bot": true
+        },
+        {
+          "name": "J. Salt",
+          "team": "",
+          "rank": "2",
+          "score": "5",
+          "kills": "2",
+          "deaths": "0",
+          "ping": "1",
+          "is_bot": true
+        },
+        {
+          "name": "K. Bergqvist",
+          "team": "",
+          "rank": "3",
+          "score": "4",
+          "kills": "3",
+          "deaths": "2",
+          "ping": "1",
+          "is_bot": true
+        },
+        {
+          "name": "F. Karlsson",
+          "team": "",
+          "rank": "2",
+          "score": "4",
+          "kills": "2",
+          "deaths": "0",
+          "ping": "1",
+          "is_bot": true
         },
         {
           "name": "T. Eriksson",
@@ -314,22 +374,42 @@
           "rank": "3",
           "score": "3",
           "kills": "3",
-          "deaths": "0",
+          "deaths": "2",
           "ping": "1",
           "is_bot": true
         },
         {
           "name": "P. Skude",
           "team": "",
-          "rank": "1",
-          "score": "2",
-          "kills": "1",
-          "deaths": "0",
+          "rank": "2",
+          "score": "3",
+          "kills": "2",
+          "deaths": "1",
           "ping": "1",
           "is_bot": true
         },
         {
           "name": "J. Levin",
+          "team": "",
+          "rank": "2",
+          "score": "3",
+          "kills": "2",
+          "deaths": "3",
+          "ping": "1",
+          "is_bot": true
+        },
+        {
+          "name": "L. Gustavsson",
+          "team": "",
+          "rank": "2",
+          "score": "2",
+          "kills": "2",
+          "deaths": "2",
+          "ping": "1",
+          "is_bot": true
+        },
+        {
+          "name": "T. Karlsson",
           "team": "",
           "rank": "1",
           "score": "2",
@@ -339,12 +419,42 @@
           "is_bot": true
         },
         {
+          "name": "N. Clay",
+          "team": "",
+          "rank": "1",
+          "score": "2",
+          "kills": "1",
+          "deaths": "1",
+          "ping": "1",
+          "is_bot": true
+        },
+        {
+          "name": "J. Biro",
+          "team": "",
+          "rank": "1",
+          "score": "2",
+          "kills": "1",
+          "deaths": "2",
+          "ping": "1",
+          "is_bot": true
+        },
+        {
+          "name": "J. Hopkin",
+          "team": "",
+          "rank": "1",
+          "score": "2",
+          "kills": "1",
+          "deaths": "4",
+          "ping": "1",
+          "is_bot": true
+        },
+        {
           "name": "C. Bennison",
           "team": "",
           "rank": "0",
           "score": "2",
           "kills": "0",
-          "deaths": "0",
+          "deaths": "2",
           "ping": "1",
           "is_bot": true
         },
@@ -354,57 +464,67 @@
           "rank": "0",
           "score": "2",
           "kills": "0",
-          "deaths": "0",
-          "ping": "1",
-          "is_bot": true
-        },
-        {
-          "name": "K. Bergqvist",
-          "team": "",
-          "rank": "0",
-          "score": "1",
-          "kills": "0",
-          "deaths": "0",
-          "ping": "1",
-          "is_bot": true
-        },
-        {
-          "name": "M. Lokner",
-          "team": "",
-          "rank": "0",
-          "score": "1",
-          "kills": "0",
-          "deaths": "0",
+          "deaths": "2",
           "ping": "1",
           "is_bot": true
         },
         {
           "name": "K. Reutersward",
           "team": "",
+          "rank": "2",
+          "score": "1",
+          "kills": "2",
+          "deaths": "3",
+          "ping": "1",
+          "is_bot": true
+        },
+        {
+          "name": "S. Wallberg",
+          "team": "",
+          "rank": "1",
+          "score": "1",
+          "kills": "1",
+          "deaths": "1",
+          "ping": "1",
+          "is_bot": true
+        },
+        {
+          "name": "S. Vukanovic",
+          "team": "",
+          "rank": "1",
+          "score": "1",
+          "kills": "1",
+          "deaths": "2",
+          "ping": "1",
+          "is_bot": true
+        },
+        {
+          "name": "H. Andersson",
+          "team": "",
+          "rank": "2",
+          "score": "0",
+          "kills": "2",
+          "deaths": "2",
+          "ping": "1",
+          "is_bot": true
+        },
+        {
+          "name": "P. Osterblom",
+          "team": "",
           "rank": "1",
           "score": "0",
           "kills": "1",
-          "deaths": "0",
+          "deaths": "2",
           "ping": "1",
           "is_bot": true
         },
         {
-          "name": "J. Dawsari",
+          "name": "S. Abdey",
           "team": "",
-          "rank": "0",
+          "rank": "1",
           "score": "0",
-          "kills": "0",
-          "deaths": "0",
-          "ping": "1",
-          "is_bot": true
-        },
-        {
-          "name": "F. Karlsson",
-          "team": "",
-          "rank": "0",
-          "score": "0",
-          "kills": "0",
-          "deaths": "0",
+          "kills": "1",
+          "deaths": "2",
           "ping": "1",
           "is_bot": true
         },
@@ -429,107 +549,7 @@
           "is_bot": true
         },
         {
-          "name": "P. Osterblom",
-          "team": "",
-          "rank": "0",
-          "score": "0",
-          "kills": "0",
-          "deaths": "0",
-          "ping": "1",
-          "is_bot": true
-        },
-        {
-          "name": "S. Abdey",
-          "team": "",
-          "rank": "0",
-          "score": "0",
-          "kills": "0",
-          "deaths": "0",
-          "ping": "1",
-          "is_bot": true
-        },
-        {
-          "name": "S. Wallberg",
-          "team": "",
-          "rank": "0",
-          "score": "0",
-          "kills": "0",
-          "deaths": "0",
-          "ping": "1",
-          "is_bot": true
-        },
-        {
-          "name": "A. Wiegert",
-          "team": "",
-          "rank": "0",
-          "score": "0",
-          "kills": "0",
-          "deaths": "0",
-          "ping": "1",
-          "is_bot": true
-        },
-        {
           "name": "A. Dale",
-          "team": "",
-          "rank": "0",
-          "score": "0",
-          "kills": "0",
-          "deaths": "0",
-          "ping": "1",
-          "is_bot": true
-        },
-        {
-          "name": "D. Thiger",
-          "team": "",
-          "rank": "0",
-          "score": "0",
-          "kills": "0",
-          "deaths": "0",
-          "ping": "1",
-          "is_bot": true
-        },
-        {
-          "name": "T. Karlsson",
-          "team": "",
-          "rank": "0",
-          "score": "0",
-          "kills": "0",
-          "deaths": "0",
-          "ping": "1",
-          "is_bot": true
-        },
-        {
-          "name": "J. Salt",
-          "team": "",
-          "rank": "0",
-          "score": "0",
-          "kills": "0",
-          "deaths": "0",
-          "ping": "1",
-          "is_bot": true
-        },
-        {
-          "name": "S. Vukanovic",
-          "team": "",
-          "rank": "0",
-          "score": "0",
-          "kills": "0",
-          "deaths": "0",
-          "ping": "1",
-          "is_bot": true
-        },
-        {
-          "name": "J. Sanick",
-          "team": "",
-          "rank": "0",
-          "score": "0",
-          "kills": "0",
-          "deaths": "0",
-          "ping": "1",
-          "is_bot": true
-        },
-        {
-          "name": "N. Clay",
           "team": "",
           "rank": "0",
           "score": "0",
@@ -544,32 +564,12 @@
           "rank": "0",
           "score": "0",
           "kills": "0",
-          "deaths": "0",
-          "ping": "1",
-          "is_bot": true
-        },
-        {
-          "name": "A. Gyllenberg",
-          "team": "",
-          "rank": "0",
-          "score": "0",
-          "kills": "0",
-          "deaths": "0",
-          "ping": "1",
-          "is_bot": true
-        },
-        {
-          "name": "J. Hopkin",
-          "team": "",
-          "rank": "0",
-          "score": "0",
-          "kills": "0",
           "deaths": "1",
           "ping": "1",
           "is_bot": true
         },
         {
-          "name": "J. Lutze",
+          "name": "A. Gyllenberg",
           "team": "",
           "rank": "0",
           "score": "0",
@@ -584,17 +584,17 @@
           "rank": "0",
           "score": "0",
           "kills": "0",
-          "deaths": "1",
+          "deaths": "2",
           "ping": "1",
           "is_bot": true
         },
         {
-          "name": "J. Biro",
+          "name": "D. Thiger",
           "team": "",
           "rank": "0",
           "score": "0",
           "kills": "0",
-          "deaths": "1",
+          "deaths": "2",
           "ping": "1",
           "is_bot": true
         },
@@ -604,27 +604,27 @@
           "rank": "0",
           "score": "0",
           "kills": "0",
-          "deaths": "1",
+          "deaths": "2",
           "ping": "1",
           "is_bot": true
         },
         {
-          "name": "L. Gustavsson",
+          "name": "J. Sanick",
           "team": "",
           "rank": "0",
-          "score": "0",
+          "score": "-3",
           "kills": "0",
           "deaths": "1",
           "ping": "1",
           "is_bot": true
         },
         {
-          "name": "H. Andersson",
+          "name": "M. Lokner",
           "team": "",
-          "rank": "2",
-          "score": "-1",
-          "kills": "2",
-          "deaths": "0",
+          "rank": "1",
+          "score": "-5",
+          "kills": "1",
+          "deaths": "2",
           "ping": "1",
           "is_bot": true
         }
@@ -669,7 +669,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-31T23:01:35+00:00"
+      "last_seen": "2026-12-31T23:03:40+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
