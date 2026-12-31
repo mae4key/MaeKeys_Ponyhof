@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T19:11:44+00:00",
+  "generated_at": "2026-12-31T19:13:55+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "501"
+          "score": "490"
         },
         {
           "name": "allied",
-          "score": "482"
+          "score": "478"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-31T19:11:44+00:00"
+      "last_seen": "2026-12-31T19:13:55+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -115,11 +115,11 @@
       "tickets": [
         {
           "name": "red",
-          "score": "966"
+          "score": "964"
         },
         {
           "name": "blue",
-          "score": "815"
+          "score": "799"
         }
       ],
       "settings": [
@@ -148,7 +148,7 @@
           "off"
         ]
       ],
-      "last_seen": "2026-12-31T19:11:44+00:00"
+      "last_seen": "2026-12-31T19:13:55+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
@@ -563,7 +563,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-31T19:11:44+00:00"
+      "last_seen": "2026-12-31T19:13:55+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -622,9 +622,19 @@
       "map": "Belgrade",
       "mode": "gpm_coop",
       "mod": "Vanilla",
-      "players": 0,
+      "players": 1,
       "max_players": 32,
       "scoreboard": [
+        {
+          "name": "LTU robke2000",
+          "team": "",
+          "rank": "",
+          "score": "0",
+          "kills": "0",
+          "deaths": "0",
+          "ping": "35",
+          "is_bot": false
+        },
         {
           "name": "R. Gustafsson",
           "team": "",
@@ -986,7 +996,7 @@
           "16"
         ]
       ],
-      "last_seen": "2026-12-31T19:11:44+00:00"
+      "last_seen": "2026-12-31T19:13:55+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -1063,7 +1073,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-31T19:11:44+00:00"
+      "last_seen": "2026-12-31T19:13:55+00:00"
     },
     {
       "id": "mohaa-ponyhof-2",
@@ -1120,7 +1130,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2026-12-31T19:11:44+00:00"
+      "last_seen": "2026-12-31T19:13:55+00:00"
     }
   ]
 }
