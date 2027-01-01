@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T19:42:23+00:00",
+  "generated_at": "2027-01-01T19:44:36+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -112,23 +112,23 @@
       "scoreboard": [
         {
           "name": "kos Csaba",
-          "team": "1",
+          "team": "2",
           "rank": "",
-          "score": "0",
-          "kills": "0",
-          "deaths": "0",
-          "ping": "107",
+          "score": "5",
+          "kills": "4",
+          "deaths": "1",
+          "ping": "53",
           "is_bot": false
         }
       ],
       "tickets": [
         {
           "name": "red",
-          "score": "1000"
+          "score": "987"
         },
         {
           "name": "blue",
-          "score": "1000"
+          "score": "995"
         }
       ],
       "settings": [
@@ -157,7 +157,7 @@
           "off"
         ]
       ],
-      "last_seen": "2027-01-01T19:42:23+00:00"
+      "last_seen": "2027-01-01T19:44:36+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
@@ -572,7 +572,7 @@
           "16"
         ]
       ],
-      "last_seen": "2027-01-01T19:42:23+00:00"
+      "last_seen": "2027-01-01T19:44:36+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -995,7 +995,7 @@
           "16"
         ]
       ],
-      "last_seen": "2027-01-01T19:42:23+00:00"
+      "last_seen": "2027-01-01T19:44:36+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -1055,7 +1055,7 @@
       "name": "MaeKeys Ponyhof",
       "server_name": "MaeKeys Ponyhof MOHAA BT",
       "status": "online",
-      "map": "mp_bahnhof_dm",
+      "map": "mp_bazaar_dm",
       "mode": "Free-For-All",
       "mod": "Breakthrough",
       "players": 0,
@@ -1072,7 +1072,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2027-01-01T19:42:23+00:00"
+      "last_seen": "2027-01-01T19:44:36+00:00"
     },
     {
       "id": "mohaa-ponyhof-2",
@@ -1129,7 +1129,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2027-01-01T19:42:23+00:00"
+      "last_seen": "2027-01-01T19:44:36+00:00"
     }
   ]
 }
