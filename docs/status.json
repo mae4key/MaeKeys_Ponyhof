@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T21:27:50+00:00",
+  "generated_at": "2027-01-02T21:30:15+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "535"
+          "score": "512"
         },
         {
           "name": "allied",
-          "score": "577"
+          "score": "574"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2027-01-02T21:27:50+00:00"
+      "last_seen": "2027-01-02T21:30:15+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -67,11 +67,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "583"
+          "score": "575"
         },
         {
           "name": "allied",
-          "score": "565"
+          "score": "554"
         }
       ],
       "settings": [
@@ -100,7 +100,7 @@
           "off"
         ]
       ],
-      "last_seen": "2027-01-02T21:27:50+00:00"
+      "last_seen": "2027-01-02T21:30:15+00:00"
     },
     {
       "id": "bfv-ponyhof-1",
@@ -117,11 +117,11 @@
       "tickets": [
         {
           "name": "red",
-          "score": "993"
+          "score": "990"
         },
         {
           "name": "blue",
-          "score": "997"
+          "score": "995"
         }
       ],
       "settings": [
@@ -150,7 +150,7 @@
           "off"
         ]
       ],
-      "last_seen": "2027-01-02T21:27:50+00:00"
+      "last_seen": "2027-01-02T21:30:15+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
@@ -565,7 +565,7 @@
           "16"
         ]
       ],
-      "last_seen": "2027-01-02T21:27:50+00:00"
+      "last_seen": "2027-01-02T21:30:15+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -988,7 +988,7 @@
           "16"
         ]
       ],
-      "last_seen": "2027-01-02T21:27:50+00:00"
+      "last_seen": "2027-01-02T21:30:15+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -1046,25 +1046,32 @@
       "id": "mohaa-ponyhof-1",
       "game": "Medal of Honor: Allied Assault",
       "name": "MaeKeys Ponyhof",
-      "server_name": "MaeKey-PH Discord MaeKey",
-      "status": "online",
-      "map": "mp_holland_dm",
-      "mode": "Free-For-All",
-      "mod": "Breakthrough",
+      "server_name": "MaeKeys Ponyhof",
+      "status": "offline",
+      "map": "",
+      "mode": "",
+      "mod": "",
       "players": 0,
-      "max_players": 10,
+      "max_players": 0,
       "scoreboard": [],
       "tickets": [],
-      "settings": [
-        [
-          "Time limit",
-          "45 min"
-        ],
-        [
-          "Frag limit",
-          "no limit"
+      "last": {
+        "map": "mp_holland_dm",
+        "mode": "Free-For-All",
+        "mod": "Breakthrough",
+        "server_name": "MaeKey-PH Discord MaeKey",
+        "max_players": 10,
+        "settings": [
+          [
+            "Time limit",
+            "45 min"
+          ],
+          [
+            "Frag limit",
+            "no limit"
+          ]
         ]
-      ],
+      },
       "last_seen": "2027-01-02T21:27:50+00:00"
     },
     {
@@ -1122,7 +1129,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2027-01-02T21:27:50+00:00"
+      "last_seen": "2027-01-02T21:30:15+00:00"
     }
   ]
 }
