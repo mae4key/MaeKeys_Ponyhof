@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T15:21:38+00:00",
+  "generated_at": "2027-01-02T15:23:50+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -8,7 +8,7 @@
       "name": "MaeKeys Ponyhof",
       "server_name": "MaeKey-PH Discord MaeKey",
       "status": "online",
-      "map": "gazala",
+      "map": "guadalcanal",
       "mode": "coop",
       "mod": "Vanilla",
       "players": 0,
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "419"
+          "score": "600"
         },
         {
           "name": "allied",
-          "score": "561"
+          "score": "600"
         }
       ],
       "settings": [
@@ -50,56 +50,54 @@
           "off"
         ]
       ],
-      "last_seen": "2027-01-02T15:21:38+00:00"
+      "last_seen": "2027-01-02T15:23:50+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
       "game": "Battlefield 1942",
       "name": "MaeKeys Ponyhof",
-      "server_name": "MaeKey-PH Discord MaeKey",
-      "status": "online",
-      "map": "alpine assault nights",
-      "mode": "coop",
-      "mod": "BfHeroes",
+      "server_name": "MaeKeys Ponyhof",
+      "status": "offline",
+      "map": "",
+      "mode": "",
+      "mod": "",
       "players": 0,
-      "max_players": 32,
+      "max_players": 0,
       "scoreboard": [],
-      "tickets": [
-        {
-          "name": "axis",
-          "score": "527"
-        },
-        {
-          "name": "allied",
-          "score": "479"
-        }
-      ],
-      "settings": [
-        [
-          "Time limit",
-          "35 min"
-        ],
-        [
-          "Ticket ratio",
-          "300"
-        ],
-        [
-          "Rounds per map",
-          "3"
-        ],
-        [
-          "Team ratio",
-          "3 : 5"
-        ],
-        [
-          "Friendly fire",
-          "on"
-        ],
-        [
-          "PunkBuster",
-          "off"
+      "tickets": [],
+      "last": {
+        "map": "alpine assault nights",
+        "mode": "coop",
+        "mod": "BfHeroes",
+        "server_name": "MaeKey-PH Discord MaeKey",
+        "max_players": 32,
+        "settings": [
+          [
+            "Time limit",
+            "35 min"
+          ],
+          [
+            "Ticket ratio",
+            "300"
+          ],
+          [
+            "Rounds per map",
+            "3"
+          ],
+          [
+            "Team ratio",
+            "3 : 5"
+          ],
+          [
+            "Friendly fire",
+            "on"
+          ],
+          [
+            "PunkBuster",
+            "off"
+          ]
         ]
-      ],
+      },
       "last_seen": "2027-01-02T15:21:38+00:00"
     },
     {
