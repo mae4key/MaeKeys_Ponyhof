@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T15:03:15+00:00",
+  "generated_at": "2027-01-02T15:05:49+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "566"
+          "score": "552"
         },
         {
           "name": "allied",
-          "score": "270"
+          "score": "181"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2027-01-02T15:03:15+00:00"
+      "last_seen": "2027-01-02T15:05:49+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -67,11 +67,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "571"
+          "score": "568"
         },
         {
           "name": "allied",
-          "score": "571"
+          "score": "559"
         }
       ],
       "settings": [
@@ -100,7 +100,7 @@
           "off"
         ]
       ],
-      "last_seen": "2027-01-02T15:03:15+00:00"
+      "last_seen": "2027-01-02T15:05:49+00:00"
     },
     {
       "id": "bfv-ponyhof-1",
