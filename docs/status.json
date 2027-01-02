@@ -1,105 +1,101 @@
 {
-  "generated_at": "2027-01-02T20:39:09+00:00",
+  "generated_at": "2027-01-02T20:41:13+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
       "id": "bf1942-ponyhof-1",
       "game": "Battlefield 1942",
       "name": "MaeKeys Ponyhof",
-      "server_name": "MaeKey-PH Discord MaeKey",
-      "status": "online",
-      "map": "wake",
-      "mode": "coop",
-      "mod": "Vanilla",
+      "server_name": "MaeKeys Ponyhof",
+      "status": "offline",
+      "map": "",
+      "mode": "",
+      "mod": "",
       "players": 0,
-      "max_players": 32,
+      "max_players": 0,
       "scoreboard": [],
-      "tickets": [
-        {
-          "name": "axis",
-          "score": "402"
-        },
-        {
-          "name": "allied",
-          "score": "511"
-        }
-      ],
-      "settings": [
-        [
-          "Time limit",
-          "33 min"
-        ],
-        [
-          "Ticket ratio",
-          "300"
-        ],
-        [
-          "Rounds per map",
-          "1"
-        ],
-        [
-          "Team ratio",
-          "3 : 5"
-        ],
-        [
-          "Friendly fire",
-          "on"
-        ],
-        [
-          "PunkBuster",
-          "off"
+      "tickets": [],
+      "last": {
+        "map": "wake",
+        "mode": "coop",
+        "mod": "Vanilla",
+        "server_name": "MaeKey-PH Discord MaeKey",
+        "max_players": 32,
+        "settings": [
+          [
+            "Time limit",
+            "33 min"
+          ],
+          [
+            "Ticket ratio",
+            "300"
+          ],
+          [
+            "Rounds per map",
+            "1"
+          ],
+          [
+            "Team ratio",
+            "3 : 5"
+          ],
+          [
+            "Friendly fire",
+            "on"
+          ],
+          [
+            "PunkBuster",
+            "off"
+          ]
         ]
-      ],
+      },
       "last_seen": "2027-01-02T20:39:09+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
       "game": "Battlefield 1942",
       "name": "MaeKeys Ponyhof",
-      "server_name": "MaeKeys Ponyhof BfHeroes Coop",
-      "status": "online",
-      "map": "victory village winter",
-      "mode": "coop",
-      "mod": "BfHeroes",
+      "server_name": "MaeKeys Ponyhof",
+      "status": "offline",
+      "map": "",
+      "mode": "",
+      "mod": "",
       "players": 0,
-      "max_players": 32,
+      "max_players": 0,
       "scoreboard": [],
-      "tickets": [
-        {
-          "name": "axis",
-          "score": "557"
-        },
-        {
-          "name": "allied",
-          "score": "538"
-        }
-      ],
-      "settings": [
-        [
-          "Time limit",
-          "35 min"
-        ],
-        [
-          "Ticket ratio",
-          "300"
-        ],
-        [
-          "Rounds per map",
-          "3"
-        ],
-        [
-          "Team ratio",
-          "3 : 5"
-        ],
-        [
-          "Friendly fire",
-          "on"
-        ],
-        [
-          "PunkBuster",
-          "off"
+      "tickets": [],
+      "last": {
+        "map": "victory village winter",
+        "mode": "coop",
+        "mod": "BfHeroes",
+        "server_name": "MaeKeys Ponyhof BfHeroes Coop",
+        "max_players": 32,
+        "settings": [
+          [
+            "Time limit",
+            "35 min"
+          ],
+          [
+            "Ticket ratio",
+            "300"
+          ],
+          [
+            "Rounds per map",
+            "3"
+          ],
+          [
+            "Team ratio",
+            "3 : 5"
+          ],
+          [
+            "Friendly fire",
+            "on"
+          ],
+          [
+            "PunkBuster",
+            "off"
+          ]
         ]
-      ],
+      },
       "last_seen": "2027-01-02T20:39:09+00:00"
     },
     {
@@ -150,7 +146,7 @@
           "off"
         ]
       ],
-      "last_seen": "2027-01-02T20:39:09+00:00"
+      "last_seen": "2027-01-02T20:41:13+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
@@ -565,7 +561,7 @@
           "16"
         ]
       ],
-      "last_seen": "2027-01-02T20:39:09+00:00"
+      "last_seen": "2027-01-02T20:41:13+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -988,7 +984,7 @@
           "16"
         ]
       ],
-      "last_seen": "2027-01-02T20:39:09+00:00"
+      "last_seen": "2027-01-02T20:41:13+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -1065,7 +1061,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2027-01-02T20:39:09+00:00"
+      "last_seen": "2027-01-02T20:41:13+00:00"
     },
     {
       "id": "mohaa-ponyhof-2",
@@ -1122,7 +1118,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2027-01-02T20:39:09+00:00"
+      "last_seen": "2027-01-02T20:41:13+00:00"
     }
   ]
 }
