@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T21:34:34+00:00",
+  "generated_at": "2027-01-02T21:37:11+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
@@ -17,11 +17,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "486"
+          "score": "470"
         },
         {
           "name": "allied",
-          "score": "573"
+          "score": "570"
         }
       ],
       "settings": [
@@ -50,7 +50,7 @@
           "off"
         ]
       ],
-      "last_seen": "2027-01-02T21:34:34+00:00"
+      "last_seen": "2027-01-02T21:37:11+00:00"
     },
     {
       "id": "bf1942-ponyhof-2",
@@ -67,11 +67,11 @@
       "tickets": [
         {
           "name": "axis",
-          "score": "556"
+          "score": "546"
         },
         {
           "name": "allied",
-          "score": "540"
+          "score": "537"
         }
       ],
       "settings": [
@@ -100,7 +100,7 @@
           "off"
         ]
       ],
-      "last_seen": "2027-01-02T21:34:34+00:00"
+      "last_seen": "2027-01-02T21:37:11+00:00"
     },
     {
       "id": "bfv-ponyhof-1",
@@ -117,11 +117,11 @@
       "tickets": [
         {
           "name": "red",
-          "score": "984"
+          "score": "981"
         },
         {
           "name": "blue",
-          "score": "994"
+          "score": "991"
         }
       ],
       "settings": [
@@ -150,7 +150,7 @@
           "off"
         ]
       ],
-      "last_seen": "2027-01-02T21:34:34+00:00"
+      "last_seen": "2027-01-02T21:37:11+00:00"
     },
     {
       "id": "bfv-ponyhof-2",
@@ -565,7 +565,7 @@
           "16"
         ]
       ],
-      "last_seen": "2027-01-02T21:34:34+00:00"
+      "last_seen": "2027-01-02T21:37:11+00:00"
     },
     {
       "id": "bf2-ponyhof-2",
@@ -988,7 +988,7 @@
           "16"
         ]
       ],
-      "last_seen": "2027-01-02T21:34:34+00:00"
+      "last_seen": "2027-01-02T21:37:11+00:00"
     },
     {
       "id": "bf2142-ponyhof-2",
@@ -1046,65 +1046,51 @@
       "id": "mohaa-ponyhof-1",
       "game": "Medal of Honor: Allied Assault",
       "name": "MaeKeys Ponyhof",
-      "server_name": "MaeKeys Ponyhof",
-      "status": "offline",
-      "map": "",
-      "mode": "",
-      "mod": "",
+      "server_name": "MaeKey-PH Discord MaeKey",
+      "status": "online",
+      "map": "mohdm6",
+      "mode": "Free-For-All",
+      "mod": "Breakthrough",
       "players": 0,
-      "max_players": 0,
+      "max_players": 10,
       "scoreboard": [],
       "tickets": [],
-      "last": {
-        "map": "mohdm6",
-        "mode": "Free-For-All",
-        "mod": "Breakthrough",
-        "server_name": "MaeKey-PH Discord MaeKey",
-        "max_players": 10,
-        "settings": [
-          [
-            "Time limit",
-            "45 min"
-          ],
-          [
-            "Frag limit",
-            "no limit"
-          ]
+      "settings": [
+        [
+          "Time limit",
+          "45 min"
+        ],
+        [
+          "Frag limit",
+          "no limit"
         ]
-      },
-      "last_seen": "2027-01-02T21:32:23+00:00"
+      ],
+      "last_seen": "2027-01-02T21:37:11+00:00"
     },
     {
       "id": "mohaa-ponyhof-2",
       "game": "Medal of Honor: Allied Assault",
       "name": "MaeKeys Ponyhof",
-      "server_name": "MaeKeys Ponyhof",
-      "status": "offline",
-      "map": "",
-      "mode": "",
-      "mod": "",
+      "server_name": "MaeKeys Ponyhof MOHAA SH",
+      "status": "online",
+      "map": "mohdm4",
+      "mode": "Team-Match",
+      "mod": "Spearhead",
       "players": 0,
-      "max_players": 0,
+      "max_players": 10,
       "scoreboard": [],
       "tickets": [],
-      "last": {
-        "map": "mohdm6",
-        "mode": "Team-Match",
-        "mod": "Spearhead",
-        "server_name": "MaeKey-PH Discord MaeKey",
-        "max_players": 12,
-        "settings": [
-          [
-            "Time limit",
-            "45 min"
-          ],
-          [
-            "Frag limit",
-            "no limit"
-          ]
+      "settings": [
+        [
+          "Time limit",
+          "45 min"
+        ],
+        [
+          "Frag limit",
+          "no limit"
         ]
-      },
-      "last_seen": "2026-12-26T23:00:33+00:00"
+      ],
+      "last_seen": "2027-01-02T21:37:11+00:00"
     },
     {
       "id": "mohpa-ponyhof-1",
@@ -1129,7 +1115,7 @@
           "no limit"
         ]
       ],
-      "last_seen": "2027-01-02T21:34:34+00:00"
+      "last_seen": "2027-01-02T21:37:11+00:00"
     }
   ]
 }
