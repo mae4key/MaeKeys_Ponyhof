@@ -1,9 +1,59 @@
 {
-  "generated_at": "2027-01-02T13:32:13+00:00",
+  "generated_at": "2027-01-02T13:34:26+00:00",
   "public_ip": "185.203.133.2",
   "servers": [
     {
       "id": "bf1942-ponyhof-1",
+      "game": "Battlefield 1942",
+      "name": "MaeKeys Ponyhof",
+      "server_name": "MaeKey-PH Discord MaeKey",
+      "status": "online",
+      "map": "berlin",
+      "mode": "coop",
+      "mod": "Vanilla",
+      "players": 0,
+      "max_players": 32,
+      "scoreboard": [],
+      "tickets": [
+        {
+          "name": "axis",
+          "score": "350"
+        },
+        {
+          "name": "allied",
+          "score": "589"
+        }
+      ],
+      "settings": [
+        [
+          "Time limit",
+          "33 min"
+        ],
+        [
+          "Ticket ratio",
+          "300"
+        ],
+        [
+          "Rounds per map",
+          "1"
+        ],
+        [
+          "Team ratio",
+          "3 : 5"
+        ],
+        [
+          "Friendly fire",
+          "on"
+        ],
+        [
+          "PunkBuster",
+          "off"
+        ]
+      ],
+      "last_seen": "2027-01-02T13:34:26+00:00"
+    },
+    {
+      "id": "bf1942-ponyhof-2",
       "game": "Battlefield 1942",
       "name": "MaeKeys Ponyhof",
       "server_name": "MaeKeys Ponyhof",
@@ -16,15 +66,15 @@
       "scoreboard": [],
       "tickets": [],
       "last": {
-        "map": "berlin",
+        "map": "victory village winter",
         "mode": "coop",
-        "mod": "Vanilla",
-        "server_name": "MaeKeys Ponyhof BF1942 Coop",
+        "mod": "BfHeroes",
+        "server_name": "MaeKey-PH Discord MaeKey",
         "max_players": 32,
         "settings": [
           [
             "Time limit",
-            "33 min"
+            "35 min"
           ],
           [
             "Ticket ratio",
@@ -32,7 +82,7 @@
           ],
           [
             "Rounds per map",
-            "1"
+            "3"
           ],
           [
             "Team ratio",
@@ -48,56 +98,6 @@
           ]
         ]
       },
-      "last_seen": "2027-01-02T13:23:23+00:00"
-    },
-    {
-      "id": "bf1942-ponyhof-2",
-      "game": "Battlefield 1942",
-      "name": "MaeKeys Ponyhof",
-      "server_name": "MaeKey-PH Discord MaeKey",
-      "status": "online",
-      "map": "victory village winter",
-      "mode": "coop",
-      "mod": "BfHeroes",
-      "players": 0,
-      "max_players": 32,
-      "scoreboard": [],
-      "tickets": [
-        {
-          "name": "axis",
-          "score": "592"
-        },
-        {
-          "name": "allied",
-          "score": "595"
-        }
-      ],
-      "settings": [
-        [
-          "Time limit",
-          "35 min"
-        ],
-        [
-          "Ticket ratio",
-          "300"
-        ],
-        [
-          "Rounds per map",
-          "3"
-        ],
-        [
-          "Team ratio",
-          "3 : 5"
-        ],
-        [
-          "Friendly fire",
-          "on"
-        ],
-        [
-          "PunkBuster",
-          "off"
-        ]
-      ],
       "last_seen": "2027-01-02T13:32:13+00:00"
     },
     {
